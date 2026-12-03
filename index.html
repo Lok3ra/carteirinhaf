@@ -801,6 +801,8 @@
   .app-turmas .tc table{min-width:0;}
   .app-renovacao .btn.outline{background:transparent;}
 
+  .app-turmas #tc-cf details{margin:3px 0}.app-turmas #tc-cf summary{cursor:pointer}.app-turmas button:disabled{opacity:.5;cursor:default}.app-turmas .cht{border-collapse:collapse;font-size:12px;margin-top:8px}.app-turmas .cht td,.app-turmas .cht th{border:1px solid #444;height:22px;padding:1px 4px}.app-turmas .pg{page-break-after:always}
+
   /* ---------- Impressão das abas Turmas 2027 ---------- */
   @media print{
     body.print-turmas > *:not(#printarea),body.print-renovacao > *:not(#printarea){display:none!important;}
@@ -941,12 +943,27 @@
 <div class="t"><b>Novatos de janeiro</b> (Excel ou CSV: Nome e Data de nascimento; Turno opcional): <input type="file" id="tc-fn" accept=".xlsx,.xls,.csv"> <button class="s" id="tc-bn">Remover novatos</button></div>
 <div id="tc-sn" class="m">A etapa será calculada pela idade em 31 de março de 2027: Infantil 3, 4 ou 5. Em Turno, informe Matutino/Manhã ou Vespertino/Tarde.</div>
 <div class="t"><button class="s" id="tc-bs">Salvar marcações</button><label class="m">Carregar marcações: <input type="file" id="tc-fm" accept=".json"></label></div>
-<div class="m">Os dados ficam só neste computador. Para não perder as marcações, salve o arquivo.</div></div>
+<div class="m">Os dados ficam só neste computador. Para não perder as marcações, salve o arquivo.</div>
+<div class="t" style="margin-top:8px;padding-top:8px;border-top:1px solid #e5e7eb"><b>Projeto completo:</b><button class="s" id="tc-bpj">Salvar projeto (.json)</button><label class="m">Abrir projeto: <input type="file" id="tc-fpj" accept=".json"></label><button class="s" id="tc-blm">Apagar dados salvos neste computador</button></div>
+<div class="m">O projeto guarda alunos, marcações, separações, travas e turmas geradas. Contém nomes e CPF: guarde com cuidado.</div>
+<div class="t"><b>Pedidos de troca de turno:</b> importar lista de nomes (Excel, CSV ou TXT; 1ª coluna) <input type="file" id="tc-fpt" accept=".xlsx,.xls,.csv,.txt"></div></div>
 <div id="tc-r" class="h">
+<div class="c np" id="tc-cf"></div>
 <div class="c np"><h2>2. Marcações por aluno</h2><div class="t"><select id="tc-fe"><option value="3">Infantil 3</option><option value="4">Infantil 4</option><option value="5">Infantil 5</option></select>
-<span id="tc-ss" class="w"></span></div><div style="max-height:380px;overflow:auto"><table><thead><tr><th>Aluno</th><th>Turma hoje</th><th>Sexo</th><th>Especial</th><th>Pede troca de turno</th><th>Separação</th></tr></thead><tbody id="tc-tb"></tbody></table></div></div>
-<div class="c np"><h2>3. Gerar</h2><div class="t"><button id="tc-bg">Gerar turmas</button><button class="s" id="tc-bo">Outra variação</button><button class="s" id="tc-be">Exportar CSV</button><button class="s" id="tc-bi">Imprimir</button></div></div>
-<div id="tc-av"></div><div id="tc-pl"></div><div class="h"><select id="tc-sla"></select><select id="tc-slb"></select><select id="tc-slc"></select><select id="tc-pa"></select><select id="tc-pb"></select><select id="tc-pc"></select><select id="tc-pn"></select><button id="tc-bp"></button><div id="tc-lp"></div></div></div></div>
+<span id="tc-ss" class="w"></span></div><div id="tc-tbw" style="max-height:380px;overflow:auto"><table><thead><tr><th>Aluno</th><th>Turma hoje</th><th>Sexo</th><th>Especial</th><th>Pede troca de turno</th><th>Separação</th></tr></thead><tbody id="tc-tb"></tbody></table></div>
+<div style="margin-top:10px;padding-top:10px;border-top:1px solid #e5e7eb"><b>Grupos de separação (2 ou 3 alunos na mesma etapa)</b>
+<div class="t">
+<span class="sl"><select id="tc-sla"></select><select id="tc-pa"></select></span>
+<span class="sl"><select id="tc-slb"></select><select id="tc-pb"></select></span>
+<span class="sl"><select id="tc-slc"></select><select id="tc-pc"></select></span>
+<select id="tc-pn"><option value="imp">Urgente</option><option value="pos">Possível</option></select>
+<button class="s" id="tc-bp">Adicionar separação</button>
+</div><div id="tc-lp" style="margin-top:6px"></div></div></div>
+<div class="c np"><h2>3. Gerar e Relatórios</h2><div class="t"><button id="tc-bg">Gerar turmas</button><button class="s" id="tc-bo">Outra variação</button><button class="s" id="tc-be">Exportar CSV</button><button class="s" id="tc-bc">Exportar para continuação</button><button class="s" id="tc-bi">Imprimir</button><button class="s" id="tc-bu">↶ Desfazer</button><button class="s" id="tc-b20">Melhor de 20 variações</button><button class="s" id="tc-bdf">Mudanças vs. geração anterior</button></div>
+<div class="t" style="margin-top:8px;padding-top:8px;border-top:1px solid #e5e7eb"><b>Listas de conferência:</b> <button class="s" id="tc-bl_sep">Lista de separação por turma</button><button class="s" id="tc-bl_tn">Lista de pedidos de troca de turno</button><button class="s" id="tc-bl_esp">Lista de especiais</button><button class="s h" id="tc-bl_fechar">Fechar lista</button></div>
+<div class="t" style="margin-top:8px;padding-top:8px;border-top:1px solid #e5e7eb"><b>Lista de chamada:</b> <select id="tc-ct"><option value="">Todas as turmas</option></select><button class="s" id="tc-bch">Imprimir lista(s) de chamada</button></div><div id="tc-rk"></div></div>
+<div id="tc-rel"></div><div id="tc-av"></div><div id="tc-pl"></div></div>
+</div>
     </div>
 
     <!-- ===================== TAB: TURMAS 2027 · CONFIRMAÇÃO DE RENOVAÇÃO ===================== -->
@@ -7087,80 +7104,20 @@ function lerAlunos(texto){
   return out;
 }
 
-/* Texto do PDF de remanejamento -> [{escola, nomes[]}] */
-function lerRemanejamento(texto){
-  var partes=texto.split(/ALUNOS\s+REMANEJADO[\s\S]*?PARA\s+ESCOLA\s+MUNICIPAL/i);
-  partes.shift();
-  return partes.map(function(p){
-    var m=p.match(/\d+\s*\./);
-    var escola=(m?p.slice(0,m.index):p).replace(/\s+/g,' ').trim();
-    var resto=m?p.slice(m.index):'';
-    var nomes=resto.split(/\d+\s*\./).map(function(s){return s.replace(/\s+/g,' ').trim();}).filter(Boolean);
-    return {escola:escola,nomes:nomes};
-  }).filter(function(b){return b.escola && b.nomes.length;});
-}
-
-async function extrairTextoPdf(pdfjsLib, buffer){
-  var pdf=await pdfjsLib.getDocument({data:buffer}).promise, txt='';
-  for(var n=1;n<=pdf.numPages;n++){
-    var pg=await pdf.getPage(n), tc=await pg.getTextContent();
-    tc.items.forEach(function(it){ txt+=it.str+(it.hasEOL?'\n':' '); });
-    txt+='\n';
-  }
-  return txt;
-}
-
-function bigramas(s){var r={},t=' '+s+' ';for(var i=0;i<t.length-1;i++){var b=t.substr(i,2);r[b]=(r[b]||0)+1;}return r;}
-function dice(a,b){
-  var x=bigramas(a),y=bigramas(b),inter=0,tx=0,ty=0,k;
-  for(k in x){tx+=x[k]; if(y[k]) inter+=Math.min(x[k],y[k]);}
-  for(k in y) ty+=y[k];
-  return 2*inter/(tx+ty);
-}
 function ativo(a){return /^CURSANDO/i.test(a.sit);}
-function unicos(arr){
-  var vistos={},out=[];
-  arr.forEach(function(a){var k=a.cpf||(chave(a.nome)+a.nasc); if(!vistos[k]){vistos[k]=1;out.push(a);}});
-  return out;
+function normDataStr(v){
+  var d=dataNasc(v);
+  if(!d)return String(v||'').trim();
+  return String(d.getUTCDate()).padStart(2,'0')+'/'+String(d.getUTCMonth()+1).padStart(2,'0')+'/'+d.getUTCFullYear();
 }
-/* entre cadastros do mesmo aluno, prefere o que está cursando */
-function escolher(cands){
-  var at=cands.filter(ativo);
-  return unicos(at.length?at:cands);
+function idAluno(nome,cpf,nasc){
+  var c=String(cpf||'').replace(/\D/g,'');
+  if(/^\d{11}$/.test(c))return c;
+  return chave(nome)+'|'+normDataStr(nasc);
 }
 
-function cruzar(listas, alunos){
-  var idx={};
-  alunos.forEach(function(a){var k=chave(a.nome);(idx[k]=idx[k]||[]).push(a);});
-  var chaves=Object.keys(idx);
-  var fichas=[],pendencias=[],repetidos=[],vistos={};
-  listas.forEach(function(bloco){
-    bloco.nomes.forEach(function(nome){
-      var k=chave(nome), cands=idx[k]||[];
-      if(!cands.length){
-        var sug=chaves.map(function(c){return {c:c,d:dice(k,c)};})
-          .filter(function(x){return x.d>=0.8;}).sort(function(a,b){return b.d-a.d;}).slice(0,3)
-          .reduce(function(acc,x){return acc.concat(escolher(idx[x.c]));},[]);
-        pendencias.push({nome:nome,escola:bloco.escola,motivo:'nao_encontrado',opcoes:unicos(sug).slice(0,3)});
-        return;
-      }
-      var esc=escolher(cands);
-      if(esc.length>1){
-        pendencias.push({nome:nome,escola:bloco.escola,motivo:'ambiguo',opcoes:esc});
-        return;
-      }
-      var a=esc[0], chaveF=a.cpf||(k+a.nasc);
-      if(vistos[chaveF]){ repetidos.push(nome); return; }
-      vistos[chaveF]=1;
-      fichas.push({nome:a.nome,cpf:a.cpf,nasc:a.nasc,turma:a.turma,sit:a.sit,escola:bloco.escola});
-    });
-  });
-  return {fichas:fichas,pendencias:pendencias,repetidos:repetidos};
-}
-function formatarCpf(c){return /^\d{11}$/.test(c)?c.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/,'$1.$2.$3-$4'):c;}
-
-var FEM=new Set('DHENNYFER AYLIN YASMIN AGNES ELOAH ANY KEMILLY NATHALY JADE IZABELLE JASMINY AVINNY NAOMI WEMILLY RAQUEL RACHEL ESTER ESTHER LIZ ISIS RUTH NICOLE ALICE ISABELLE GABRIELLE GABRIELE EMANUELLE EMANUELLY EMANUELE GABRIELLY GABRIELLI GABRIELI MAITE MARIANE JOICE JANICE ELOISE LOUISE CLARICE BEATRIZ ANAIS SOPHIE SOPHIA LAIS INES IRIS MICHELE MICHELLE CAMILE CAMILLE ELLEN HELEN KAREN KETLYN KETLIN LYVIA LIVIA ALINE ADRIELE ADRIELLY THAYLLA CRISTYNNA YOHANNA MILENE ALLANY KAROLINE ANNY ANNE ANE EMILY EMILLY EMELLY ISABELY RAFAELLY SARAH SARA HANNAH HAYLLA STEPHANY STEFANY BIANCA THAYSSA RAIANE RAYANE'.split(' '));
-var MAS=new Set('HENRI ASAFE IZAQUE ISAQUE ANTONY IURI LUCA JOSHUA NOAH MATIAS ELIAS JONAS LUCAS THOMAS JOSE JOSUE ENZO DAVI DAVID SAMUEL MIGUEL GAEL LEVI THEO THIAGO NICOLAS KAIQUE FELIPE LUCCA HENRY HENRIQUE BRYAN ANTHONY AYRTON ISAAC ICARO ITALO YAN YGOR RAVI HEITOR HUGO JOEL REI BENJAMIN CALEB ARTHUR ARTUR ANGELO RENAN MESSIAS PIETRO RAFAEL VINICIUS GLEYLTON NICOLLAS THAYLLON OTAVIO ERICK ENRICO LORENZO ARYEL MATHEUS'.split(' '));
+var FEM=new Set('ANDY DHENNYFER AYLIN YASMIN AGNES ELOAH ANY KEMILLY NATHALY JADE IZABELLE JASMINY AVINNY NAOMI WEMILLY RAQUEL RACHEL ESTER ESTHER LIZ ISIS RUTH NICOLE ALICE ISABELLE GABRIELLE GABRIELE EMANUELLE EMANUELLY EMANUELE GABRIELLY GABRIELLI GABRIELI MAITE MARIANE JOICE JANICE ELOISE LOUISE CLARICE BEATRIZ ANAIS SOPHIE SOPHIA LAIS INES IRIS MICHELE MICHELLE CAMILE CAMILLE ELLEN HELEN KAREN KETLYN KETLIN LYVIA LIVIA ALINE ADRIELE ADRIELLY THAYLLA CRISTYNNA YOHANNA MILENE ALLANY KAROLINE ANNY ANNE ANE EMILY EMILLY EMELLY ISABELY RAFAELLY SARAH SARA HANNAH HAYLLA STEPHANY STEFANY BIANCA THAYSSA RAIANE RAYANE THAIS MEL ISABEL IZABEL MARIAH ABIGAIL MABEL'.split(' '));
+var MAS=new Set('RAVY HENRI ASAFE IZAQUE ISAQUE ANTONY IURI LUCA JOSHUA NOAH MATIAS ELIAS JONAS LUCAS THOMAS JOSE JOSUE ENZO DAVI DAVID SAMUEL MIGUEL GAEL LEVI THEO THIAGO NICOLAS KAIQUE FELIPE LUCCA HENRY HENRIQUE BRYAN ANTHONY AYRTON ISAAC ICARO ITALO YAN YGOR RAVI HEITOR HUGO JOEL REI BENJAMIN CALEB ARTHUR ARTUR ANGELO RENAN MESSIAS PIETRO RAFAEL VINICIUS GLEYLTON NICOLLAS THAYLLON OTAVIO ERICK ENRICO LORENZO ARYEL MATHEUS CAUA KAUA LUKA'.split(' '));
 function primeiroNome(n){return chave(n).split(' ')[0]||'';}
 function inferirSexo(n){
   var p=primeiroNome(n);
@@ -7174,7 +7131,29 @@ function inferirSexo(n){
 
 var ROOT=document.getElementById('panel-turmas-criacao'),$=function(i){return document.getElementById('tc-'+i)},esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 var LET='ABCDEFGHIJKLMNOP',PID=['n3','n4','n5','c3','c4','c5','x3','x4','x5','m3','v3','m4','v4','m5','v5'],
-PEDIR_TROCA=new Set(['Anthony Pereira da paixão vilela','Antony Gabriel de Sousa Miranda Pereira','Avinny Gael de Sousa Fernandes','Bento Alves da Silva','Davi Noah Vitoriano Moraes','Heitor Bernardo de Almeida Ferreira','Heitor Carvalho de Macedo','Henry David de almeida ferreira','HEYTOR CALLEB SILVA GOMES','Joaquim Miguel dos Santos Sousa Nobre','Kaleo Thales Santana Alves','Lívia Lopes dos Santos','Lorenzo Gael Ribeiro da Silva','Maria Eloiza da Silva Monteiro','Maria Laura Macedo Ferreira','Rafael Jordan Borges Spíndola','Ranna Beatriz Mancio Batista','Ravi braga de sousa','Thalisson Miguel Raulino da Silva','Yasmin Emanuelly Fernandes nolasco','Zyon Fernandes Mercês'].map(chave)),S={al:[],pares:[],seed:1,plano:null,novArquivo:false};
+PEDIR_TROCA_NOMES=["Lorenzo Gael Ribeiro da Silva","Thalisson Miguel Raulino da Silva","Ravi braga de sousa","Maria Laura de Macedo Ferreira","Ranna Beatriz Mancio Batista","Joaquim Miguel dos Santos Sousa Nobre","Kaleo Thales de Santana Alvez","Zyon Fernandes Mercês","Lívia Lopes dos Santos","Theo dias Soares de Oliveira","Avinny Gael de Sousa Fernandes","Bento Alves da Silva","Heitor Bernardo de Almeida Ferreira","Henry David de almeida ferreira","Antony Gabriel de Sousa Miranda Pereira","Rafael Jordan Borges Spíndola","Yasmin Emanuelly Fernandes nolasco","Heitor Carvalho de Macedo","Maria Eloiza da Silva Monteiro","Davi Noah Vitoriano Moraes","Anthony Pereira da paixão vilela","HEYTOR CALLEB SILVA GOMES","Michael Bryan Assunção Da Silva","Arthur Fernandes Barbosa","Mateus Rosas de Sousa","Yasmin vieira braz","Maya eloa jorge Venâncio","Hadassa Sophia Nunes de Jesus"],PEDIR_TROCA=new Set(PEDIR_TROCA_NOMES.map(chave)),MARCACOES_PADRAO={"m":{"11555258174":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11585694169":{"sx":"M","esp":0,"tn":0,"sep":"pos","fix":""},"11747892122":{"sx":"M","esp":1,"tn":0,"sep":"pos","fix":""},"11764209176":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"12406267385":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11818907135":{"sx":"M","esp":0,"tn":0,"sep":"pos","fix":""},"11604071184":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11747835161":{"sx":"M","esp":0,"tn":0,"sep":"pos","fix":""},"11792830157":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11705038107":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11617648108":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11740816196":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11605533190":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11861170106":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11851966170":{"sx":"M","esp":0,"tn":0,"sep":"pos","fix":""},"11702004198":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11599868199":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11897200196":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"12438852380":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11825256101":{"sx":"M","esp":0,"tn":0,"sep":"pos","fix":""},"11674548125":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11635396190":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11818661110":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11702091147":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11625052146":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11637636164":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11785359169":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11587592150":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11649159161":{"sx":"M","esp":0,"tn":0,"sep":"pos","fix":""},"11764211154":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11564689140":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11803174161":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11669865193":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11902579127":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11586775103":{"sx":"M","esp":1,"tn":0,"sep":"nada","fix":""},"11873010192":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11825922101":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11611497167":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11703349113":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"12173178130":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11752435150":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11585131199":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11883483107":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11919126120":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11591120101":{"sx":"F","esp":1,"tn":0,"sep":"pos","fix":""},"11584377143":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11638092176":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11576250105":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11868129152":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11679866109":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11765168171":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11668149125":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11672084121":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11681269163":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11793063176":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11607344106":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11686845103":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11640909176":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11625193122":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11765476151":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11666203106":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11558904182":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11583065121":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11889807184":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11768214158":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11668140179":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11918378150":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"12422938337":{"sx":"M","esp":0,"tn":0,"sep":"pos","fix":""},"11711273163":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11818226103":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11918417156":{"sx":"M","esp":0,"tn":0,"sep":"pos","fix":""},"11757591125":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11629970107":{"sx":"M","esp":1,"tn":0,"sep":"nada","fix":""},"11615941169":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11897181116":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11822240166":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11242090185":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11284815102":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11256934100":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11289196133":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11394239165":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11421811111":{"sx":"M","esp":1,"tn":0,"sep":"pos","fix":""},"12379494320":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11411507193":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11159833184":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11527856135":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11363494139":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11375505114":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11208429132":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11358686114":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11409199118":{"sx":"F","esp":1,"tn":0,"sep":"nada","fix":""},"11307006159":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11248929152":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11770964398":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11247909182":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11298233186":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11545057150":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11450604129":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11527877132":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11333659148":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11521770107":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11283422190":{"sx":"F","esp":1,"tn":0,"sep":"pos","fix":""},"11452499144":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11207470155":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11213855160":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11160864179":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11232238155":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11241593124":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11160457107":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11504220170":{"sx":"M","esp":1,"tn":0,"sep":"pos","fix":""},"11307572189":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11140076175":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11518981127":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11471955109":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11477617108":{"sx":"M","esp":1,"tn":0,"sep":"nada","fix":""},"11486744117":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11299857175":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11523272163":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11543168159":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11249329175":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11385212136":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11311635165":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"16124101971":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11299573142":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11520739150":{"sx":"F","esp":1,"tn":0,"sep":"nada","fix":""},"11357759150":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11416957154":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11457722186":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11432326155":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11155105176":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11257197100":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11205764151":{"sx":"F","esp":1,"tn":0,"sep":"nada","fix":""},"11247162117":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11342693159":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11233523139":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11518963145":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11232054186":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11389594130":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11332444164":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11270650173":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11138568155":{"sx":"M","esp":1,"tn":0,"sep":"imp","fix":""},"11293256102":{"sx":"M","esp":0,"tn":0,"sep":"imp","fix":""},"11149818182":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"12739525532":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11238122175":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11332848176":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11231318139":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11389563170":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11230699139":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11465544194":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11177351170":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11323890114":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11501628135":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11481189182":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11174743131":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11495709116":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11495865169":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11362155144":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11256431109":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11530143195":{"sx":"M","esp":1,"tn":0,"sep":"nada","fix":""},"11188185128":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11493479105":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11282241192":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11269724100":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11167642104":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11238116108":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11412207177":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"12079728350":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11512370193":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11472647165":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11468187180":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11320875114":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11485073103":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11202618138":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11457101157":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11144853141":{"sx":"F","esp":0,"tn":0,"sep":"pos","fix":""},"11273464150":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11123121109":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11545042128":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11324144157":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11257291122":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11543453198":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11214420133":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11262912180":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11460472152":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"11287525148":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11173715142":{"sx":"M","esp":0,"tn":0,"sep":"pos","fix":""},"11292424125":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""},"59368447810":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11338859188":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11215492170":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11275602126":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11174932104":{"sx":"M","esp":0,"tn":0,"sep":"nada","fix":""},"11239532105":{"sx":"F","esp":0,"tn":0,"sep":"nada","fix":""}},"pares":[],"p":["0","40","40","20","20","20","20","20","22","2","2","3","3","4","4"]},S={al:[],pares:[],seed:1,plano:null,novArquivo:false};
+function aplicarMarcacoes(d,aplicarParams){
+  if(!d)return 0;
+  var aplic=0;
+  S.al.forEach(function(a){
+    var querTn=!a.novo&&PEDIR_TROCA.has(chave(a.nome))?1:0;
+    if(d.m&&d.m[a.id]){
+      a.m=Object.assign({sx:'?',esp:0,tn:0,sep:'nada',fix:''},d.m[a.id],{tn:(d===MARCACOES_PADRAO||d.m[a.id].tn==null)?querTn:(d.m[a.id].tn?1:0)});
+      aplic++;
+    }else if(querTn){
+      a.m=Object.assign({sx:'?',esp:0,tn:0,sep:'nada',fix:''},a.m,{tn:1});
+      aplic++;
+    }
+  });
+  var m=mapa();
+  if(d.pares&&d.pares.length){
+    S.pares=d.pares.filter(function(p){return m[p.a]&&m[p.b]});
+  }
+  if(aplicarParams&&d.p){
+    d.p.forEach(function(v,i){if(PID[i])$(PID[i]).value=v});
+  }
+  return aplic;
+}
 function turnoDe(a,t){return t.m.tn?(a==='MATUTINO'?'VESPERTINO':'MATUTINO'):a}
 function tf(a){return turnoDe(a.turno,a)}
 function cf(e){return[+$('m'+e).value||0,+$('v'+e).value||0]}
@@ -7184,8 +7163,9 @@ function tnDe(e,l){return LET.indexOf(l)<cf(e)[0]?'MATUTINO':'VESPERTINO'}
 function carregar(txt){
   var all=lerAlunos(txt),seen={};S.t26={3:{M:0,V:0},4:{M:0,V:0},5:{M:0,V:0}};all.forEach(function(a){var m=/^INFANTIL (\d)/.exec(a.turma);if(m&&S.t26[m[1]]&&!seen[a.turma]){seen[a.turma]=1;S.t26[m[1]][/^MAT/.test(a.turno)?'M':'V']++}});
   S.base=all.filter(function(a){return /^INFANTIL [34]\b/.test(a.turma)&&ativo(a)}).map(function(a){
-    a.id=a.cpf||(chave(a.nome)+a.nasc);a.e=/^INFANTIL 3/.test(a.turma)?4:5;a.m={sx:inferirSexo(a.nome),esp:0,tn:PEDIR_TROCA.has(chave(a.nome))?1:0,sep:'nada',fix:''};a.t=a.turno;return a});
+    a.nasc=normDataStr(a.nasc);a.id=idAluno(a.nome,a.cpf,a.nasc);a.e=/^INFANTIL 3/.test(a.turma)?4:5;a.m={sx:inferirSexo(a.nome),esp:0,tn:PEDIR_TROCA.has(chave(a.nome))?1:0,sep:'nada',fix:''};a.t=a.turno;return a});
   S.trocasMarcadas=S.base.filter(function(a){return a.m.tn}).length;
+  var achados={};S.base.forEach(function(a){if(a.m.tn)achados[chave(a.nome)]=1});S.trocasNaoAchadas=PEDIR_TROCA_NOMES.filter(function(n){return !achados[chave(n)]});
   S.nov=[];S.novArquivo=false;juntar();S.pares=[];S.plano=null;
 }
 function juntar(){S.al=S.base.concat(S.nov||[]);S.al.sort(function(x,y){return x.turma.localeCompare(y.turma,'pt-BR',{numeric:true})||x.nome.localeCompare(y.nome,'pt-BR')})}
@@ -7205,25 +7185,26 @@ function lerNovatos(buf){
   var h=rows[hi].map(chave),col=function(re){return h.findIndex(function(c){return re.test(c)})},C={n:col(/^(NOME|ALUNO|CRIANCA)/),b:col(/(NASC|NASCIMENTO|DATA DE NASC|DATA NASC)/),t:col(/^(TURNO|PERIODO)/)};
   if(C.b<0)throw new Error('Não achei a coluna Data de nascimento.');
   var g=function(r,i){return i>=0?String(r[i]||'').trim():''},lista=[],vis={},fora=0,sem=0;
-  rows.slice(hi+1).forEach(function(r){var nome=g(r,C.n).toUpperCase();if(!nome)return;var nasc=g(r,C.b),e=etapaNascimento(nasc);if(!e){if(dataNasc(nasc))fora++;else sem++;return}
-    var id='N'+chave(nome)+nasc;if(vis[id])return;vis[id]=1;
+  rows.slice(hi+1).forEach(function(r){var rawNasc=r[C.b],nasc=normDataStr(rawNasc),nome=g(r,C.n).toUpperCase();if(!nome)return;var e=etapaNascimento(rawNasc);if(!e){if(dataNasc(rawNasc))fora++;else sem++;return}
+    var id=idAluno(nome,'',nasc);if(vis[id])return;vis[id]=1;
     var t=chave(g(r,C.t)),pref=/^(M|MAT|MANHA)/.test(t)?'MATUTINO':/^(V|VES|TARDE)/.test(t)?'VESPERTINO':'';
-    lista.push({id:id,nome:nome,cpf:'',nasc:nasc,turma:'NOVATO',e:e,novo:1,pref:pref,turno:'',sit:'',m:{sx:inferirSexo(nome),esp:0,tn:0,sep:'nada',fix:''}})});
+    lista.push({id:id,nome:nome,cpf:'',nasc:nasc,turma:'NOVATO',e:e,novo:1,pref:pref,turno:pref,t:pref,sit:'',m:{sx:inferirSexo(nome),esp:0,tn:0,sep:'nada',fix:''}})});
   return{lista:lista,fora:fora,sem:sem};
 }
 function turnoNormal(v){var s=chave(v);return /^(MAT|MANHA)/.test(s)?'MATUTINO':/^(VES|TARDE)/.test(s)?'VESPERTINO':''}
 function lerCsvFinal(texto){
-  var rows=linhasCsv(texto,';');if(!rows.length)throw new Error('O CSV final está vazio.');
-  var h=rows[0].map(chave),col=function(re){return h.findIndex(function(x){return re.test(x)})},C={n:col(/^NOME$/),cpf:col(/^CPF$/),b:col(/^NASCIMENTO$/),orig:col(/^TURMA ATUAL$/),e:col(/^ETAPA 2027$/),room:col(/^TURMA 2027$/),oldtn:col(/^TURNO ATUAL$/),tn:col(/^TURNO 2027$/),req:col(/^PEDE TROCA DE TURNO$/),sx:col(/^SEXO$/),sp:col(/^ESPECIAL$/),sep:col(/^SEPARACAO$/)};
+  var first=texto.split(/\r?\n/,1)[0],delim=first.indexOf(';')>=0?';':',',rows=linhasCsv(texto,delim);if(!rows.length)throw new Error('O CSV final está vazio.');
+  var cab=function(v){return semAcento(String(v||'').replace(/^\ufeff/,'').toUpperCase()).replace(/[^A-Z0-9]+/g,' ').trim()},h=rows[0].map(cab),col=function(re){return h.findIndex(function(x){return re.test(x)})},C={record:col(/^TIPO$/),n:col(/^NOME$/),cpf:col(/^CPF$/),b:col(/^NASCIMENTO$/),orig:col(/^TURMA ATUAL$/),e:col(/^ETAPA 2027$/),room:col(/^TURMA 2027$/),oldtn:col(/^TURNO ATUAL$/),tn:col(/^TURNO 2027$/),req:col(/^PEDE TROCA DE TURNO$/),sx:col(/^SEXO$/),sp:col(/^ESPECIAL$/),sep:col(/^SEPARACAO$/),cfg:{}};
+  [3,4,5].forEach(function(et){C.cfg[et]={m:col(new RegExp('^TURMAS MANHA '+et+'$')),v:col(new RegExp('^TURMAS TARDE '+et+'$')),n:col(new RegExp('^NOVAS PREVISTAS '+et+'$')),c:col(new RegExp('^CAPACIDADE DE REFERENCIA '+et+'$')),x:col(new RegExp('^MAXIMO POR TURMA '+et+'$'))}});C.enable3=col(/^INFANTIL 3 HABILITADO$/);
   if(C.n<0||C.e<0||C.room<0||C.tn<0)throw new Error('Esse CSV não tem as colunas Nome, Etapa 2027, Turma 2027 e Turno 2027.');
-  var get=function(r,i){return i>=0?String(r[i]||'').trim():''},yes=function(v){return /^(SIM|S|X|1|YES)$/i.test(v)},al=[],seen={};
-  rows.slice(1).forEach(function(r){var nome=get(r,C.n).toUpperCase();if(!nome)return;var etapa=chave(get(r,C.e)),room=chave(get(r,C.room)),mm=etapa.match(/INFANTIL\s*([345])/)||room.match(/INFANTIL\s*([345])/),lm=room.match(/([A-P])\s*$/);if(!mm||!lm)return;
+  var get=function(r,i){return i>=0?String(r[i]||'').trim():''},yes=function(v){return /^(SIM|S|X|1|YES)$/i.test(v)},al=[],seen={},config={};
+  rows.slice(1).forEach(function(r){if(C.record>=0&&/^CONFIG$/i.test(get(r,C.record))){[3,4,5].forEach(function(et){var z=C.cfg[et];['m','v','n','c','x'].forEach(function(k){if(z[k]>=0&&get(r,z[k])!=='')config[k+et]=+get(r,z[k])})});if(C.enable3>=0)config.novArquivo=yes(get(r,C.enable3));return}var nome=get(r,C.n).toUpperCase();if(!nome)return;var etapa=chave(get(r,C.e)),room=chave(get(r,C.room)),mm=etapa.match(/INFANTIL\s*([345])/)||room.match(/INFANTIL\s*([345])/),lm=room.match(/([A-P])\s*$/);if(!mm||!lm)return;
     var e=+mm[1],alvo=turnoNormal(get(r,C.tn));if(!alvo)return;var atual=turnoNormal(get(r,C.oldtn)),orig=get(r,C.orig),novo=/^NOVAT/.test(chave(orig)),troca=yes(get(r,C.req));if(!atual&&troca)atual=alvo==='MATUTINO'?'VESPERTINO':'MATUTINO';if(!atual)atual=alvo;
-    var cpf=get(r,C.cpf).replace(/\D/g,''),nasc=get(r,C.b),id=cpf||('F'+chave(nome)+nasc+e+lm[1]);if(seen[id])return;seen[id]=1;
+    var cpf=get(r,C.cpf).replace(/\D/g,''),nasc=normDataStr(get(r,C.b)),id=idAluno(nome,cpf,nasc);if(seen[id])return;seen[id]=1;
     var sx=chave(get(r,C.sx)),sep=chave(get(r,C.sep)),a={id:id,nome:nome,cpf:cpf,nasc:nasc,turma:orig||'NOVATO',turno:novo?alvo:atual,t:atual,e:e,novo:novo?1:0,pref:novo?alvo:'',sit:'',m:{sx:/^F/.test(sx)?'F':/^M/.test(sx)?'M':'?',esp:yes(get(r,C.sp))?1:0,tn:troca?1:0,sep:/URGENTE|IMPOSSIVEL/.test(sep)?'imp':/POSSIVEL/.test(sep)?'pos':'nada',fix:lm[1]}};al.push(a);
   });
-  if(!al.length)throw new Error('Não encontrei alunos válidos com etapa, turma e turno 2027.');
-  return al;
+  if(!al.length&&!Object.keys(config).length)throw new Error('Não encontrei alunos válidos nem as configurações da montagem.');
+  return{al:al,config:config};
 }
 function distribuirNovatos(){
   S.al.forEach(function(a){if(a.novo)a.turno=a.pref||''});
@@ -7233,8 +7214,11 @@ function distribuirNovatos(){
 }
 function mapa(){var o={};S.al.forEach(function(a){o[a.id]=a});return o}
 function desenharAl(){
-  var e=+$('fe').value,L=S.al.filter(function(a){return a.e===e});
-  var ult='';$('tb').innerHTML=L.map(function(a){var i=S.al.indexOf(a),cab='';if(a.turma!==ult){ult=a.turma;cab='<tr><td colspan="6" style="background:#eef2ff"><b>'+esc(a.turma)+'</b> <span class="m">'+(a.novo?'turno a definir ou informado no arquivo':esc(a.turno.toLowerCase()))+' · '+L.filter(function(x){return x.turma===a.turma}).length+' alunos</span></td></tr>'}return cab+'<tr'+(a.m.sx==='?'?' style="background:#fffbeb"':'')+'><td>'+esc(a.nome)+'</td><td>'+esc(a.turma.replace('INFANTIL ',''))+' '+esc(a.turno.slice(0,3))+'</td><td><select data-i="'+i+'" data-k="sx">'+['F','M','?'].map(function(v){return '<option'+(a.m.sx===v?' selected':'')+'>'+v+'</option>'}).join('')+'</select></td><td><input type="checkbox" data-i="'+i+'" data-k="esp"'+(a.m.esp?' checked':'')+'></td><td>'+(a.novo?'<span class="m">—</span>':'<input type="checkbox" data-i="'+i+'" data-k="tn"'+(a.m.tn?' checked':'')+'>')+'</td><td><select data-i="'+i+'" data-k="sep"'+(a.m.tn?' disabled title="Separação ignorada para aluno com troca de turno"':'')+'><option value="nada"'+((a.m.sep||'nada')==='nada'?' selected':'')+'>Nada</option><option value="pos"'+(a.m.sep==='pos'?' selected':'')+'>Possível</option><option value="imp"'+(a.m.sep==='imp'?' selected':'')+'>Urgente</option></select></td></tr>'}).join('');
+  var tbw=$('tbw'),sc=tbw?tbw.scrollTop:0;
+  var e=+$('fe').value,L=S.al.filter(function(a){return a.e===e}),cnt={};
+  L.forEach(function(x){cnt[x.turma]=(cnt[x.turma]||0)+1});
+  var ult='';$('tb').innerHTML=L.map(function(a){var i=S.al.indexOf(a),cab='';if(a.turma!==ult){ult=a.turma;cab='<tr><td colspan="6" style="background:#eef2ff"><b>'+esc(a.turma)+'</b> <span class="m">'+(a.novo?'turno a definir ou informado no arquivo':esc((a.t||a.turno).toLowerCase()))+' · '+cnt[a.turma]+' alunos</span></td></tr>'}return cab+'<tr'+(a.m.sx==='?'?' style="background:#fffbeb"':'')+'><td>'+esc(a.nome)+'</td><td>'+esc(a.turma.replace('INFANTIL ',''))+' '+esc((a.t||a.turno).slice(0,3))+'</td><td><select data-i="'+i+'" data-k="sx">'+['F','M','?'].map(function(v){return '<option'+(a.m.sx===v?' selected':'')+'>'+v+'</option>'}).join('')+'</select></td><td><input type="checkbox" data-i="'+i+'" data-k="esp"'+(a.m.esp?' checked':'')+'></td><td>'+(a.novo?'<span class="m">—</span>':'<input type="checkbox" data-i="'+i+'" data-k="tn"'+(a.m.tn?' checked':'')+'>')+'</td><td><select data-i="'+i+'" data-k="sep"'+(a.m.tn?' disabled title="Separação ignorada para aluno com troca de turno"':'')+'><option value="nada"'+((a.m.sep||'nada')==='nada'?' selected':'')+'>Nada</option><option value="pos"'+(a.m.sep==='pos'?' selected':'')+'>Possível</option><option value="imp"'+(a.m.sep==='imp'?' selected':'')+'>Urgente</option></select></td></tr>'}).join('');
+  if(tbw)tbw.scrollTop=sc;
   var q=S.al.filter(function(a){return a.m.sx==='?'}).length;$('ss').textContent=q?q+' aluno(s) com sexo "?" — defina.':'';
   var G={},ord=[],m=mapa();S.pares.forEach(function(p){p.g=p.g||('g'+Math.random().toString(36).slice(2));if(!G[p.g]){G[p.g]={n:p.n,ids:[]};ord.push(p.g)}[p.a,p.b].forEach(function(x){if(G[p.g].ids.indexOf(x)<0)G[p.g].ids.push(x)})});
   $('lp').innerHTML=ord.map(function(k){var g=G[k];return '<div>'+(g.n==='imp'?'<b class="e">Urgente</b>':'<b class="w">Possível</b>')+': '+g.ids.map(function(x){return m[x]?esc(m[x].nome)+' <span class="m">('+esc(m[x].turma.replace('INFANTIL ',''))+')</span>':'?'}).join(' × ')+' <button class="s" data-rp="'+k+'">remover</button></div>'}).join('');
@@ -7246,6 +7230,17 @@ function resolver(L,T,mx,pares,seed,lt){
   ord.forEach(function(k,j){a[k]=j%T});var fr=[];
   L.forEach(function(s,k){var f=lt.indexOf(s.m.fix);if(f>=0)a[k]=f;else fr.push(k)});
   var P=pares.filter(function(p){return idx[p.a]!=null&&idx[p.b]!=null&&!L[idx[p.a]].m.tn&&!L[idx[p.b]].m.tn}).map(function(p){return[idx[p.a],idx[p.b],p.n==='imp'?1e4:150]});
+  var parSet={};P.forEach(function(p){parSet[p[0]+'|'+p[1]]=1;parSet[p[1]+'|'+p[0]]=1});
+  for(var x1=0;x1<n;x1++)for(var x2=x1+1;x2<n;x2++){
+    if(parSet[x1+'|'+x2])continue;
+    var s1=L[x1],s2=L[x2];
+    if(s1.m.tn||s2.m.tn||s1.novo||s2.novo||s1.turma!==s2.turma)continue;
+    var sp1=s1.m.sep||'nada',sp2=s2.m.sep||'nada';
+    if(sp1!=='nada'&&sp2!=='nada'){
+      var w=(sp1==='imp'||sp2==='imp')?1e4:150;
+      P.push([x1,x2,w]);
+    }
+  }
   var og={},no=0;L.forEach(function(s){if(og[s.turma]==null)og[s.turma]=no++});var O=L.map(function(s){return og[s.turma]}),NR=L.map(function(s){return s.m.tn||s.novo?0:1});
   var F=0,M=0,E=0;L.forEach(function(s){if(s.m.sx==='F')F++;if(s.m.sx==='M')M++;if(s.m.esp)E++});
   function cost(){var c=0,t,N=[],f=[],m=[],e=[];for(t=0;t<T;t++){N[t]=f[t]=m[t]=e[t]=0}
@@ -7275,14 +7270,26 @@ function card(p,e,mx,av,m){
   var f=0,mm=0,sp=0,pz=0,nv=0,og={},ids={};
   p.al.forEach(function(a){if(a.m.sx==='F')f++;if(a.m.sx==='M')mm++;if(a.m.esp)sp++;ids[a.id]=1;if(a.novo)nv++;else if(!a.m.tn)og[a.turma]=(og[a.turma]||0)+1});
   Object.keys(og).forEach(function(k){if(og[k]<3)av.push('Infantil '+e+' '+p.l+': só '+og[k]+' aluno(s) vindos da turma '+esc(k.replace('INFANTIL ',''))+'.')});
-  S.pares.forEach(function(x){if(ids[x.a]&&ids[x.b]&&!m[x.a].m.tn&&!m[x.b].m.tn){if(x.n==='imp')av.push('Separação urgente não atendida: '+esc(m[x.a].nome)+' e '+esc(m[x.b].nome)+' (Infantil '+e+' '+p.l+').');else pz++}});
+  var vistosPar={};
+  S.pares.forEach(function(x){if(ids[x.a]&&ids[x.b]&&!m[x.a].m.tn&&!m[x.b].m.tn){vistosPar[x.a+'|'+x.b]=1;vistosPar[x.b+'|'+x.a]=1;if(x.n==='imp')av.push('Separação urgente não atendida: '+esc(m[x.a].nome)+' e '+esc(m[x.b].nome)+' (Infantil '+e+' '+p.l+').');else pz++}});
+  for(var ci=0;ci<p.al.length;ci++)for(var cj=ci+1;cj<p.al.length;cj++){
+    var a1=p.al[ci],a2=p.al[cj];
+    if(vistosPar[a1.id+'|'+a2.id])continue;
+    if(a1.m.tn||a2.m.tn||a1.novo||a2.novo||a1.turma!==a2.turma)continue;
+    var sp1=a1.m.sep||'nada',sp2=a2.m.sep||'nada';
+    if(sp1!=='nada'&&sp2!=='nada'){
+      if(sp1==='imp'||sp2==='imp')av.push('Separação urgente (mesma turma origem '+esc(a1.turma.replace('INFANTIL ',''))+') não atendida: '+esc(a1.nome)+' e '+esc(a2.nome)+' (Infantil '+e+' '+p.l+').');
+      else pz++;
+    }
+  }
   if(p.al.length>mx)av.push('Infantil '+e+' '+p.l+' passa do máximo por turma ('+p.al.length+' alunos, máximo '+mx+').');
   var n=p.al.length||1;
-  return '<div class="tc"><div class="th"><b>Infantil '+e+' '+p.l+'</b><span>'+p.al.length+' alunos · '+Math.max(0,mx-p.al.length)+' vagas até o máximo de '+mx+'</span></div>'+
+  var ref=+$('c'+e).value||mx;
+  return '<div class="tc"><div class="th"><b>Infantil '+e+' '+p.l+'</b><span>'+p.al.length+' alunos'+(p.al.length>ref?' <b class="w">(acima ref. '+ref+')</b>':'')+' · '+Math.max(0,mx-p.al.length)+' vagas até máx. '+mx+'</span></div>'+
   '<div class="bar"><i class="bf" style="width:'+(f/n*100)+'%"></i><i class="bm" style="width:'+(mm/n*100)+'%"></i></div>'+
   '<div class="st"><span>♀ '+f+'</span><span>♂ '+mm+'</span><span>★ '+sp+' especiais</span>'+(pz?'<span class="w">'+pz+' "possível" juntos</span>':'')+'</div>'+
   '<div class="m">Origem: '+Object.keys(og).sort().map(function(k){return esc(k.replace('INFANTIL ',''))+' ('+og[k]+')'}).join(' · ')+(nv?' · novatos ('+nv+')':'')+'</div><table>'+
-  p.al.map(function(a,k){return '<tr><td class="n">'+(k+1)+'</td><td>'+esc(a.nome)+(a.m.esp?' <b class="sp">★</b>':'')+(a.m.tn?' <span class="tg">troca de turno</span>':'')+(!a.m.tn&&a.m.sep&&a.m.sep!=='nada'?' <span class="tg">separação '+(a.m.sep==='imp'?'urgente':'possível')+'</span>':'')+(a.novo?' <span class="tg">novato</span>':'')+'</td><td><span class="x '+(a.m.sx==='F'?'f':a.m.sx==='M'?'g':'q')+'">'+a.m.sx+'</span></td><td class="m">'+esc(a.turma.replace('INFANTIL ',''))+'</td><td class="np"><select data-mv="'+S.al.indexOf(a)+'">'+todas(e).map(function(l){return '<option'+(l===p.l?' selected':'')+'>'+l+'</option>'}).join('')+'</select></td></tr>'}).join('')+'</table></div>';
+  p.al.map(function(a,k){return '<tr><td class="n">'+(k+1)+'</td><td>'+esc(a.nome)+(a.m.esp?' <b class="sp">★</b>':'')+(a.m.tn?' <span class="tg">troca de turno</span>':'')+(!a.m.tn&&a.m.sep&&a.m.sep!=='nada'?' <span class="tg">separação '+(a.m.sep==='imp'?'urgente':'possível')+'</span>':'')+(a.novo?' <span class="tg">novato</span>':'')+'</td><td><span class="x '+(a.m.sx==='F'?'f':a.m.sx==='M'?'g':'q')+'">'+a.m.sx+'</span></td><td class="m">'+esc(a.turma.replace('INFANTIL ',''))+'</td><td class="np"><select data-mv="'+S.al.indexOf(a)+'">'+todas(e).map(function(l){return '<option'+(l===p.l?' selected':'')+'>'+l+'</option>'}).join('')+'</select> <label title="Travar nesta turma"><input type="checkbox" data-lk="'+S.al.indexOf(a)+'"'+(a.m.fix===p.l?' checked':'')+'>🔒</label></td></tr>'}).join('')+'</table></div>';
 }
 function mostrar(){
   var av=[],m=mapa(),q=S.al.filter(function(a){return a.m.sx==='?'}).length,out='';
@@ -7307,13 +7314,22 @@ function moverManual(a,l){
   if(!ok){mostrar();return}
   var dest=S.plano.find(function(p){return p.e===e&&p.tn===tn&&p.l===l});if(!dest){dest={e:e,tn:tn,l:l,al:[]};S.plano.push(dest)}
   orig.al.splice(orig.al.indexOf(a),1);dest.al.push(a);a.m.fix=l;
-  if(a.novo){a.pref=tn;a.turno=tn;a.m.tn=0}else a.m.tn=(tn!==a.turno);
+  if(a.novo){a.turno=tn;a.m.tn=0}else{var baseTn=a.t||a.turno;a.m.tn=(tn!==baseTn)?1:0}
   mostrar();desenharAl();
 }
 function csv(){
   var l=['Nome;CPF;Nascimento;Turma atual;Etapa 2027;Turma 2027;Turno atual;Turno 2027;Pede troca de turno;Sexo;Especial;Separação'];
   S.plano.forEach(function(p){p.al.forEach(function(a){l.push([a.nome,a.cpf,a.nasc,a.turma,'INFANTIL '+p.e,'INFANTIL '+p.e+' '+p.l,a.novo?'':(a.t||a.turno),p.tn,a.m.tn?'SIM':'',a.m.sx,a.m.esp?'SIM':'',a.m.sep==='imp'?'Urgente':a.m.sep==='pos'?'Possível':'Nada'].join(';'))})});
   baixar(l.join('\r\n'),'turmas_2027.csv','text/csv;charset=utf-8');
+}
+function csvCel(v){var s=String(v==null?'':v);return /[;"\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
+function csvContinuacao(){
+  var h=['Tipo','Nome','CPF','Nascimento','Turma atual','Etapa 2027','Turma 2027','Turno atual','Turno 2027','Pede troca de turno','Sexo','Especial','Separação'];
+  [3,4,5].forEach(function(e){h.push('Turmas manhã '+e,'Turmas tarde '+e,'Novas previstas '+e,'Capacidade de referência '+e,'Máximo por turma '+e)});h.push('Infantil 3 habilitado');
+  var cfg=['CONFIG'];while(cfg.length<13)cfg.push('');[3,4,5].forEach(function(e){cfg.push($('m'+e).value,$('v'+e).value,$('n'+e).value,$('c'+e).value,$('x'+e).value)});cfg.push(S.novArquivo?'SIM':'NAO');
+  var l=[h,cfg].map(function(r){return r.map(csvCel).join(';')});
+  S.plano.forEach(function(p){p.al.forEach(function(a){var row=['ALUNO',a.nome,a.cpf,a.nasc,a.turma,'INFANTIL '+p.e,'INFANTIL '+p.e+' '+p.l,a.novo?'':(a.t||a.turno),p.tn,a.m.tn?'SIM':'',a.m.sx,a.m.esp?'SIM':'',a.m.sep==='imp'?'Urgente':a.m.sep==='pos'?'Possível':'Nada'];while(row.length<13)row.push('');[3,4,5].forEach(function(){row.push('','','','','')});row.push('');l.push(row.map(csvCel).join(';'))})});
+  baixar(l.join('\r\n'),'continuacao_turmas_2027.csv','text/csv;charset=utf-8');
 }
 function baixar(t,n,ty){var u=URL.createObjectURL(new Blob(['\ufeff'+t],{type:ty})),a=document.createElement('a');a.href=u;a.download=n;a.click();setTimeout(function(){URL.revokeObjectURL(u)},500)}
 ROOT.addEventListener('change',function(e){var t=e.target,i=t.getAttribute('data-i'),mv=t.getAttribute('data-mv');
@@ -7324,15 +7340,15 @@ $('fe').onchange=desenharAl;
 $('bn').onclick=function(){S.nov=[];S.novArquivo=false;juntar();slots();desenharAl();$('sn').className='m';$('sn').textContent='Novatos removidos.'};
 $('fn').onchange=async function(e){var f=e.target.files[0];if(!f)return;
   try{if(typeof XLSX==='undefined')throw new Error('Não consegui carregar o leitor de Excel (é preciso internet na primeira abertura).');
-    var r=lerNovatos(await f.arrayBuffer());S.base=S.base||[];S.nov=r.lista;S.novArquivo=true;juntar();$('n3').value=r.lista.filter(function(a){return a.e===3}).length;slots();desenharAl();$('r').classList.remove('h');
+    var r=lerNovatos(await f.arrayBuffer());S.base=S.base||[];S.nov=r.lista;S.novArquivo=true;juntar();[3,4,5].forEach(function(et){var qn=r.lista.filter(function(a){return a.e===et}).length;if(qn>0||et===3)$('n'+et).value=Math.max(qn,+$('n'+et).value||0)});slots();desenharAl();$('r').classList.remove('h');
     $('sn').className=r.sem||r.fora?'w':'k';$('sn').textContent=r.lista.length+' novatos classificados pela idade em 31/03/2027 (Infantil 3: '+r.lista.filter(function(a){return a.e===3}).length+', Infantil 4: '+r.lista.filter(function(a){return a.e===4}).length+', Infantil 5: '+r.lista.filter(function(a){return a.e===5}).length+'). Turno informado: '+r.lista.filter(function(a){return a.pref}).length+'; sem preferência: '+r.lista.filter(function(a){return !a.pref}).length+'.'+(r.fora?' · '+r.fora+' fora das idades 3 a 5 ignorados':'')+(r.sem?' · '+r.sem+' sem data reconhecida ignorados':'')+' Gere as turmas.'}
   catch(x){$('sn').className='e';$('sn').textContent=x.message||'Não consegui ler o arquivo.'}};
 $('ff').onchange=async function(e){var f=e.target.files[0];if(!f)return;try{
-  var al=lerCsvFinal(decodificarTexto(await f.arrayBuffer()));S.base=al.filter(function(a){return !a.novo});S.nov=al.filter(function(a){return a.novo});S.al=al;S.pares=[];S.novArquivo=S.nov.some(function(a){return a.e===3});S.plano=[];S.sem=[];
-  var letrasVistas={};al.forEach(function(a){var k=a.e+'|'+tf(a);(letrasVistas[k]=letrasVistas[k]||[]).push(LET.indexOf(a.m.fix))});[3,4,5].forEach(function(et){var mi=letrasVistas[et+'|MATUTINO']||[],vi=letrasVistas[et+'|VESPERTINO']||[],minV=vi.length?Math.min.apply(Math,vi):-1,maxV=vi.length?Math.max.apply(Math,vi):-1,maxM=mi.length?Math.max.apply(Math,mi):-1,mn=minV>=0?minV:maxM+1;$('m'+et).value=Math.max(0,mn);$('v'+et).value=maxV>=mn?maxV-mn+1:0});
-  [3,4,5].forEach(function(et){$('n'+et).value=S.nov.filter(function(a){return a.e===et}).length});
+  var d=lerCsvFinal(decodificarTexto(await f.arrayBuffer())),al=d.al,cfg=d.config;S.base=al.filter(function(a){return !a.novo});S.nov=al.filter(function(a){return a.novo});S.al=al;S.pares=[];S.novArquivo=cfg.novArquivo!=null?cfg.novArquivo:S.nov.some(function(a){return a.e===3});S.plano=[];S.sem=[];$('t26').textContent='— (restaurado do CSV de continuação)';
+  var letrasVistas={};al.forEach(function(a){var k=a.e+'|'+tf(a);(letrasVistas[k]=letrasVistas[k]||[]).push(LET.indexOf(a.m.fix))});[3,4,5].forEach(function(et){var mi=letrasVistas[et+'|MATUTINO']||[],vi=letrasVistas[et+'|VESPERTINO']||[],minV=vi.length?Math.min.apply(Math,vi):-1,maxV=vi.length?Math.max.apply(Math,vi):-1,maxM=mi.length?Math.max.apply(Math,mi):-1,mn=minV>=0?minV:maxM+1;if(cfg['m'+et]!=null&&cfg['v'+et]!=null){$('m'+et).value=cfg['m'+et];$('v'+et).value=cfg['v'+et]}else{$('m'+et).value=Math.max(0,mn);$('v'+et).value=maxV>=mn?maxV-mn+1:0}['n','c','x'].forEach(function(k){if(cfg[k+et]!=null)$((k==='n'?'n':k==='c'?'c':'x')+et).value=cfg[k+et]});if(cfg['n'+et]==null)$('n'+et).value=S.nov.filter(function(a){return a.e===et}).length});
   var grupos={};al.forEach(function(a){var tn=tf(a),key=[a.e,tn,a.m.fix].join('|');if(!grupos[key])grupos[key]={e:a.e,tn:tn,l:a.m.fix,al:[]};grupos[key].al.push(a)});Object.keys(grupos).forEach(function(k){S.plano.push(grupos[k])});
-  $('fe').value=String(al[0].e);$('r').classList.remove('h');$('sa').className='k';$('sa').textContent=al.length+' alunos carregados do CSV final. As turmas existentes foram restauradas; ajuste os destinos ou gere outra distribuição.';slots();desenharAl();mostrar()
+  [3,4,5].forEach(function(et){if(et===3&&!S.novArquivo)return;todas(et).forEach(function(l){var tn=tnDe(et,l);if(!S.plano.some(function(p){return p.e===et&&p.l===l}))S.plano.push({e:et,tn:tn,l:l,al:[]})})});
+  $('fe').value=String(al.length?al[0].e:4);$('r').classList.remove('h');$('sa').className='k';$('sa').textContent=al.length+' alunos carregados do CSV final. As turmas e configurações foram restauradas; ajuste os destinos ou gere outra distribuição.';slots();desenharAl();mostrar()
   }catch(x){$('sa').className='e';$('sa').textContent=x.message||'Não consegui ler o CSV final.'}};
 function slots(){var ts=[];S.al.forEach(function(a){if(ts.indexOf(a.turma)<0)ts.push(a.turma)});
   ['a','b','c'].forEach(function(k){$('sl'+k).innerHTML='<option value="">Turma…</option>'+ts.map(function(x){return '<option value="'+esc(x)+'">'+esc(x.replace('INFANTIL ',''))+'</option>'}).join('');$('p'+k).innerHTML='<option value="">Aluno…</option>'})}
@@ -7344,17 +7360,358 @@ $('bp').onclick=function(){var m=mapa(),X=['pa','pb','pc'].map(function(i){retur
 $('bg').onclick=function(){S.al.forEach(function(a){a.m.fix=''});gerar()};
 $('bo').onclick=function(){S.seed++;gerar()};
 $('be').onclick=function(){if(!S.plano){alert('Gere as turmas primeiro.');return}csv()};
+$('bc').onclick=function(){if(!S.plano){alert('Gere ou carregue uma montagem primeiro.');return}csvContinuacao()};
 $('bs').onclick=function(){var m={};S.al.forEach(function(a){m[a.id]=a.m});baixar(JSON.stringify({m:m,pares:S.pares,p:PID.map(function(i){return $(i).value})}),'marcacoes_turmas_2027.json','application/json')};
-$('fm').onchange=async function(e){var f=e.target.files[0];if(!f||!S.al.length)return;try{var d=JSON.parse(decodificarTexto(await f.arrayBuffer()));
-  S.al.forEach(function(a){if(d.m[a.id])a.m=d.m[a.id]});S.pares=d.pares||[];(d.p||[]).forEach(function(v,i){$(PID[i]).value=v});desenharAl()}catch(x){alert('Arquivo de marcações inválido.')}};
+function destPlanoAluno(a){
+  if(!S.plano)return '—';
+  var p=S.plano.find(function(x){return x.al.indexOf(a)>=0});
+  return p?('Infantil '+p.e+' '+p.l+' ('+(p.tn==='MATUTINO'?'Manhã':'Tarde')+')'):'—';
+}
+function mostrarRelatorio(tipo){
+  var rel=$('rel'),bf=$('bl_fechar');
+  if(!S.al.length){alert('Carregue primeiro a lista de alunos.');return}
+  bf.classList.remove('h');
+  var titulo='',linhas='',csvBtn='';
+  if(tipo==='sep'){
+    titulo='Lista de separação por turma (origem)';
+    var porTurma={};
+    S.al.filter(function(a){return (a.m.sep&&a.m.sep!=='nada')||S.pares.some(function(p){return p.a===a.id||p.b===a.id})}).forEach(function(a){
+      var k=a.turma||'SEM TURMA';(porTurma[k]=porTurma[k]||[]).push(a);
+    });
+    var turmas=Object.keys(porTurma).sort(function(x,y){return x.localeCompare(y,'pt-BR',{numeric:true})});
+    if(!turmas.length){
+      linhas='<p class="m">Nenhum aluno marcado para separação.</p>';
+    }else{
+      linhas=turmas.map(function(tm){
+        var arr=porTurma[tm];
+        return '<h3 class="tm" style="margin-top:10px">'+esc(tm)+' ('+arr.length+' aluno(s))</h3><table><thead><tr><th>Aluno</th><th>CPF</th><th>Turno hoje</th><th>Nível</th><th>Status troca turno</th><th>Turma 2027</th></tr></thead><tbody>'+
+          arr.map(function(a){
+            var nv=a.m.sep==='imp'?'<b class="e">Urgente</b>':a.m.sep==='pos'?'<b class="w">Possível</b>':'<span class="tg">Par vinculado</span>';
+            return '<tr><td>'+esc(a.nome)+'</td><td class="m">'+esc(a.cpf||'—')+'</td><td>'+esc((a.t||a.turno||'—').toLowerCase())+'</td><td>'+nv+'</td><td>'+(a.m.tn?'<span class="w">Pede troca (ignora sep.)</span>':'Mantém turno')+'</td><td>'+esc(destPlanoAluno(a))+'</td></tr>';
+          }).join('')+'</tbody></table>';
+      }).join('');
+    }
+  }else if(tipo==='tn'){
+    var arrTn=S.al.filter(function(a){return a.m.tn});
+    titulo='Lista de pedidos de troca de turno ('+arrTn.length+' aluno(s))';
+    if(!arrTn.length){
+      linhas='<p class="m">Nenhum pedido de troca de turno marcado.</p>';
+    }else{
+      linhas='<table><thead><tr><th>#</th><th>Aluno</th><th>CPF</th><th>Turma hoje</th><th>Turno atual</th><th>Novo turno desejado</th><th>Especial</th><th>Turma 2027</th></tr></thead><tbody>'+
+        arrTn.map(function(a,i){
+          var orig=a.t||a.turno||'';
+          var novoTn=orig==='MATUTINO'?'VESPERTINO':orig==='VESPERTINO'?'MATUTINO':'—';
+          return '<tr><td class="n">'+(i+1)+'</td><td>'+esc(a.nome)+'</td><td class="m">'+esc(a.cpf||'—')+'</td><td>'+esc(a.turma)+'</td><td>'+esc(orig.toLowerCase())+'</td><td><b>'+esc(novoTn.toLowerCase())+'</b></td><td>'+(a.m.esp?'<b class="sp">★ Sim</b>':'Não')+'</td><td>'+esc(destPlanoAluno(a))+'</td></tr>';
+        }).join('')+'</tbody></table>';
+    }
+  }else if(tipo==='esp'){
+    var arrEsp=S.al.filter(function(a){return a.m.esp});
+    titulo='Lista de alunos especiais ('+arrEsp.length+' aluno(s))';
+    if(!arrEsp.length){
+      linhas='<p class="m">Nenhum aluno especial marcado.</p>';
+    }else{
+      linhas='<table><thead><tr><th>#</th><th>Aluno</th><th>CPF</th><th>Turma hoje</th><th>Turno hoje</th><th>Etapa 2027</th><th>Pede troca</th><th>Separação</th><th>Turma 2027</th></tr></thead><tbody>'+
+        arrEsp.map(function(a,i){
+          var sepTxt=a.m.sep==='imp'?'Urgente':a.m.sep==='pos'?'Possível':'—';
+          return '<tr><td class="n">'+(i+1)+'</td><td>'+esc(a.nome)+'</td><td class="m">'+esc(a.cpf||'—')+'</td><td>'+esc(a.turma)+'</td><td>'+esc((a.t||a.turno||'—').toLowerCase())+'</td><td>Infantil '+a.e+'</td><td>'+(a.m.tn?'Sim':'Não')+'</td><td>'+sepTxt+'</td><td>'+esc(destPlanoAluno(a))+'</td></tr>';
+        }).join('')+'</tbody></table>';
+    }
+  }
+  rel.innerHTML='<div class="c"><h2>'+esc(titulo)+'</h2>'+linhas+'</div>';
+}
+$('bl_sep').onclick=function(){mostrarRelatorio('sep')};
+$('bl_tn').onclick=function(){mostrarRelatorio('tn')};
+$('bl_esp').onclick=function(){mostrarRelatorio('esp')};
+$('bl_fechar').onclick=function(){$('rel').innerHTML='';this.classList.add('h')};
+
+$('fm').onchange=async function(e){var f=e.target.files[0];if(!f)return;if(!S.al.length){alert('Carregue primeiro a lista de alunos (CSV ou novatos) antes de importar as marcações.');e.target.value='';return}try{var d=JSON.parse(decodificarTexto(await f.arrayBuffer())),aplic=aplicarMarcacoes(d,true);desenharAl();alert('Marcações aplicadas para '+aplic+' aluno(s) e '+S.pares.length+' par(es) de separação.')}catch(x){alert('Arquivo de marcações inválido.')}};
+
 $('fa').onchange=async function(e){var f=e.target.files[0];if(!f)return;try{carregar(decodificarTexto(await f.arrayBuffer()));
-  if(!S.al.length)throw 0;$('sa').textContent=S.al.length+' alunos encontrados (Infantil 4: '+S.al.filter(function(a){return a.e===4}).length+', Infantil 5: '+S.al.filter(function(a){return a.e===5}).length+'). '+S.trocasMarcadas+' pedidos de troca de turno da tabela Renovação 2026 pré-marcados.';$('sa').className='k';$('t26').innerHTML=[3,4,5].map(function(e){return 'Infantil '+e+': '+S.t26[e].M+' manhã · '+S.t26[e].V+' tarde'}).join('<br>');[4,5].forEach(function(e){$('m'+e).value=S.t26[e].M;$('v'+e).value=S.t26[e].V});$('fe').value='4';$('r').classList.remove('h');$('av').innerHTML=$('pl').innerHTML='';slots();desenharAl()}
+  if(!S.al.length)throw 0;
+  var aplicPadrao=aplicarMarcacoes(MARCACOES_PADRAO,true);
+  var tnCount=S.al.filter(function(a){return a.m.tn}).length;
+  var sepCount=S.al.filter(function(a){return a.m.sep&&a.m.sep!=='nada'}).length;
+  var espCount=S.al.filter(function(a){return a.m.esp}).length;
+  var naoAchadosTn=PEDIR_TROCA_NOMES.filter(function(n){return !S.al.some(function(a){return !a.novo&&chave(a.nome)===chave(n)})});
+  $('sa').textContent=S.al.length+' alunos encontrados (Infantil 4: '+S.al.filter(function(a){return a.e===4}).length+', Infantil 5: '+S.al.filter(function(a){return a.e===5}).length+'). Regras aplicadas automaticamente: '+tnCount+' trocas de turno (de '+PEDIR_TROCA_NOMES.length+' na lista), '+sepCount+' separações e '+espCount+' especiais.'+(naoAchadosTn.length?' Não encontrados no CSV: '+naoAchadosTn.join('; ')+'.':'');
+  $('sa').className=naoAchadosTn.length?'w':'k';$('t26').innerHTML=[3,4,5].map(function(e){return 'Infantil '+e+': '+S.t26[e].M+' manhã · '+S.t26[e].V+' tarde'}).join('<br>');[4,5].forEach(function(e){$('m'+e).value=S.t26[e].M;$('v'+e).value=S.t26[e].V});$('fe').value='4';$('r').classList.remove('h');$('av').innerHTML=$('pl').innerHTML=$('rel').innerHTML='';$('bl_fechar').classList.add('h');slots();desenharAl()}
   catch(x){$('sa').textContent='Não encontrei alunos do Infantil 3 ou 4 neste arquivo.';$('sa').className='e'}};
+
+var STORAGE_KEY='turmas_2027_estado_v1';
+function serializarEstado(){
+  var params={};
+  PID.forEach(function(id){if($(id))params[id]=$(id).value});
+  return {
+    al:S.al||[],
+    base:S.base||[],
+    nov:S.nov||[],
+    pares:S.pares||[],
+    seed:S.seed||1,
+    plano:S.plano||null,
+    sem:S.sem||[],
+    novArquivo:!!S.novArquivo,
+    t26:S.t26||{3:{M:0,V:0},4:{M:0,V:0},5:{M:0,V:0}},
+    params:params,
+    saText:$('sa')?$('sa').textContent:'',
+    saClass:$('sa')?$('sa').className:'m'
+  };
+}
+function salvarEstadoLocal(){
+  try{
+    if(!S.al||!S.al.length)return;
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(serializarEstado()));
+  }catch(e){}
+}
+function restaurarEstadoObj(st){
+  if(!st||!st.al||!st.al.length)return false;
+  S.al=st.al;
+  var M8={};S.al.forEach(function(a){M8[a.id]=a});S.base=S.al.filter(function(a){return !a.novo});
+  S.nov=S.al.filter(function(a){return a.novo});
+  S.pares=st.pares||[];
+  S.seed=st.seed||1;
+  S.plano=st.plano?st.plano.map(function(p){return{e:p.e,tn:p.tn,l:p.l,al:(p.ids||p.al.map(function(a){return a.id})).map(function(i){return M8[i]}).filter(Boolean)}}):null;
+  S.sem=st.sem||[];
+  S.novArquivo=!!st.novArquivo;
+  S.t26=st.t26||{3:{M:0,V:0},4:{M:0,V:0},5:{M:0,V:0}};
+  if(st.params){
+    Object.keys(st.params).forEach(function(id){if($(id))$(id).value=st.params[id]});
+  }
+  if(S.t26){
+    $('t26').innerHTML=[3,4,5].map(function(e){return 'Infantil '+e+': '+(S.t26[e]?S.t26[e].M:0)+' manhã · '+(S.t26[e]?S.t26[e].V:0)+' tarde'}).join('<br>');
+  }
+  if(st.saText){
+    $('sa').textContent=st.saText;
+    $('sa').className=st.saClass||'k';
+  }
+  $('r').classList.remove('h');
+  slots();
+  desenharAl();
+  if(S.plano&&S.plano.length){
+    mostrar();
+  }
+  return true;
+}
+function carregarEstadoLocal(){
+  try{
+    var raw=localStorage.getItem(STORAGE_KEY);
+    if(!raw)return false;
+    return restaurarEstadoObj(JSON.parse(raw));
+  }catch(e){return false}
+}
+
+// Estender csvContinuacao para incluir grupos de separação (S.pares) e t26 na linha CONFIG
+var _csvContinuacaoOrig=csvContinuacao;
+csvContinuacao=function(){
+  salvarEstadoLocal();
+  var h=['Tipo','Nome','CPF','Nascimento','Turma atual','Etapa 2027','Turma 2027','Turno atual','Turno 2027','Pede troca de turno','Sexo','Especial','Separação'];
+  [3,4,5].forEach(function(e){h.push('Turmas manhã '+e,'Turmas tarde '+e,'Novas previstas '+e,'Capacidade de referência '+e,'Máximo por turma '+e)});
+  h.push('Infantil 3 habilitado','Grupos separacao JSON','Turmas 2026 JSON');
+  var cfg=['CONFIG'];while(cfg.length<13)cfg.push('');
+  [3,4,5].forEach(function(e){cfg.push($('m'+e).value,$('v'+e).value,$('n'+e).value,$('c'+e).value,$('x'+e).value)});
+  cfg.push(S.novArquivo?'SIM':'NAO',JSON.stringify(S.pares||[]),JSON.stringify(S.t26||{}));
+  var l=[h,cfg].map(function(r){return r.map(csvCel).join(';')});
+  (S.plano||[]).forEach(function(p){p.al.forEach(function(a){var row=['ALUNO',a.nome,a.cpf,a.nasc,a.turma,'INFANTIL '+p.e,'INFANTIL '+p.e+' '+p.l,a.novo?'':(a.t||a.turno),p.tn,a.m.tn?'SIM':'',a.m.sx,a.m.esp?'SIM':'',a.m.sep==='imp'?'Urgente':a.m.sep==='pos'?'Possível':'Nada'];while(row.length<13)row.push('');[3,4,5].forEach(function(){row.push('','','','','')});row.push('','','');l.push(row.map(csvCel).join(';'))})});
+  baixar(l.join('\r\n'),'continuacao_turmas_2027.csv','text/csv;charset=utf-8');
+};
+
+// Estender lerCsvFinal para ler grupos de separação e t26 se presentes no CSV
+var _lerCsvFinalOrig=lerCsvFinal;
+lerCsvFinal=function(texto){
+  var res=_lerCsvFinalOrig(texto);
+  var first=texto.split(/\r?\n/,1)[0],delim=first.indexOf(';')>=0?';':',',rows=linhasCsv(texto,delim);
+  if(rows.length>1){
+    var cab=function(v){return semAcento(String(v||'').replace(/^\ufeff/,'').toUpperCase()).replace(/[^A-Z0-9]+/g,' ').trim()};
+    var h=rows[0].map(cab);
+    var cPares=h.indexOf('GRUPOS SEPARACAO JSON');
+    var cT26=h.indexOf('TURMAS 2026 JSON');
+    var cTipo=h.indexOf('TIPO');
+    rows.slice(1).forEach(function(r){
+      if(cTipo>=0&&/^CONFIG$/i.test(String(r[cTipo]||'').trim())){
+        if(cPares>=0&&r[cPares]){try{res.config.pares=JSON.parse(r[cPares])}catch(e){}}
+        if(cT26>=0&&r[cT26]){try{res.config.t26=JSON.parse(r[cT26])}catch(e){}}
+      }
+    });
+  }
+  return res;
+};
+
+// Conectar salvamento automático nas ações principais
+var _origGerar=gerar;
+gerar=function(){_origGerar();salvarEstadoLocal()};
+var _origMover=moverManual;
+moverManual=function(a,l){_origMover(a,l);salvarEstadoLocal()};
+
+ROOT.addEventListener('change',function(){setTimeout(salvarEstadoLocal,0)});
+ROOT.addEventListener('click',function(e){
+  if(e.target&&(e.target.id==='tc-bp'||e.target.getAttribute('data-rp')!==null)){
+    setTimeout(salvarEstadoLocal,0);
+  }
+});
+
+var _origFfOnChange=$('ff').onchange;
+$('ff').onchange=async function(e){
+  await _origFfOnChange.call(this,e);
+  var f=e.target.files[0];if(!f)return;
+  try{
+    var d=lerCsvFinal(decodificarTexto(await f.arrayBuffer()));
+    if(d.config&&Array.isArray(d.config.pares)){
+      var m=mapa();
+      S.pares=d.config.pares.filter(function(p){return m[p.a]&&m[p.b]});
+    }
+    if(d.config&&d.config.t26){
+      S.t26=d.config.t26;
+      $('t26').innerHTML=[3,4,5].map(function(et){return 'Infantil '+et+': '+(S.t26[et]?S.t26[et].M:0)+' manhã · '+(S.t26[et]?S.t26[et].V:0)+' tarde'}).join('<br>');
+    }
+    desenharAl();
+    if(S.plano&&S.plano.length)mostrar();
+    salvarEstadoLocal();
+  }catch(x){}
+};
+
+var _origFaOnChange=$('fa').onchange;
+$('fa').onchange=async function(e){
+  await _origFaOnChange.call(this,e);
+  setTimeout(salvarEstadoLocal,50);
+};
+
+// Carregar automaticamente ao abrir a página se houver estado salvo neste navegador
+/* ===== v8: correções e melhorias ===== */
+S.snap=null;S.conf={desc:[],dup:[]};S.pilha=[];S.pedidos=PEDIR_TROCA_NOMES.slice();
+'JENNIFER JENIFER MIRIAM MARIAM INGRID HELLEN HELEN KAREN KAREM CARMEN VIVIAN SUELEN SUELLEN EVELYN EVELIN ELIZABETH ABIGAIL ISABEL YASMIM RAQUEL ESTER BETH LILIAN IVY'.split(' ').forEach(function(n){FEM.add(n)});
+
+/* --- projeto único: salvar/abrir; estado enxuto --- */
+var _se8=serializarEstado;serializarEstado=function(){var o=_se8();delete o.base;delete o.nov;
+  o.plano=S.plano?S.plano.map(function(p){return{e:p.e,tn:p.tn,l:p.l,ids:p.al.map(function(a){return a.id})}}):null;
+  o.snap=S.snap||null;o.pedidos=S.pedidos;o.conf=S.conf;o.v=8;return o};
+var _re8=restaurarEstadoObj;restaurarEstadoObj=function(st){var ok=_re8(st);
+  if(ok){S.snap=st.snap||null;S.conf=st.conf||{desc:[],dup:[]};
+    if(st.pedidos&&st.pedidos.length){S.pedidos=st.pedidos;PEDIR_TROCA.clear();st.pedidos.forEach(function(n){PEDIR_TROCA.add(chave(n))})}
+    S.pilha=[];atualizarBotoes();conferir()}
+  return ok};
+$('bpj').onclick=function(){if(!S.al.length){alert('Nada para salvar ainda.');return}salvarEstadoLocal();baixar(JSON.stringify({projeto:'turmas2027',versao:8,estado:serializarEstado()}),'projeto_turmas_2027.json','application/json')};
+$('fpj').onchange=async function(e){var f=e.target.files[0];if(!f)return;try{var d=JSON.parse(decodificarTexto(await f.arrayBuffer()));if(!d.estado||!restaurarEstadoObj(d.estado))throw 0;alert('Projeto aberto: '+S.al.length+' alunos.')}catch(x){alert('Arquivo de projeto inválido.')}e.target.value=''};
+$('blm').onclick=function(){if(confirm('Apagar os dados salvos automaticamente neste navegador? (Projetos salvos em arquivo não são afetados.)')){try{localStorage.removeItem(STORAGE_KEY)}catch(x){}alert('Dados apagados deste navegador.')}};
+
+/* --- carregar CSV: remove repetidos e registra descartados --- */
+var _car8=carregar;carregar=function(txt){_car8(txt);var all=lerAlunos(txt),seen={},dup=[],base=[];
+  S.base.forEach(function(a){if(seen[a.id])dup.push(a.nome);else{seen[a.id]=1;base.push(a)}});S.base=base;juntar();
+  S.conf={dup:dup,desc:all.filter(function(a){return /^INFANTIL [34]\b/.test(a.turma)&&!ativo(a)}).map(function(a){return[a.nome,a.turma,a.sit||'(vazia)']})};S.snap=null;S.pilha=[]};
+var _fa8=$('fa').onchange;$('fa').onchange=async function(e){
+  if(S.al.length&&(S.plano||S.pares.length)&&!confirm('Carregar outro CSV apaga a montagem e as separações atuais. Salve o projeto antes se quiser guardá-la. Continuar?')){e.target.value='';return}
+  await _fa8.call(this,e);atualizarBotoes();conferir()};
+var _bn8=$('bn').onclick;$('bn').onclick=function(){_bn8.call(this);if(S.plano){S.plano.forEach(function(p){p.al=p.al.filter(function(a){return !a.novo})});mostrar()}conferir()};
+
+/* --- pedidos de troca de turno por lista --- */
+function aplicarPedidos(nomes){S.pedidos=nomes;PEDIR_TROCA.clear();nomes.forEach(function(n){PEDIR_TROCA.add(chave(n))});
+  S.al.forEach(function(a){if(a.novo)return;var antes=a.m.tn;a.m.tn=PEDIR_TROCA.has(chave(a.nome))?1:0;if(antes!==a.m.tn)a.m.fix=''});
+  desenharAl();salvarEstadoLocal()}
+$('fpt').onchange=async function(e){var f=e.target.files[0];if(!f)return;try{var nomes=[];
+  if(/\.xlsx?$/i.test(f.name)){if(typeof XLSX==='undefined')throw new Error('Leitor de Excel indisponível (sem internet). Salve a lista como .txt ou .csv.');
+    var wb=XLSX.read(await f.arrayBuffer(),{type:'array'});XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:''}).forEach(function(r){nomes.push(String(r[0]||''))})}
+  else decodificarTexto(await f.arrayBuffer()).split(/\r?\n/).forEach(function(l){nomes.push(l.split(';')[0].replace(/^"|"$/g,''))});
+  nomes=nomes.map(function(n){return n.trim()}).filter(function(n){return n&&!/^(NOME|ALUNO|CRIANCA)\b/.test(chave(n))});
+  if(!nomes.length)throw new Error('Não encontrei nomes no arquivo.');
+  if(!S.al.length){S.pedidos=nomes;PEDIR_TROCA.clear();nomes.forEach(function(n){PEDIR_TROCA.add(chave(n))});alert(nomes.length+' pedidos guardados; valem ao carregar o CSV.')}
+  else{aplicarPedidos(nomes);alert(nomes.length+' pedidos aplicados. Gere as turmas novamente.')}
+}catch(x){alert(x.message||'Não consegui ler a lista.')}e.target.value=''};
+
+/* --- 1. painel de conferência --- */
+function conferir(){var el=$('cf');if(!el)return;if(!S.al.length){el.innerHTML='';return}
+  var c=S.conf||{},ok='<span class="k">✔</span> ',av='<span class="w">⚠</span> ',
+  det=function(t,arr,fn,ab){return arr.length?'<details'+(ab?' open':'')+'><summary>'+av+t+' ('+arr.length+')</summary><div class="m" style="margin:4px 0 8px 14px">'+arr.slice(0,60).map(function(x){return fn(x)}).join('<br>')+(arr.length>60?'<br>…e mais '+(arr.length-60):'')+'</div></details>':'<div>'+ok+t+': nenhum</div>'};
+  var h='<h2>Conferência dos dados <button class="s" id="tc-bcf" style="float:right">Atualizar</button></h2><div class="m">Alunos em 2027 — '+[3,4,5].map(function(e){return 'Infantil '+e+': '+S.al.filter(function(a){return a.e===e}).length}).join(' · ')+'</div>';
+  h+=det('Descartados por situação diferente de CURSANDO',c.desc||[],function(d){return esc(d[0])+' — '+esc(d[1].replace('INFANTIL ',''))+' — '+esc(d[2])},0);
+  h+=det('Repetidos no CSV (mantida só uma linha)',c.dup||[],esc,1);
+  var nf=(S.pedidos||[]).filter(function(n){return !S.al.some(function(a){return !a.novo&&chave(a.nome)===chave(n)})});
+  h+=det('Pedidos de troca não encontrados entre os alunos',nf,esc,1);
+  var rs=S.al.filter(function(a){var p=primeiroNome(a.nome);return !a.m.rev&&!FEM.has(p)&&!MAS.has(p)&&!MARCACOES_PADRAO.m[a.id]});
+  h+=det('Sexo deduzido pela terminação do nome (revise)',rs,function(a){return esc(a.nome)+' <select data-i="'+S.al.indexOf(a)+'" data-k="sx">'+['F','M','?'].map(function(s){return '<option'+(a.m.sx===s?' selected':'')+'>'+s+'</option>'}).join('')+'</select>'},0);
+  var pc=S.al.filter(function(a){if(!a.novo)return false;var d=dataNasc(a.nasc);if(!d)return false;var m=d.getUTCMonth(),dd=d.getUTCDate();return(m===2&&dd>=15)||(m===3&&dd<=15)});
+  h+=det('Novatos nascidos perto do corte de 31/03 (confira a data)',pc,function(a){return esc(a.nome)+' — '+esc(a.nasc)+' → Infantil '+a.e},0);
+  [3,4,5].forEach(function(e){if(e===3&&!S.novArquivo)return;var T=cf(e),n=S.al.filter(function(a){return a.e===e}).length,pend=Math.max(0,(+$('n'+e).value||0)-S.al.filter(function(a){return a.e===e&&a.novo}).length),mx=+$('x'+e).value||0,vg=(T[0]+T[1])*mx,tot=n+pend;
+    h+='<div>'+(tot<=vg?ok:av)+'Infantil '+e+': '+n+' alunos'+(pend?' + '+pend+' novas previstas':'')+' = '+tot+' para '+vg+' vagas ('+(T[0]+T[1])+' turmas × '+mx+')'+(tot>vg?' — faltam '+(tot-vg):'')+'</div>'});
+  el.innerHTML=h}
+var _d8=desenharAl;desenharAl=function(){_d8();conferir()};
+ROOT.addEventListener('click',function(e){if(e.target.id==='tc-bcf')conferir();var s=e.target.getAttribute&&e.target.getAttribute('data-useed');if(s)usarSeed(+s)});
+
+/* --- 7. desfazer (com 4. travar) --- */
+function snapEstado(){return JSON.stringify({pl:(S.plano||[]).map(function(p){return{e:p.e,tn:p.tn,l:p.l,ids:p.al.map(function(a){return a.id})}}),mk:S.al.map(function(a){return[a.id,a.m.fix,a.m.tn,a.turno]})})}
+var emU=0;
+function comUndo(fn){if(emU){fn();return}emU=1;var s=snapEstado();try{fn()}finally{emU=0}if(snapEstado()!==s){S.pilha.push(s);if(S.pilha.length>30)S.pilha.shift()}atualizarBotoes()}
+function desfazer(){var s=S.pilha.pop();if(!s)return;s=JSON.parse(s);var m=mapa();
+  s.mk.forEach(function(r){var a=m[r[0]];if(a){a.m.fix=r[1];a.m.tn=r[2];a.turno=r[3]}});
+  S.plano=s.pl.length?s.pl.map(function(p){return{e:p.e,tn:p.tn,l:p.l,al:p.ids.map(function(i){return m[i]}).filter(Boolean)}}):null;
+  if(S.plano)mostrar();else{$('pl').innerHTML='';$('av').innerHTML=''}
+  desenharAl();salvarEstadoLocal();atualizarBotoes()}
+function atualizarBotoes(){var b=$('bu');if(!b)return;b.textContent='↶ Desfazer ('+S.pilha.length+')';b.disabled=!S.pilha.length}
+$('bu').onclick=desfazer;
+var _mm8=moverManual;moverManual=function(a,l){if(!a)return;comUndo(function(){_mm8(a,l)})};
+ROOT.addEventListener('change',function(e){var t=e.target;if(!t.getAttribute)return;var k=t.getAttribute('data-lk');
+  if(k!==null){var a=S.al[+k];if(!a)return;comUndo(function(){if(t.checked){var p=S.plano&&S.plano.find(function(x){return x.al.indexOf(a)>=0});a.m.fix=p?p.l:''}else a.m.fix=''});salvarEstadoLocal()}
+  if(t.getAttribute('data-k')==='sx'&&t.closest&&t.closest('#tc-cf')){S.al[+t.getAttribute('data-i')].m.rev=1;conferir()}});
+
+/* --- 6. gerar com snapshot da geração anterior; botão Gerar respeita travas --- */
+function mapaDest(){if(!S.plano||!S.plano.length)return null;var o={};S.plano.forEach(function(p){p.al.forEach(function(a){o[a.id]=[a.nome,'Infantil '+p.e+' '+p.l]})});return o}
+var _g8=gerar;gerar=function(){var ant=mapaDest();comUndo(function(){_g8()});if(ant)S.snap=ant};
+$('bg').onclick=function(){var n=S.al.filter(function(a){return a.m.fix}).length,man=true;
+  if(n&&S.plano)man=confirm('Há '+n+' aluno(s) travado(s) ou movido(s) manualmente. OK = manter essas posições; Cancelar = soltar todos e gerar do zero.');
+  comUndo(function(){if(!man)S.al.forEach(function(a){a.m.fix=''});gerar()})};
+$('bo').onclick=function(){S.seed++;gerar()};
+function mostrarMudancas(){var a=S.snap,b=mapaDest(),el=$('rk');if(!b){alert('Gere as turmas primeiro.');return}
+  if(!a){el.innerHTML='<div class="c">Ainda não há geração anterior para comparar.</div>';return}
+  var ch=[],ne=0;Object.keys(b).forEach(function(id){var x=a[id];if(!x)ne++;else if(x[1]!==b[id][1])ch.push([b[id][0],x[1],b[id][1]])});
+  ch.sort(function(x,y){return x[0].localeCompare(y[0],'pt-BR')});
+  el.innerHTML='<div class="c"><h2>Mudanças em relação à geração anterior</h2><div class="m">'+ch.length+' aluno(s) mudaram de turma'+(ne?' · '+ne+' novo(s) na lista':'')+'.</div>'+(ch.length?'<table><thead><tr><th>Aluno</th><th>Antes</th><th>Agora</th></tr></thead><tbody>'+ch.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td></tr>'}).join('')+'</tbody></table>':'')+'</div>'}
+$('bdf').onclick=mostrarMudancas;
+
+/* --- 5. melhor de N variações --- */
+function planoPara(seed){distribuirNovatos();var pl=[];[3,4,5].forEach(function(e){if(e===3&&!S.novArquivo)return;['MATUTINO','VESPERTINO'].forEach(function(tn){
+  var lt=letras(e,tn),L=S.al.filter(function(a){return a.e===e&&tf(a)===tn});if(!lt.length)return;
+  var a=resolver(L,lt.length,+$('x'+e).value,S.pares,seed,lt);lt.forEach(function(l,t){pl.push({e:e,tn:tn,l:l,al:L.filter(function(_,k){return a[k]===t})})})})});return pl}
+function placar(pl){var o={urg:0,pos:0,peq:0,exc:0,sx:0,tam:0},d={},m=mapa(),seen={},G={};
+  pl.forEach(function(p){p.al.forEach(function(a){d[a.id]=p.e+p.l})});
+  S.pares.forEach(function(x){var A=m[x.a],B=m[x.b];if(!A||!B||A.m.tn||B.m.tn)return;seen[x.a+'|'+x.b]=seen[x.b+'|'+x.a]=1;if(d[x.a]===d[x.b]){if(x.n==='imp')o.urg++;else o.pos++}});
+  pl.forEach(function(p){var og={},f=0,mm=0,mx=+$('x'+p.e).value,k=p.e+p.tn,g=G[k]=G[k]||{T:0,F:0,M:0,N:0,c:[]};
+    p.al.forEach(function(a){if(a.m.sx==='F')f++;if(a.m.sx==='M')mm++;if(!a.novo&&!a.m.tn)og[a.turma]=(og[a.turma]||0)+1});
+    Object.keys(og).forEach(function(q){if(og[q]<3)o.peq++});if(p.al.length>mx)o.exc++;
+    for(var i=0;i<p.al.length;i++)for(var j=i+1;j<p.al.length;j++){var a1=p.al[i],a2=p.al[j];if(seen[a1.id+'|'+a2.id]||a1.m.tn||a2.m.tn||a1.novo||a2.novo||a1.turma!==a2.turma)continue;
+      var s1=a1.m.sep||'nada',s2=a2.m.sep||'nada';if(s1!=='nada'&&s2!=='nada'){if(s1==='imp'||s2==='imp')o.urg++;else o.pos++}}
+    g.T++;g.F+=f;g.M+=mm;g.N+=p.al.length;g.c.push([f,mm,p.al.length])});
+  Object.keys(G).forEach(function(k){var g=G[k];g.c.forEach(function(c){o.sx+=Math.pow(c[0]-g.F/g.T,2)+Math.pow(c[1]-g.M/g.T,2);o.tam+=Math.pow(c[2]-g.N/g.T,2)})});
+  o.sx=Math.round(o.sx*10)/10;o.tam=Math.round(o.tam*10)/10;o.s=o.urg*1e6+o.exc*1e5+o.peq*1e3+o.pos*100+o.sx*3+o.tam*2;return o}
+function usarSeed(sd){S.seed=sd;gerar()}
+function mostrarRank(r){$('rk').innerHTML='<div class="c"><h2>Melhores variações (de '+S.rank.length+')</h2><table class="sum"><tr><th>#</th><th>Variação</th><th>Urgentes juntos</th><th>Grupos de 1–2</th><th>"Possível" juntos</th><th>Acima do máx.</th><th>Desequil. sexo</th><th>Desequil. tamanho</th><th></th></tr>'+
+  r.map(function(o,i){return '<tr><td>'+(i+1)+'</td><td>'+o.seed+'</td><td>'+o.urg+'</td><td>'+o.peq+'</td><td>'+o.pos+'</td><td>'+o.exc+'</td><td>'+o.sx+'</td><td>'+o.tam+'</td><td><button class="s" data-useed="'+o.seed+'">usar</button></td></tr>'}).join('')+'</table><div class="m">A melhor já foi aplicada. Ordem: urgentes, limite, grupos de 1–2, "possível", equilíbrio.</div></div>'}
+function melhorDe(n){var res=[],i=0,b=$('b20'),s0=S.seed;if(!S.al.length){alert('Carregue os alunos primeiro.');return}b.disabled=true;
+  (function passo(){if(i<n){var sd=s0+1+i,o=placar(planoPara(sd));o.seed=sd;res.push(o);i++;$('rk').innerHTML='<div class="m">Calculando… '+i+'/'+n+'</div>';setTimeout(passo,0)}
+  else{res.sort(function(x,y){return x.s-y.s});b.disabled=false;S.rank=res;usarSeed(res[0].seed);mostrarRank(res.slice(0,5))}})()}
+$('b20').onclick=function(){melhorDe(20)};
+
+/* --- avisos extras e lista de turmas para a chamada --- */
+var _mo8=mostrar;mostrar=function(){_mo8();var ex=[],d=mapaDest()||{},m=mapa();
+  S.pares.forEach(function(x){var A=m[x.a],B=m[x.b];if(A&&B&&x.n==='imp'&&(A.m.tn||B.m.tn)&&d[x.a]&&d[x.a][1]===d[x.b][1])ex.push('Separação urgente com pedido de troca de turno: '+esc(A.nome)+' e '+esc(B.nome)+' ficaram juntos ('+d[x.a][1]+').')});
+  if(ex.length){var cur=[].map.call(document.querySelectorAll('#tc-av .av div'),function(x){return x.innerHTML.replace(/^⚠ /,'')});
+    $('av').innerHTML='<div class="c av"><h2>Avisos ('+(cur.length+ex.length)+')</h2>'+cur.concat(ex).map(function(x){return '<div>⚠ '+x+'</div>'}).join('')+'</div>'}
+  var sel=$('ct'),v=sel.value;sel.innerHTML='<option value="">Todas as turmas</option>'+(S.plano||[]).map(function(p){return '<option value="'+p.e+'|'+p.l+'">Infantil '+p.e+' '+p.l+'</option>'}).join('');sel.value=v};
+
+/* --- 8. lista de chamada (sem CPF) --- */
+function imprimirChamada(){if(!S.plano||!S.plano.length){alert('Gere as turmas primeiro.');return}var v=$('ct').value,h='',cols='';for(var i=0;i<16;i++)cols+='<td style="width:22px"></td>';
+  S.plano.filter(function(p){return !v||(p.e+'|'+p.l)===v}).forEach(function(p){var L=p.al.slice().sort(function(a,b){return a.nome.localeCompare(b.nome,'pt-BR')});
+    h+='<div class="pg"><h2>Infantil '+p.e+' '+p.l+' — '+(p.tn==='MATUTINO'?'Matutino':'Vespertino')+' — 2027</h2><div>Professor(a): ______________________ &nbsp; Mês: ____________ &nbsp; '+L.length+' alunos</div><table class="cht"><thead><tr><th>Nº</th><th>Aluno</th><th colspan="16"></th></tr></thead><tbody>'+L.map(function(a,i){return '<tr><td>'+(i+1)+'</td><td>'+esc(a.nome)+'</td>'+cols+'</tr>'}).join('')+'</tbody></table></div>'});
+  var pa=document.getElementById('printarea');pa.innerHTML='<div class="app-turmas">'+h+'</div>';
+  document.body.classList.add('print-turmas');
+  var limpar=function(){document.body.classList.remove('print-turmas');pa.innerHTML='';window.removeEventListener('afterprint',limpar)};
+  window.addEventListener('afterprint',limpar);
+  setTimeout(function(){window.print()},150)}
+$('bch').onclick=imprimirChamada;
+atualizarBotoes();
+
+carregarEstadoLocal();
 
 $('bi').onclick=function(){
   if(!S.plano||!S.plano.length){alert('Gere as turmas primeiro.');return}
   var pa=document.getElementById('printarea');
-  pa.innerHTML='<div class="app-turmas"><div class="pl-print">'+$('av').innerHTML+$('pl').innerHTML+'</div></div>';
+  pa.innerHTML='<div class="app-turmas"><div class="pl-print">'+$('rel').innerHTML+$('av').innerHTML+$('pl').innerHTML+'</div></div>';
   document.body.classList.add('print-turmas');
   var limpar=function(){document.body.classList.remove('print-turmas');pa.innerHTML='';window.removeEventListener('afterprint',limpar)};
   window.addEventListener('afterprint',limpar);
@@ -7367,7 +7724,7 @@ $('bi').onclick=function(){
 /* ===== Aba: Confirmação de renovação ===== */
 (function(){
 
-const SEED={"loaded":true,"roster":[{"nome":"ANDY MARIA LIMA MONTEIRO","turma":"Infantil 3 A"},{"nome":"BERNARDO AUGUSTO RODRIGUES TEIXEIRA","turma":"Infantil 3 A"},{"nome":"HEITOR BERNARDO DE ALMEIDA FERREIRA","turma":"Infantil 3 A"},{"nome":"HEITOR HENRIQUE PEREIRA DOS SANTOS","turma":"Infantil 3 A"},{"nome":"HENRIQUE MANOEL PEREIRA DE OLIVEIRA","turma":"Infantil 3 A"},{"nome":"HEYTOR CALLEB SILVA GOMES","turma":"Infantil 3 A"},{"nome":"JOSEPH PETRICK ALVES FORTALEZA","turma":"Infantil 3 A"},{"nome":"JULIO SANTOS OLIVEIRA","turma":"Infantil 3 A"},{"nome":"MIGUEL RAVY MOREIRA DA SILVA","turma":"Infantil 3 A"},{"nome":"PEDRO JORGE ARAUJO BORGES","turma":"Infantil 3 A"},{"nome":"RAVENA LIMA DA CRUZ","turma":"Infantil 3 A"},{"nome":"VICTOR NATHAN FEITOSA DOS SANTOS","turma":"Infantil 3 A"},{"nome":"RANNA BEATRIZ MANCIO BATISTA","turma":"Infantil 3 A"},{"nome":"HEITOR PAZ RICARTE","turma":"Infantil 3 A"},{"nome":"THOMAZ MATTEO DE OLIVEIRA SILVA","turma":"Infantil 3 A"},{"nome":"ISABELA DE MENESES PINHEIRO","turma":"Infantil 3 A"},{"nome":"LORENZO GAEL RIBEIRO DA SILVA","turma":"Infantil 3 A"},{"nome":"BENJAMIM ALVES DE SOUZA","turma":"Infantil 3 A"},{"nome":"ADAM CHAVES KPOGHOMOU","turma":"Infantil 3 B"},{"nome":"ALICE LIMA DURAES","turma":"Infantil 3 B"},{"nome":"ANY ESTHER ALVES DOS SANTOS","turma":"Infantil 3 B"},{"nome":"CECILIA FEITOSA DOS SANTOS","turma":"Infantil 3 B"},{"nome":"GAEL GONCALVES OLIVEIRA","turma":"Infantil 3 B"},{"nome":"HENRI GABRIEL OLIVEIRA DE SA","turma":"Infantil 3 B"},{"nome":"HENRY DAVID DE ALMEIDA FERREIRA","turma":"Infantil 3 B"},{"nome":"JOAO GABRIEL SALES SOUZA","turma":"Infantil 3 B"},{"nome":"PEDRO HENRIQUE MOREIRA DE JESUS","turma":"Infantil 3 B"},{"nome":"PIETRO SOUZA LIMA","turma":"Infantil 3 B"},{"nome":"RAFAELA ALMEIDA MARTINS","turma":"Infantil 3 B"},{"nome":"ETHAN GABRIEL ARAUJO ALVES DE MESQUITA","turma":"Infantil 3 B"},{"nome":"MARIA LAURA DE MACEDO FERREIRA","turma":"Infantil 3 B"},{"nome":"ALICE MANUELLA DE CASTRO GUIMARAES","turma":"Infantil 3 B"},{"nome":"ANTHONY PEREIRA DA PAIXAO VILELA","turma":"Infantil 3 B"},{"nome":"ZYON FERNANDES MERCES","turma":"Infantil 3 B"},{"nome":"ADRYAN SOARES BARBOSA","turma":"Infantil 3 B"},{"nome":"ELOISA DOS SANTOS COSTA","turma":"Infantil 3 B"},{"nome":"LIVIA LOPES DOS SANTOS","turma":"Infantil 3 B"},{"nome":"ALICE DE SOUZA QUEIROZ","turma":"Infantil 3 C"},{"nome":"ARTHUR FELIPHE DE SOUZA","turma":"Infantil 3 C"},{"nome":"ASAFE GABRIEL FELISBERTO LOPES","turma":"Infantil 3 C"},{"nome":"AYLLA GABRIELA RODRIGUES LEITE","turma":"Infantil 3 C"},{"nome":"BENTO CALIXTO BITES","turma":"Infantil 3 C"},{"nome":"DHENNYFER LORRANE FREITAS CANTANHEDE","turma":"Infantil 3 C"},{"nome":"ESTER DE JESUS OLIVEIRA","turma":"Infantil 3 C"},{"nome":"FELIPE BARBOSA DE FREITAS","turma":"Infantil 3 C"},{"nome":"HELENA GABRIELLY ALVES DA SILVA","turma":"Infantil 3 C"},{"nome":"HELLOYSA MERCES MACHADO DIAS","turma":"Infantil 3 C"},{"nome":"JOSE CARLOS NEVES OLIVEIRA JUNIOR","turma":"Infantil 3 C"},{"nome":"JOSE PEDRO FARIA DINIZ","turma":"Infantil 3 C"},{"nome":"KEMILLY DAYANE FERREIRA DE SOUZA","turma":"Infantil 3 C"},{"nome":"LIVIA BENTO DE OLIVEIRA","turma":"Infantil 3 C"},{"nome":"MARIA LUIZA BATISTA DE SOUZA","turma":"Infantil 3 C"},{"nome":"NOAH ARTHUR DA SILVA ONOFRE","turma":"Infantil 3 C"},{"nome":"RAVY RODRIGUES DA SILVA","turma":"Infantil 3 C"},{"nome":"RHAVILLA EMANUELY BONFIM MACHADO","turma":"Infantil 3 C"},{"nome":"THEO HENRIQUE FERREIRA LUNA","turma":"Infantil 3 C"},{"nome":"ALICE MANUELLA DE CASTRO GUIMARAES","turma":"Infantil 3 C"},{"nome":"ANA BEATRIZ SOSTENES DUTRA","turma":"Infantil 3 D"},{"nome":"ARTHUR ROMELUS JUNIOR BARTHELEMY DA SILVA","turma":"Infantil 3 D"},{"nome":"AYLIN ALVES RODRIGUES","turma":"Infantil 3 D"},{"nome":"ELOA LIBERATO ALVES DA SILVA","turma":"Infantil 3 D"},{"nome":"GABRIEL LIMA PEIXOTO","turma":"Infantil 3 D"},{"nome":"HELENNA VITORIA SANTOS RAMOS","turma":"Infantil 3 D"},{"nome":"LAURA BENTO DE OLIVEIRA","turma":"Infantil 3 D"},{"nome":"LAVINIA DE OLIVEIRA SOARES SILVA","turma":"Infantil 3 D"},{"nome":"LEO BECKHAM ARAUJO SILVA","turma":"Infantil 3 D"},{"nome":"MARIANA CAMPOS BORGES MEDEIROS","turma":"Infantil 3 D"},{"nome":"MATHEUS CAMARGO VENTURA","turma":"Infantil 3 D"},{"nome":"RAVENNA CRISPIM SOUSA","turma":"Infantil 3 D"},{"nome":"RAVI BRAGA DE SOUSA","turma":"Infantil 3 D"},{"nome":"RAVI GAEL MAIA OLIVEIRA SILVA","turma":"Infantil 3 D"},{"nome":"SOPHIA VALENTINA RODRIGUES DE MARQUES","turma":"Infantil 3 D"},{"nome":"YTALLO ALMEIDA MUNIZ","turma":"Infantil 3 D"},{"nome":"ESTER DE OLIVEIRA BRAGA","turma":"Infantil 3 D"},{"nome":"LUANA DO NASCIMENTO DIAS","turma":"Infantil 3 D"},{"nome":"HELOISA FERREIRA DO NASCIMENTO","turma":"Infantil 3 D"},{"nome":"AGATHA DORNELIS QUINTINO","turma":"Infantil 4 A"},{"nome":"AGATHA YASMINNY LEITE DE OLIVEIRA","turma":"Infantil 4 A"},{"nome":"ANTHONY MEDEIROS CARDOSO","turma":"Infantil 4 A"},{"nome":"BERNARDO KALEL SILVA SANTOS","turma":"Infantil 4 A"},{"nome":"DANIEL GAEL SANTOS GOMES","turma":"Infantil 4 A"},{"nome":"HEITOR CARVALHO DE MACEDO","turma":"Infantil 4 A"},{"nome":"HELOISA HELENA SILVA FERNANDES","turma":"Infantil 4 A"},{"nome":"ISRAEL LEMOS DE LIMA","turma":"Infantil 4 A"},{"nome":"JOAO GAEL MENDES CARVALHO","turma":"Infantil 4 A"},{"nome":"JOAO MARCELO MENDES SOARES","turma":"Infantil 4 A"},{"nome":"KALEO THALES DE SANTANA ALVEZ","turma":"Infantil 4 A"},{"nome":"LIZ EMANUELLE CAVALCANTE DE OLIVEIRA","turma":"Infantil 4 A"},{"nome":"MARIA VITORIA ARAUJO FERREIRA","turma":"Infantil 4 A"},{"nome":"NATHALY MESSIAS LIMA","turma":"Infantil 4 A"},{"nome":"RAQUEL ALMEIDA LICIO","turma":"Infantil 4 A"},{"nome":"FERNANDO DANIEL CORREA DO NASCIMENTO","turma":"Infantil 4 A"},{"nome":"JOSUE DAVI PEREIRA DA SILVA LIMA","turma":"Infantil 4 A"},{"nome":"SAMYIA GUALBERTO DA SILVA BRITO","turma":"Infantil 4 A"},{"nome":"MIRELLA ALICIA RODRIGUES PIRES","turma":"Infantil 4 A"},{"nome":"JEAN GABRIEL FARIAS RODRIGUES","turma":"Infantil 4 A"},{"nome":"YASMIN EMANUELLY FERNANDES NOLASCO","turma":"Infantil 4 A"},{"nome":"ENZO MIGUEL ALVES MARQUES","turma":"Infantil 4 A"},{"nome":"THEO MIGUEL RODRIGUES JORDAO","turma":"Infantil 4 A"},{"nome":"ARTHUR SOUZA CARLOS","turma":"Infantil 4 B"},{"nome":"ASAFE COSTA DE OLIVEIRA BATISTA","turma":"Infantil 4 B"},{"nome":"ELOA ALVES MEIRELES","turma":"Infantil 4 B"},{"nome":"FELIPE DE JESUS SOARES","turma":"Infantil 4 B"},{"nome":"GAEL DUARTE RODRIGUES","turma":"Infantil 4 B"},{"nome":"ISAAC ROCHA DE SOUSA","turma":"Infantil 4 B"},{"nome":"IZAQUE GABRIEL CARDOSO NUNES","turma":"Infantil 4 B"},{"nome":"JOAO ARTHUR LIMA DA SILVA","turma":"Infantil 4 B"},{"nome":"MARLON RODRIGUES","turma":"Infantil 4 B"},{"nome":"RAFAEL JORDAN BORGES SPINDOLA","turma":"Infantil 4 B"},{"nome":"THEO DE AGUIAR ALENCAR","turma":"Infantil 4 B"},{"nome":"JADE SILVA GUIMARAES","turma":"Infantil 4 B"},{"nome":"MARIA ELOIZA DA SILVA MONTEIRO","turma":"Infantil 4 B"},{"nome":"LAURA MARTINS SILVA","turma":"Infantil 4 B"},{"nome":"MARIA LAURA OLIVEIRA COSTA","turma":"Infantil 4 B"},{"nome":"JOAO GABRIEL DE OLIVEIRA SANTOS","turma":"Infantil 4 B"},{"nome":"THEO MIGUEL RODRIGUES JORDAO","turma":"Infantil 4 B"},{"nome":"HEITOR ROCHA MODESTO","turma":"Infantil 4 B"},{"nome":"ELOA MATOS DE SOUSA","turma":"Infantil 4 B"},{"nome":"YASMIN VIEIRA BRAZ","turma":"Infantil 4 B"},{"nome":"ANGELINA DA SILVA ROSA MACIEL","turma":"Infantil 4 B"},{"nome":"AGNES MAITE MENDES CASTRO","turma":"Infantil 4 C"},{"nome":"ARTHUR FERNANDES BARBOSA","turma":"Infantil 4 C"},{"nome":"BERNARDO MOTA DE OLIVEIRA","turma":"Infantil 4 C"},{"nome":"DAVI NOAH VITORIANO MORAES","turma":"Infantil 4 C"},{"nome":"HEITOR GAEL CAMPOS MENDES","turma":"Infantil 4 C"},{"nome":"HELENA BRITO DE CARVALHO ALMEIDA","turma":"Infantil 4 C"},{"nome":"ISAQUE VANDO DOS SANTOS OLIVEIRA","turma":"Infantil 4 C"},{"nome":"KLAYRON LEVY MONTEIRO MAIA","turma":"Infantil 4 C"},{"nome":"WENDEL LUCAS MOREIRA DE JESUS","turma":"Infantil 4 C"},{"nome":"JOAO GABRIEL SILVA DE ALBUQUERQUE","turma":"Infantil 4 C"},{"nome":"BENTO ALVES DA SILVA","turma":"Infantil 4 C"},{"nome":"DANIEL FIGUEIREDO BECKER SALVADOR","turma":"Infantil 4 C"},{"nome":"ELOA DE LIMA BASILIO","turma":"Infantil 4 C"},{"nome":"LORENZO KAUE MENDES DOS SANTOS","turma":"Infantil 4 C"},{"nome":"MICHAEL BRYAN ASSUNCAO DA SILVA","turma":"Infantil 4 C"},{"nome":"AGATHA CAIANO ANDRADE","turma":"Infantil 4 C"},{"nome":"MAYA ELOA JORGE VENANCIO","turma":"Infantil 4 C"},{"nome":"PYETRO GOMES DE LIMA","turma":"Infantil 4 C"},{"nome":"ANA JULIA DA SILVA BEZZI","turma":"Infantil 4 D"},{"nome":"ANNA MARIA SILVA DE OLIVEIRA","turma":"Infantil 4 D"},{"nome":"ANTONIO SAGICA SCHMALZ SANTOS","turma":"Infantil 4 D"},{"nome":"AYLLA SOPHIA PEREIRA DA SILVA","turma":"Infantil 4 D"},{"nome":"BENTO MENDES SILVA","turma":"Infantil 4 D"},{"nome":"DAVI MIGUEL SILVA MORAIS","turma":"Infantil 4 D"},{"nome":"ELOA BEATRIZ DA MOTTA SILVA","turma":"Infantil 4 D"},{"nome":"ENZO EVANGELISTA FERREIRA","turma":"Infantil 4 D"},{"nome":"GAEL DE OLIVEIRA SOARES","turma":"Infantil 4 D"},{"nome":"HEITOR SAMPAIO COSTA","turma":"Infantil 4 D"},{"nome":"HENRIQUE RENAN ALVES DOS SANTOS","turma":"Infantil 4 D"},{"nome":"JOAO RIBEIRO ALVES DA SILVA","turma":"Infantil 4 D"},{"nome":"LUIZ MIGUEL SILVA SANTOS","turma":"Infantil 4 D"},{"nome":"MARIA LUISA DOS SANTOS PASSOS","turma":"Infantil 4 D"},{"nome":"NOAH BARBOSA CARVALHO","turma":"Infantil 4 D"},{"nome":"RAVI LUCCA DA SILVA LIMA","turma":"Infantil 4 D"},{"nome":"SOPHIA SANTOS SILVA","turma":"Infantil 4 D"},{"nome":"THEO MIGUEL RODRIGUES JORDAO","turma":"Infantil 4 D"},{"nome":"ELOA MATOS DE SOUSA","turma":"Infantil 4 D"},{"nome":"RAPHAEL CASTELO BRANCO DE CARVALHO","turma":"Infantil 4 D"},{"nome":"ANTONY GABRIEL DE SOUSA MIRANDA PEREIRA","turma":"Infantil 4 E"},{"nome":"ELOAH DE JESUS VIEIRA","turma":"Infantil 4 E"},{"nome":"GAEL ALEXANDRE RODRIGUES ALMEIDA","turma":"Infantil 4 E"},{"nome":"ISAAC MARTINS MELO","turma":"Infantil 4 E"},{"nome":"IZABELLE DE SOUZA PEREIRA","turma":"Infantil 4 E"},{"nome":"JASMINY GOMES SIQUEIRA","turma":"Infantil 4 E"},{"nome":"JOAO GABRIEL DE OLIVEIRA SANTOS","turma":"Infantil 4 E"},{"nome":"JOAQUIM MIGUEL DOS SANTOS SOUSA NOBRE","turma":"Infantil 4 E"},{"nome":"LARA RODRIGUES BERNARDES","turma":"Infantil 4 E"},{"nome":"LORENZO ARCANJO FRUTUOSO","turma":"Infantil 4 E"},{"nome":"LORENZO EVANGELISTA FERREIRA","turma":"Infantil 4 E"},{"nome":"LUCAS HENRIQUE ALVES DA SILVA","turma":"Infantil 4 E"},{"nome":"MARIA EDUARDA RODRIGUES DE CASTRO","turma":"Infantil 4 E"},{"nome":"MATEUS ROSAS DE SOUSA","turma":"Infantil 4 E"},{"nome":"MATHEUS TAVARES DE ALCANTARA","turma":"Infantil 4 E"},{"nome":"MILENA AMARO DE OLIVEIRA RODRIGUES","turma":"Infantil 4 E"},{"nome":"RAVI GAEL CAVALCANTE SANTOS","turma":"Infantil 4 E"},{"nome":"THEO HENRIQUE VIEIRA DA SILVA","turma":"Infantil 4 E"},{"nome":"THIAGO BRITO AZEREDO","turma":"Infantil 4 E"},{"nome":"ISRAEL LEMOS DE LIMA","turma":"Infantil 4 E"},{"nome":"AVINNY GAEL DE SOUSA FERNANDES","turma":"Infantil 4 F"},{"nome":"AYLLA VALLENTINA LINS FERNANDES","turma":"Infantil 4 F"},{"nome":"DOMINICK DAS CHAGAS","turma":"Infantil 4 F"},{"nome":"ELISA FERREIRA NOBRIGA","turma":"Infantil 4 F"},{"nome":"ELISANDRA PONTES PINTO","turma":"Infantil 4 F"},{"nome":"HADASSA SOPHIA NUNES DE JESUS","turma":"Infantil 4 F"},{"nome":"HUGO SAMUEL GONCALVES SOUZA SILVA","turma":"Infantil 4 F"},{"nome":"ISAAC ITALO TORRES DE ALENCAR","turma":"Infantil 4 F"},{"nome":"IURI BRENDO NERES RODRIGUES","turma":"Infantil 4 F"},{"nome":"MARIA HELLENA SOUSA ALVES","turma":"Infantil 4 F"},{"nome":"MATEUS MARQUES TAVARES","turma":"Infantil 4 F"},{"nome":"MIGUEL SILVA DOS SANTOS","turma":"Infantil 4 F"},{"nome":"NAOMI HORACIO SANTOS FERREIRA","turma":"Infantil 4 F"},{"nome":"NEEMIAS EDUARDO GOMES RIBEIRO DOS SANTOS","turma":"Infantil 4 F"},{"nome":"PEDRO CALIXTO BITES","turma":"Infantil 4 F"},{"nome":"RYAN MIGUEL FERREIRA DE OLIVEIRA","turma":"Infantil 4 F"},{"nome":"THALISSON MIGUEL RAULINO DA SILVA","turma":"Infantil 4 F"},{"nome":"THEO DIAS SOARES DE OLIVEIRA","turma":"Infantil 4 F"},{"nome":"WEMILLY GALVAO PEREIRA","turma":"Infantil 4 F"},{"nome":"MARIA CLARA BATISTA FELIX","turma":"Infantil 4 F"}],"renewals":[{"nome":"Theo Henrique Ferreira Luna","turma":"infantil 3 C - Profª Nelma","mudanca":"Não","data":"12/11/2026 08:26:35"},{"nome":"Helena Brito de Carvalho Almeida","turma":"Infantil 4 C - Profª Lucimaria","mudanca":"Não","data":"12/11/2026 08:30:16"},{"nome":"Lorenzo Gael Ribeiro da Silva","turma":"Infantil 3 A - Profª  Socorro","mudanca":"Sim","data":"12/11/2026 08:38:27"},{"nome":"Ravi Gael Maia Oliveira Silva","turma":"infantil 3 D - Profª Mônica","mudanca":"Não","data":"12/11/2026 09:19:43"},{"nome":"Wendel Lucas Moreira de jesus","turma":"Infantil 4 C - Profª Lucimaria","mudanca":"Não","data":"12/11/2026 09:26:51"},{"nome":"Pedro Henrique Moreira de jesus","turma":"Infantil 3 B - Profª Jê","mudanca":"Não","data":"12/11/2026 09:28:15"},{"nome":"Thalisson Miguel Raulino da Silva","turma":"Infantil 4 F - Profª Ivanildes","mudanca":"Sim","data":"12/11/2026 09:33:22"},{"nome":"RAVENA LIMA DA CRUZ","turma":"Infantil 3 A - Profª  Socorro","mudanca":"Não","data":"12/11/2026 09:47:46"},{"nome":"Bento Mendes Silva","turma":"Infantil 4 D - Profª Kelen","mudanca":"Não","data":"12/11/2026 09:51:12"},{"nome":"JOÃO RIBEIRO ALVES DA SILVA","turma":"Infantil 4 D - Profª Kelen","mudanca":"Não","data":"12/11/2026 10:05:27"},{"nome":"Ravi braga de sousa","turma":"infantil 3 D - Profª Mônica","mudanca":"Sim","data":"12/11/2026 10:43:57"},{"nome":"Rafaela almeida martins","turma":"Infantil 3 B - Profª Jê","mudanca":"Não","data":"12/11/2026 10:52:08"},{"nome":"Maria Laura Macedo Ferreira","turma":"Infantil 3 B - Profª Jê","mudanca":"Sim","data":"12/11/2026 10:53:23"},{"nome":"Heitor gael Campos Mendes","turma":"Infantil 4 C - Profª Lucimaria","mudanca":"Não","data":"12/11/2026 10:57:43"},{"nome":"Ranna Beatriz Mancio Batista","turma":"Infantil 3 A - Profª  Socorro","mudanca":"Sim","data":"12/11/2026 10:58:21"},{"nome":"Isabela de menezes pinheiro","turma":"Infantil 3 A - Profª  Socorro","mudanca":"Não","data":"12/11/2026 11:15:22"},{"nome":"Joaquim Miguel dos Santos Sousa Nobre","turma":"Infantil 4 E - Profª Nice","mudanca":"Sim","data":"12/11/2026 11:51:48"},{"nome":"Theo Henrique Ferreira Luna","turma":"infantil 3 C - Profª Nelma","mudanca":"Não","data":"12/11/2026 11:56:35"},{"nome":"Helena Gabrielly Alves da silva","turma":"infantil 3 C - Profª Nelma","mudanca":"Não","data":"12/11/2026 12:03:25"},{"nome":"Arthur feliphe de Souza","turma":"infantil 3 C - Profª Nelma","mudanca":"Não","data":"12/11/2026 12:04:02"},{"nome":"Any Esther Alves dos Santos","turma":"Infantil 3 B - Profª Jê","mudanca":"Não","data":"12/11/2026 12:05:15"},{"nome":"Arthur feliphe de Souza","turma":"infantil 3 C - Profª Nelma","mudanca":"Não","data":"12/11/2026 12:06:25"},{"nome":"Kemilly Dayane ferreira de souza","turma":"infantil 3 C - Profª Nelma","mudanca":"Não","data":"12/11/2026 12:24:15"},{"nome":"Heitor Henrique Pereira dos Santos","turma":"Infantil 3 A - Profª  Socorro","mudanca":"Não","data":"12/11/2026 12:25:46"},{"nome":"MIGUEL RAVY MOREIRA DA SILVA","turma":"Infantil 3 A - Profª  Socorro","mudanca":"Não","data":"12/11/2026 12:33:09"},{"nome":"Heitor Henrique Pereira dos Santos","turma":"Infantil 3 A - Profª  Socorro","mudanca":"Não","data":"12/11/2026 12:36:07"},{"nome":"Davi Miguel Silva Morais","turma":"Infantil 4 D - Profª Kelen","mudanca":"Não","data":"12/11/2026 12:46:17"},{"nome":"Kaleo Thales Santana Alves","turma":"Infantil 4 A - Profª Ranielle","mudanca":"Sim","data":"12/11/2026 12:53:08"},{"nome":"Alice Lima Durães","turma":"Infantil 3 B - Profª Jê","mudanca":"Não","data":"12/11/2026 13:07:54"},{"nome":"Joaquim Miguel dos Santos Sousa Nobre","turma":"Infantil 4 B - Profª Nair, Infantil 4 E - Profª Nice","mudanca":"Sim","data":"12/11/2026 13:25:34"},{"nome":"Liz Emanuelle Cavalcante de Oliveira","turma":"Infantil 4 A - Profª Ranielle","mudanca":"Não","data":"12/11/2026 13:27:08"},{"nome":"Lorenzo Evangelista ferreira","turma":"Infantil 4 E - Profª Nice","mudanca":"Não","data":"12/11/2026 13:44:34"},{"nome":"Adam chaves kpoghomou","turma":"Infantil 3 B - Profª Jê","mudanca":"Não","data":"12/11/2026 13:47:00"},{"nome":"Enzo Evangelista Ferreira","turma":"Infantil 4 D - Profª Kelen","mudanca":"Não","data":"12/11/2026 13:49:58"},{"nome":"Zyon Fernandes Mercês","turma":"Infantil 3 B - Profª Jê","mudanca":"Sim","data":"12/11/2026 14:16:43"},{"nome":"Lívia Lopes dos Santos","turma":"Infantil 3 B - Profª Jê","mudanca":"Sim","data":"12/11/2026 14:47:37"},{"nome":"Aylla vallentina Lins Fernandes","turma":"Infantil 4 E - Profª Nice","mudanca":"Não","data":"12/11/2026 17:24:16"},{"nome":"Lucas Henrique Alves Da Silva","turma":"Infantil 4 E - Profª Nice","mudanca":"Não","data":"12/11/2026 17:28:38"},{"nome":"Joseph Petrick Alves Fortaleza","turma":"Infantil 3 A - Profª  Socorro","mudanca":"Não","data":"12/11/2026 17:32:57"},{"nome":"Nathaly messias lima","turma":"Infantil 4 A - Profª Ranielle","mudanca":"Não","data":"12/11/2026 17:42:41"},{"nome":"Theo dias Soares de Oliveira","turma":"Infantil 4 F - Profª Ivanildes","mudanca":"Sim","data":"12/11/2026 18:00:59"},{"nome":"Asafe costa de Oliveira Batista","turma":"Infantil 4 B - Profª Nair","mudanca":"Não","data":"12/11/2026 18:02:18"},{"nome":"Theo dias Soares de Oliveira","turma":"Infantil 4 F - Profª Ivanildes","mudanca":"Não","data":"12/11/2026 18:08:26"},{"nome":"Ana Júlia da Silva Bezzi","turma":"Infantil 4 D - Profª Kelen","mudanca":"Não","data":"12/11/2026 18:09:03"},{"nome":"Theo de Aguiar Alencar","turma":"Infantil 4 B - Profª Nair","mudanca":"Não","data":"12/11/2026 18:12:48"},{"nome":"Eloá De Lima Basílio","turma":"Infantil 4 C - Profª Lucimaria","mudanca":"Não","data":"12/11/2026 18:22:05"},{"nome":"Heitor Sampaio Costa","turma":"Infantil 4 D - Profª Kelen","mudanca":"Não","data":"12/11/2026 18:22:45"},{"nome":"Ytallo Almeida Muniz","turma":"infantil 3 D - Profª Mônica","mudanca":"Não","data":"12/11/2026 18:56:06"},{"nome":"Avinny Gael de Sousa Fernandes","turma":"Infantil 4 F - Profª Ivanildes","mudanca":"Sim","data":"12/11/2026 19:02:15"},{"nome":"Júlio santos oliveira","turma":"Infantil 3 A - Profª  Socorro","mudanca":"Não","data":"12/11/2026 19:29:01"},{"nome":"José Carlos neves Oliveira Junior","turma":"infantil 3 C - Profª Nelma","mudanca":"Não","data":"12/11/2026 20:07:35"},{"nome":"Eloá Alves Meireles","turma":"Infantil 4 B - Profª Nair","mudanca":"Não","data":"12/11/2026 20:16:34"},{"nome":"Bento Alves da Silva","turma":"Infantil 4 C - Profª Lucimaria","mudanca":"Sim","data":"12/11/2026 20:29:38"},{"nome":"Aylla Gabriela  Rodrigues Leite","turma":"infantil 3 C - Profª Nelma","mudanca":"Não","data":"12/11/2026 20:58:40"},{"nome":"Thiago Brito azeredo","turma":"Infantil 4 E - Profª Nice","mudanca":"Não","data":"12/11/2026 21:10:28"},{"nome":"Lívia Bento de Oliveira","turma":"infantil 3 C - Profª Nelma","mudanca":"Não","data":"12/11/2026 21:24:17"},{"nome":"Laura Bento de Oliveira","turma":"infantil 3 D - Profª Mônica","mudanca":"Não","data":"12/11/2026 21:25:39"},{"nome":"Benjamim Alves de Souza","turma":"Infantil 3 A - Profª  Socorro","mudanca":"Não","data":"13/11/2026 07:19:45"},{"nome":"Ravi lucca da silva lima","turma":"Infantil 4 D - Profª Kelen","mudanca":"Não","data":"13/11/2026 10:49:29"},{"nome":"Heitor Bernardo de Almeida Ferreira","turma":"Infantil 3 A - Profª  Socorro","mudanca":"Sim","data":"13/11/2026 11:59:32"},{"nome":"Henry David de almeida ferreira","turma":"Infantil 3 B - Profª Jê","mudanca":"Sim","data":"13/11/2026 12:00:20"},{"nome":"Wemilly Galvão Pereira","turma":"Infantil 4 F - Profª Ivanildes","mudanca":"Não","data":"13/11/2026 12:27:25"},{"nome":"Antony Gabriel de Sousa Miranda Pereira","turma":"Infantil 4 E - Profª Nice","mudanca":"Sim","data":"13/11/2026 12:37:27"},{"nome":"João Marcelo Mendes Soares","turma":"Infantil 4 A - Profª Ranielle","mudanca":"Não","data":"13/11/2026 13:28:28"},{"nome":"Milena Amaro de Oliveira Rodrigues","turma":"Infantil 4 E - Profª Nice","mudanca":"Não","data":"13/11/2026 13:45:43"},{"nome":"João Gabriel de Oliveira Santos","turma":"Infantil 4 B - Profª Nair","mudanca":"Não","data":"13/11/2026 14:06:45"},{"nome":"Ágatha Yasminny Leite de Oliveira","turma":"Infantil 4 A - Profª Ranielle","mudanca":"Não","data":"13/11/2026 14:52:10"},{"nome":"Ravenna Crispim sousa","turma":"infantil 3 D - Profª Mônica","mudanca":"Não","data":"13/11/2026 16:56:05"},{"nome":"Rafael Jordan Borges Spíndola","turma":"Infantil 4 B - Profª Nair","mudanca":"Sim","data":"13/11/2026 16:57:28"},{"nome":"João Gabriel Sales Souza","turma":"Infantil 3 B - Profª Jê","mudanca":"Não","data":"13/11/2026 17:39:25"},{"nome":"Ágatha Dornelis Quintino","turma":"Infantil 4 A - Profª Ranielle","mudanca":"Não","data":"13/11/2026 19:22:47"},{"nome":"Agatha Dornelis Quintino","turma":"Infantil 4 A - Profª Ranielle","mudanca":"Não","data":"13/11/2026 19:24:46"},{"nome":"Jasminy Gomes Siqueira","turma":"Infantil 4 E - Profª Nice","mudanca":"Não","data":"13/11/2026 21:22:17"},{"nome":"Maria Clara Batista Félix","turma":"Infantil 4 F - Profª Ivanildes","mudanca":"Não","data":"13/11/2026 21:56:47"},{"nome":"Pedro Jorge Araújo Borges","turma":"Infantil 3 A - Profª  Socorro","mudanca":"Não","data":"13/11/2026 22:04:11"},{"nome":"Elisa Ferreira Nóbrega","turma":"Infantil 4 F - Profª Ivanildes","mudanca":"Não","data":"13/11/2026 22:10:39"},{"nome":"Noah Barbosa Carvalho","turma":"Infantil 4 D - Profª Kelen","mudanca":"Não","data":"15/11/2026 17:48:41"},{"nome":"Yasmin Emanuelly Fernandes nolasco","turma":"Infantil 4 A - Profª Ranielle","mudanca":"Sim","data":"15/11/2026 19:22:50"},{"nome":"Henri Gabriel Oliveira de Sá","turma":"Infantil 3 B - Profª Jê","mudanca":"Não","data":"15/11/2026 20:53:32"},{"nome":"Victor Nathan Feitosa dos Santos","turma":"Infantil 3 A - Profª  Socorro","mudanca":"Não","data":"15/11/2026 22:23:15"},{"nome":"Heitor Rocha Modesto","turma":"Infantil 4 B - Profª Nair","mudanca":"Não","data":"16/11/2026 07:28:54"},{"nome":"Fernando Daniel Corrêa do Nascimento","turma":"Infantil 4 A - Profª Ranielle","mudanca":"Não","data":"16/11/2026 07:50:55"},{"nome":"Helloysa mercês machado dias","turma":"infantil 3 C - Profª Nelma","mudanca":"Não","data":"16/11/2026 08:19:23"},{"nome":"Andy Maria Lima Monteiro","turma":"Infantil 3 A - Profª  Socorro","mudanca":"Não","data":"16/11/2026 08:37:04"},{"nome":"Théo Miguel Rodrigues Jordão","turma":"Infantil 4 A - Profª Ranielle","mudanca":"Não","data":"16/11/2026 09:06:33"},{"nome":"Anthony Medeiros Cardoso","turma":"Infantil 4 A - Profª Ranielle","mudanca":"Não","data":"16/11/2026 09:47:08"},{"nome":"Theo Henrique Ferreira Luna","turma":"infantil 3 C - Profª Nelma","mudanca":"Não","data":"16/11/2026 09:59:37"},{"nome":"Eloá Beatriz da Motta Silva","turma":"Infantil 4 D - Profª Kelen","mudanca":"Não","data":"16/11/2026 10:00:27"},{"nome":"Gael Alexandre Rodrigues Almeida","turma":"Infantil 4 E - Profª Nice","mudanca":"Não","data":"16/11/2026 10:00:38"},{"nome":"Isabela de menezes pinheiro","turma":"Infantil 3 A - Profª  Socorro","mudanca":"Não","data":"16/11/2026 10:02:51"},{"nome":"Maria Luísa dos santos passos","turma":"Infantil 4 D - Profª Kelen","mudanca":"Não","data":"16/11/2026 10:04:25"},{"nome":"Lívia Bento de Oliveira","turma":"infantil 3 C - Profª Nelma","mudanca":"Não","data":"16/11/2026 10:05:29"},{"nome":"Antônio Sagica Schmalz Santos","turma":"Infantil 4 D - Profª Kelen","mudanca":"Não","data":"16/11/2026 10:06:03"},{"nome":"Laura Bento de Oliveira","turma":"infantil 3 D - Profª Mônica","mudanca":"Não","data":"16/11/2026 10:06:19"},{"nome":"Ester de Oliveira Braga","turma":"Infantil 3 A - Profª  Socorro","mudanca":"Não","data":"16/11/2026 10:07:25"},{"nome":"Asafe Gabriel felisberto Lopes","turma":"infantil 3 C - Profª Nelma","mudanca":"Não","data":"16/11/2026 10:08:21"},{"nome":"Thomáz Matteo de oliveira Silva","turma":"Infantil 3 A - Profª  Socorro","mudanca":"Não","data":"16/11/2026 10:08:33"},{"nome":"Agnes Maitê Mendes Castro","turma":"Infantil 4 C - Profª Lucimaria","mudanca":"Não","data":"16/11/2026 10:09:47"},{"nome":"Joao Gabriel de oliveira santos","turma":"Infantil 4 B - Profª Nair","mudanca":"Não","data":"16/11/2026 10:10:35"},{"nome":"Lucas Henrique Alves Da Silva","turma":"Infantil 4 E - Profª Nice","mudanca":"Não","data":"16/11/2026 10:11:09"},{"nome":"Arthur Romelus Junior barthelemy da Silva","turma":"infantil 3 D - Profª Mônica","mudanca":"Não","data":"16/11/2026 10:12:46"},{"nome":"Mateus Marques Tavares","turma":"Infantil 4 F - Profª Ivanildes","mudanca":"Não","data":"16/11/2026 10:14:39"},{"nome":"Aylla vallentina Lins Fernandes","turma":"Infantil 4 E - Profª Nice","mudanca":"Não","data":"16/11/2026 10:18:18"},{"nome":"Théo Henrique Vieira da Silva","turma":"Infantil 4 E - Profª Nice","mudanca":"Não","data":"16/11/2026 10:23:31"},{"nome":"Felipe Barbosa de Freitas","turma":"infantil 3 C - Profª Nelma","mudanca":"Não","data":"16/11/2026 10:24:43"},{"nome":"Maria Eduarda Rodrigues de Castro","turma":"Infantil 4 E - Profª Nice","mudanca":"Não","data":"16/11/2026 10:32:00"},{"nome":"Alice Lima Durães","turma":"Infantil 3 B - Profª Jê","mudanca":"Não","data":"16/11/2026 10:32:01"},{"nome":"Anna Maria Silva de Oliveira","turma":"Infantil 4 D - Profª Kelen","mudanca":"Não","data":"16/11/2026 10:45:57"},{"nome":"Gael de Oliveira Soares Silva","turma":"Infantil 4 D - Profª Kelen","mudanca":"Não","data":"16/11/2026 10:48:33"},{"nome":"Lavínia de Oliveira Soares Silva","turma":"infantil 3 D - Profª Mônica","mudanca":"Não","data":"16/11/2026 10:56:26"},{"nome":"Lorenzo Kauê Mendes dos santos","turma":"Infantil 4 C - Profª Lucimaria","mudanca":"Não","data":"16/11/2026 11:03:23"},{"nome":"Lorenzo Kauê Mendes dos santos","turma":"Infantil 4 C - Profª Lucimaria","mudanca":"Não","data":"16/11/2026 11:08:17"},{"nome":"Arthur Souza Carlos","turma":"Infantil 4 B - Profª Nair","mudanca":"Não","data":"16/11/2026 11:11:19"},{"nome":"ANA BEATRIZ SOSTENES DUTRA","turma":"infantil 3 D - Profª Mônica","mudanca":"Não","data":"16/11/2026 11:29:59"},{"nome":"João Arthur Lima da Silva","turma":"Infantil 4 B - Profª Nair","mudanca":"Não","data":"16/11/2026 12:10:25"},{"nome":"Joaquim Miguel dos Santos Sousa Nobre","turma":"Infantil 4 B - Profª Nair, Infantil 4 E - Profª Nice","mudanca":"Sim","data":"16/11/2026 12:11:53"},{"nome":"Aylla Sophia pereira da silva","turma":"Infantil 4 D - Profª Kelen","mudanca":"Não","data":"16/11/2026 13:03:32"},{"nome":"Heitor Carvalho de Macedo","turma":"Infantil 4 A - Profª Ranielle","mudanca":"Sim","data":"16/11/2026 13:03:47"},{"nome":"Alice de Souza Queiroz","turma":"infantil 3 C - Profª Nelma","mudanca":"Não","data":"16/11/2026 13:38:00"},{"nome":"Isaac Italo torres de Alencar","turma":"Infantil 4 F - Profª Ivanildes","mudanca":"Não","data":"16/11/2026 14:09:27"},{"nome":"Marlon Rodrigues","turma":"Infantil 4 B - Profª Nair","mudanca":"Não","data":"16/11/2026 17:06:42"},{"nome":"Ágatha Dornelis Quintino","turma":"Infantil 4 A - Profª Ranielle","mudanca":"Não","data":"16/11/2026 17:18:48"},{"nome":"Luiz Miguel Silva Santos","turma":"Infantil 4 D - Profª Kelen","mudanca":"Não","data":"16/11/2026 17:20:26"},{"nome":"Joseph Petrick Alves Fortaleza","turma":"Infantil 3 A - Profª  Socorro","mudanca":"Não","data":"16/11/2026 17:33:22"},{"nome":"Dhennyfer Lorrane Freitas Cantanhede","turma":"infantil 3 C - Profª Nelma","mudanca":"Não","data":"16/11/2026 18:40:38"},{"nome":"Helloysa Mercês Machado Dias","turma":"infantil 3 C - Profª Nelma","mudanca":"Não","data":"16/11/2026 21:08:07"},{"nome":"Jade Silva Guimarães","turma":"Infantil 4 B - Profª Nair","mudanca":"Não","data":"16/11/2026 23:18:58"},{"nome":"José Pedro faria Diniz","turma":"infantil 3 C - Profª Nelma","mudanca":"Não","data":"17/11/2026 04:19:15"},{"nome":"Ranna Beatriz Mancio Batista","turma":"Infantil 3 A - Profª  Socorro","mudanca":"Sim","data":"17/11/2026 06:15:06"},{"nome":"Pyetro Gomes de lima","turma":"Infantil 4 C - Profª Lucimaria","mudanca":"Não","data":"17/11/2026 06:57:04"},{"nome":"Eloah de jesus vieira","turma":"Infantil 4 E - Profª Nice","mudanca":"Não","data":"17/11/2026 08:31:17"},{"nome":"Laura Martins Silva","turma":"Infantil 4 B - Profª Nair","mudanca":"Não","data":"17/11/2026 09:25:45"},{"nome":"Bernardo Augusto Rodrigues Teixeira","turma":"Infantil 3 A - Profª  Socorro","mudanca":"Não","data":"17/11/2026 11:06:26"},{"nome":"Maria Eloiza da Silva Monteiro","turma":"Infantil 4 B - Profª Nair","mudanca":"Sim","data":"17/11/2026 11:08:28"},{"nome":"Raquel Almeida Lício","turma":"Infantil 4 A - Profª Ranielle","mudanca":"Não","data":"17/11/2026 11:12:06"},{"nome":"Ravi gael Cavalcanti Botelho","turma":"Infantil 3 A - Profª  Socorro","mudanca":"Não","data":"17/11/2026 11:55:41"},{"nome":"Klayron Levy Monteiro Maia","turma":"Infantil 4 C - Profª Lucimaria","mudanca":"Não","data":"17/11/2026 12:22:42"},{"nome":"Izabelle de Souza Pereira","turma":"Infantil 4 E - Profª Nice","mudanca":"Não","data":"17/11/2026 13:29:20"},{"nome":"Maria Izabelle de Souza Pereira","turma":"Infantil 4 E - Profª Nice","mudanca":"Não","data":"17/11/2026 13:32:15"},{"nome":"Davi Noah Vitoriano Moraes","turma":"Infantil 4 C - Profª Lucimaria","mudanca":"Sim","data":"17/11/2026 14:10:51"},{"nome":"Hugo Samuel Gonçalves Souza Silva","turma":"Infantil 4 F - Profª Ivanildes","mudanca":"Não","data":"17/11/2026 14:36:51"},{"nome":"Henrique renan alves dos santos","turma":"Infantil 4 D - Profª Kelen","mudanca":"Não","data":"17/11/2026 15:04:13"},{"nome":"Isaac Rocha de sousa","turma":"Infantil 4 B - Profª Nair","mudanca":"Não","data":"17/11/2026 15:58:11"},{"nome":"Heloísa Helena Silva Fernandes","turma":"Infantil 4 A - Profª Ranielle","mudanca":"Não","data":"17/11/2026 21:45:25"},{"nome":"Anthony Pereira da paixão vilela","turma":"Infantil 3 B - Profª Jê","mudanca":"Sim","data":"17/11/2026 22:31:28"},{"nome":"Henrique Manuel de Oliveira","turma":"Infantil 3 A - Profª  Socorro","mudanca":"Não","data":"18/11/2026 07:17:25"},{"nome":"Alice Manuella de Castro Guimarães","turma":"infantil 3 C - Profª Nelma","mudanca":"Não","data":"18/11/2026 09:49:00"},{"nome":"João Guilherme Oliveira Barbosa","turma":"Infantil 4 C - Profª Lucimaria","mudanca":"Não","data":"18/11/2026 16:59:19"},{"nome":"Pietro Souza Lima","turma":"Infantil 3 B - Profª Jê","mudanca":"Não","data":"18/11/2026 17:46:44"},{"nome":"Filipe de jesus soares","turma":"Infantil 4 B - Profª Nair","mudanca":"Não","data":"19/11/2026 11:23:17"},{"nome":"Sophia Valentina Rodrigues de marques","turma":"infantil 3 D - Profª Mônica","mudanca":"Não","data":"19/11/2026 13:28:20"},{"nome":"Isaac Martins melo","turma":"Infantil 4 E - Profª Nice","mudanca":"Não","data":"20/11/2026 14:54:23"},{"nome":"Izaque Gabriel Cardoso nunes","turma":"Infantil 4 B - Profª Nair","mudanca":"Não","data":"23/11/2026 06:54:58"},{"nome":"Heitor gael Campos Mendes","turma":"Infantil 4 C - Profª Lucimaria","mudanca":"Não","data":"23/11/2026 08:27:17"},{"nome":"Gabriel Lima Peixoto","turma":"infantil 3 D - Profª Mônica","mudanca":"Não","data":"23/11/2026 09:20:06"},{"nome":"Leo Beckham Araújo Silva","turma":"infantil 3 D - Profª Mônica","mudanca":"Não","data":"23/11/2026 09:40:23"},{"nome":"Matheus Tavares de Alcantara","turma":"Infantil 4 E - Profª Nice","mudanca":"Não","data":"23/11/2026 10:05:56"},{"nome":"Israel Lemos de Lima","turma":"Infantil 4 E - Profª Nice","mudanca":"Não","data":"23/11/2026 10:54:23"}]}
+const SEED={"loaded":false,"roster":[],"renewals":[]};
 let roster=SEED.roster, renewals=SEED.renewals, active=SEED.loaded;
 const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR').replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
 const key=s=>norm(s).split(' ').filter(w=>w.length>1&&!['de','da','do','das','dos','e'].includes(w)).sort().join(' ');
@@ -7383,7 +7740,7 @@ function parseCSV(text){text=text.replace(/^\uFEFF/,'');const first=text.split(/
 function headerIndex(head,tests){const h=head.map(norm);for(let i=0;i<h.length;i++)if(tests.some(t=>h[i].includes(t)))return i;return -1}
 function parseRoster(text){const lines=text.replace(/^\uFEFF/,'').split(/\r?\n/);let turma='',out=[];for(const line of lines){const h=line.match(/Turma:\s*;*\s*INFANTIL\s*([345])\s*([A-F])/i);if(h){turma=+h[1]<=4?`Infantil ${h[1]} ${h[2].toUpperCase()}`:'';continue}if(!turma||!/^\s*\d+\s*;/.test(line))continue;const r=parseCSV(line)[0];const name=(r?.[6]||'').trim();const situacao=(r?.[18]||'').trim();if(name&&!/transferido/i.test(situacao))out.push({nome:name,turma})}return out}
 function parseRenew(text){const rows=parseCSV(text);let hi=rows.findIndex(r=>r.some(x=>/nome.*alun|nome.*crianca/i.test(norm(x))));if(hi<0)throw Error('Não achei cabeçalho de nome na renovação.');const head=rows[hi];const ni=headerIndex(head,['nome completo do aluno','nome do aluno','nome da crianca','nome completo']);const ti=headerIndex(head,['turma atual','turma']);const mi=headerIndex(head,['mudar de turno','mudar de horario','mudanca de turno','mudanca de horario','horario']);const di=headerIndex(head,['carimbo de data','data e hora','data do preenchimento','data']);if(ni<0)throw Error('Não achei a coluna com o nome da criança.');return rows.slice(hi+1).map(r=>({nome:(r[ni]||'').trim(),turma:ti>=0?(r[ti]||'').trim():'',mudanca:mi>=0?(r[mi]||'').trim():'',data:di>=0?(r[di]||'').trim().replace(/\\s+/g,' '):''})).filter(r=>r.nome)}
-document.querySelector('#rn-process').onclick=async()=>{const a=document.querySelector('#rn-rosterFile').files[0],b=document.querySelector('#rn-renewFile').files[0];if(!a&&!b){document.querySelector('#rn-message').textContent='Escolha pelo menos um arquivo para substituir os dados pré-carregados.';return}try{if(a)roster=parseRoster(await a.text());if(b)renewals=parseRenew(await b.text());active=true;render();document.querySelector('#rn-message').textContent=`Processado: ${roster.length} registros de turmas e ${renewals.length} respostas de renovação.`}catch(e){document.querySelector('#rn-message').textContent='Não foi possível processar: '+e.message}};
+document.querySelector('#rn-process').onclick=async()=>{const a=document.querySelector('#rn-rosterFile').files[0],b=document.querySelector('#rn-renewFile').files[0];if(!a&&!b){document.querySelector('#rn-message').textContent='Selecione os arquivos CSV para processar os dados.';return}try{if(a)roster=parseRoster(await a.text());if(b)renewals=parseRenew(await b.text());active=true;render();document.querySelector('#rn-message').textContent=`Processado: ${roster.length} registros de turmas e ${renewals.length} respostas de renovação.`}catch(e){document.querySelector('#rn-message').textContent='Não foi possível processar: '+e.message}};
 document.querySelector('#rn-print').onclick=printRenov;document.querySelector('#rn-classFilter').onchange=render;document.querySelector('#rn-statusFilter').onchange=render;document.querySelector('#rn-download').onclick=()=>{const status=document.querySelector('#rn-statusFilter').value,selected=document.querySelector('#rn-classFilter').value;const rows=roster.filter(c=>/^infantil [34]\b/i.test(c.turma)&&(selected==='all'||c.turma===selected)&&(status==='all'||(status==='requested'?matchName(c.nome).some(r=>/\bsim\b/i.test(r.mudanca)):status==='pending'&&!matchName(c.nome).length)));const pending=status==='pending';const out=[pending?['Turma','Nome da criança']:['Turma','Nome da criança','Preencheu formulário','Mudança de horário/turno','Data do preenchimento']];for(const c of rows){const m=matchName(c.nome);out.push(pending?[c.turma,c.nome]:[c.turma,c.nome,m.length?'Sim':'',m.some(r=>/\bsim\b/i.test(r.mudanca))?'Solicitada':'',m.map(r=>r.data).filter(Boolean).join(', ')])}const csv='\uFEFF'+out.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(';')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=pending?'lista_nao_preenchida.csv':'lista_infantil_3_e_4.csv';a.click();URL.revokeObjectURL(a.href)};render();
 
 function printRenov(){
