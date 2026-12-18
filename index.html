@@ -912,7 +912,7 @@
 
     <div class="navsection" data-section="turmas2027">
       <button class="navsection-toggle" type="button" aria-expanded="false">
-        <span>Turmas 2027</span><span class="arrow">▶</span>
+        <span>Turmas <span class="tc-ano-d">2027</span></span><span class="arrow">▶</span>
       </button>
       <div class="navsubmenu">
         <div class="navitem" data-tab="turmas-criacao"><span class="idx">23</span> Criação de turma</div>
@@ -930,18 +930,18 @@
     <!-- ===================== TAB: TURMAS 2027 · CRIAÇÃO DE TURMA ===================== -->
     <div class="panel" id="panel-turmas-criacao">
       <div class="pagehead">
-        <h2>Criação de turmas 2027</h2>
+        <h2>Criação de turmas <span class="tc-ano-d">2027</span></h2>
         <p>Carregue os alunos, marque sexo, necessidades especiais e separações, e gere a distribuição das turmas.</p>
       </div>
       <div class="app-embed app-turmas">
-<div class="c np"><h2>1. Alunos (CSV) e parâmetros</h2><div class="t"><input type="file" id="tc-fa" accept=".csv,.txt">
+<div class="c np"><h2>1. Alunos (CSV) e parâmetros</h2><div class="t"><b>Ano das turmas a gerar:</b> <select id="tc-ano-sel"></select> <span class="m">As turmas atuais lidas do CSV serão as do ano anterior. Cada ano guarda seus próprios dados salvos.</span></div><div class="t"><input type="file" id="tc-fa" accept=".csv,.txt">
 <span id="tc-sa" class="m">CSV da turma atual é opcional. Novatos com nome e data de nascimento podem formar turmas do Infantil 3.</span></div>
 <div class="t"><b>Continuar uma montagem:</b> carregue o CSV final exportado anteriormente <input type="file" id="tc-ff" accept=".csv"></div>
-<div class="cfg"><div><h3>Turmas em 2026 (lidas do CSV)</h3><div id="tc-t26" class="m">—</div></div>
-<div><h3>Turmas em 2027</h3><table class="sum"><tr><th></th><th>Manhã</th><th>Tarde</th></tr><tr><td>Infantil 3</td><td><input id="tc-m3" type="number" min="0" value="2"></td><td><input id="tc-v3" type="number" min="0" value="2"></td></tr><tr><td>Infantil 4</td><td><input id="tc-m4" type="number" min="0" value="3"></td><td><input id="tc-v4" type="number" min="0" value="3"></td></tr><tr><td>Infantil 5</td><td><input id="tc-m5" type="number" min="0" value="4"></td><td><input id="tc-v5" type="number" min="0" value="4"></td></tr></table></div>
+<div class="cfg"><div><h3>Turmas em <span class="tc-ano-o">2026</span> (lidas do CSV)</h3><div id="tc-t26" class="m">—</div></div>
+<div><h3>Turmas em <span class="tc-ano-d">2027</span></h3><table class="sum"><tr><th></th><th>Manhã</th><th>Tarde</th></tr><tr><td>Infantil 3</td><td><input id="tc-m3" type="number" min="0" value="2"></td><td><input id="tc-v3" type="number" min="0" value="2"></td></tr><tr><td>Infantil 4</td><td><input id="tc-m4" type="number" min="0" value="3"></td><td><input id="tc-v4" type="number" min="0" value="3"></td></tr><tr><td>Infantil 5</td><td><input id="tc-m5" type="number" min="0" value="4"></td><td><input id="tc-v5" type="number" min="0" value="4"></td></tr></table></div>
 <div><h3>Vagas <span class="m">(novas previstas por etapa; só o máximo limita cada turma)</span></h3><table class="sum"><tr><th></th><th>Novas em janeiro<br><span class="m">total da etapa</span></th><th>Capacidade de referência<br><span class="m">por turma</span></th><th>Máximo<br><span class="m">por turma</span></th></tr><tr><td>Infantil 3</td><td><input id="tc-n3" type="number" min="0" value="0"></td><td><input id="tc-c3" type="number" min="0" value="20"></td><td><input id="tc-x3" type="number" min="0" value="20"></td></tr><tr><td>Infantil 4</td><td><input id="tc-n4" type="number" min="0" value="40"></td><td><input id="tc-c4" type="number" min="0" value="20"></td><td><input id="tc-x4" type="number" min="0" value="20"></td></tr><tr><td>Infantil 5</td><td><input id="tc-n5" type="number" min="0" value="40"></td><td><input id="tc-c5" type="number" min="0" value="20"></td><td><input id="tc-x5" type="number" min="0" value="22"></td></tr></table></div></div>
 <div class="t"><b>Novatos de janeiro</b> (Excel ou CSV: Nome e Data de nascimento; Turno opcional): <input type="file" id="tc-fn" accept=".xlsx,.xls,.csv"> <button class="s" id="tc-bn">Remover novatos</button></div>
-<div id="tc-sn" class="m">A etapa será calculada pela idade em 31 de março de 2027: Infantil 3, 4 ou 5. Em Turno, informe Matutino/Manhã ou Vespertino/Tarde.</div>
+<div id="tc-sn" class="m">A etapa será calculada pela idade em 31 de março de <span class="tc-ano-d">2027</span>: Infantil 3, 4 ou 5. Em Turno, informe Matutino/Manhã ou Vespertino/Tarde.</div>
 <div class="t"><button class="s" id="tc-bs">Salvar marcações</button><label class="m">Carregar marcações: <input type="file" id="tc-fm" accept=".json"></label></div>
 <div class="m">Os dados ficam só neste computador. Para não perder as marcações, salve o arquivo.</div>
 <div class="t" style="margin-top:8px;padding-top:8px;border-top:1px solid #e5e7eb"><b>Projeto completo:</b><button class="s" id="tc-bpj">Salvar projeto (.json)</button><label class="m">Abrir projeto: <input type="file" id="tc-fpj" accept=".json"></label><button class="s" id="tc-blm">Apagar dados salvos neste computador</button></div>
@@ -1059,7 +1059,7 @@
         <h3>Dados institucionais</h3>
         <div class="row">
           <div class="field"><label>Nome da escola</label><input type="text" id="cfgNomeEscola" placeholder="Ex: Escola Municipal Monteiro Lobato"></div>
-          <div class="field"><label>Ano de exercício</label><input type="text" id="cfgAnoExercicio" placeholder="Ex: 2026"></div>
+          <div class="field"><label>Ano de exercício</label><input type="text" id="cfgAnoExercicio" placeholder="Ex: 2027"></div>
         </div>
         <div class="row">
           <div class="field"><label>Validade da carteirinha</label><input type="text" id="cfgValidade" placeholder="dd/mm/aaaa" maxlength="10" inputmode="numeric"></div>
@@ -1231,6 +1231,7 @@
             <select id="calendarioAnoSelect">
               <option value="">— selecione —</option>
               <option value="2026">2026</option>
+              <option value="2027">2027</option>
             </select>
           </div>
         </div>
@@ -1570,7 +1571,7 @@ Caderno / 1
 Lápis / 2"></textarea><div class="bilhete-tabela-ajuda">Digite uma linha por linha e separe as colunas com o símbolo <strong>/</strong>. A primeira linha será usada como cabeçalho.</div></div>
         </div>
         <div class="row">
-          <div class="field"><label>Data</label><input type="text" id="bilheteData" placeholder="Ex: 15/08/2026"></div>
+          <div class="field"><label>Data</label><input type="text" id="bilheteData" placeholder="Ex: 15/08/2027"></div>
           
         </div>
         <div class="row">
@@ -1677,7 +1678,7 @@ CMEI Pró Saber</textarea></div>
           <div class="field"><label>Nome de quem solicita</label><input type="text" id="declPessoa" placeholder="Nome completo"></div>
         </div>
         <div class="row">
-          <div class="field" style="max-width:240px;"><label>CPF</label><input type="text" id="declCpf" placeholder="000.000.000-00" maxlength="14" inputmode="numeric"></div>
+          <div class="field" style="max-width:240px;"><label>CPF (opcional)</label><input type="text" id="declCpf" placeholder="000.000.000-00" maxlength="14" inputmode="numeric"></div>
           <div class="field"><label>Nome do aluno</label><input type="text" id="declAluno" placeholder="Nome completo do aluno"></div>
           <div class="field" style="max-width:220px;"><label>Turno</label><select id="declTurno"><option value="MATUTINO">Matutino</option><option value="VESPERTINO">Vespertino</option><option value="MATUTINO E VESPERTINO">Matutino e Vespertino</option></select></div>
           <div class="field" style="max-width:220px;"><label>Data</label><input type="date" id="declData"></div>
@@ -2205,6 +2206,18 @@ async function init(){
     const res = await window.storage.get('meta:activeYear');
     if(res && res.value) yr = parseInt(res.value,10);
   }catch(e){ /* not set yet */ }
+  // Ao virar o ano, abre sozinho no ano novo uma única vez; depois respeita a escolha do usuário.
+  try{
+    let marcador=null;
+    try{ const mk=await window.storage.get('meta:anoAutoAplicado'); marcador=parseInt(mk.value,10)||null; }catch(e){}
+    if(marcador===null){
+      await window.storage.set('meta:anoAutoAplicado', String(nowYear));
+    }else if(nowYear>marcador){
+      yr = nowYear;
+      await window.storage.set('meta:activeYear', String(yr));
+      await window.storage.set('meta:anoAutoAplicado', String(nowYear));
+    }
+  }catch(e){}
 
   await populateYearSelect(yr);
   state.activeYear = yr;
@@ -2240,6 +2253,13 @@ async function init(){
   document.getElementById('mesSelectPonto').value = String(now.getMonth());
   document.getElementById('anoInputPonto').value = now.getFullYear();
   await loadPontoData();
+  if(pontoState.calendarioAno!==yr){
+    pontoState.calendarioAno=yr;
+    try{ await window.storage.set('pontoCalendarioAno', String(yr)); }catch(e){}
+  }
+  const selCalAno=document.getElementById('calendarioAnoSelect');
+  if(selCalAno) selCalAno.value=String(yr);
+  atualizarStatusCalendario();
   renderPontoAll();
 }
 
@@ -5362,9 +5382,9 @@ function isDiaLetivoOverride(iso){
 
 // Datas fixas de Dia Letivo Móvel: bloqueio absoluto de horários/assinatura na folha.
 // O bloqueio não depende de dados antigos no armazenamento nem das opções da folha manual.
-const DATAS_DIA_LETIVO_MOVEL_2026 = new Set(['2026-10-13','2026-10-14','2026-10-16']);
+const DATAS_DIA_LETIVO_MOVEL = new Set(['2026-10-13','2026-10-14','2026-10-16','2027-05-28','2027-06-14','2027-09-06','2027-10-11','2027-10-13','2027-10-14']);
 function resultadoDiaLetivoMovel_(iso){
-  return DATAS_DIA_LETIVO_MOVEL_2026.has(iso) ? {text:'Dia Letivo Móvel',tipo:'letivo-movel'} : null;
+  return DATAS_DIA_LETIVO_MOVEL.has(iso) ? {text:'Dia Letivo Móvel',tipo:'letivo-movel'} : null;
 }
 
 function classificarEventoNaoLetivo_(feriado){
@@ -6064,6 +6084,7 @@ function bindFestaJunina(){
    CALENDÁRIO ESCOLAR CENTRAL
 ========================================================================= */
 const CALENDARIO_2026_INTEGRADO={"ano":2026,"versao":3,"descricao":"Calendário Escolar Central 2026 — fonte oficial para Folha de Ponto e Diário Escolar","legendas":[{"id":"feriado","nome":"Feriado","cor":"#C94C4C","tipo":"nao-letivo"},{"id":"ferias","nome":"Férias","cor":"#7A6FC2","tipo":"nao-letivo"},{"id":"recesso","nome":"Recesso","cor":"#E39A3B","tipo":"nao-letivo"},{"id":"dia-sem-aula","nome":"Dia Letivo Móvel","cor":"#777777","tipo":"nao-letivo"},{"id":"reposicao","nome":"Reposição","cor":"#2E8B57","tipo":"letivo"},{"id":"anteposicao","nome":"Anteposição","cor":"#3182BD","tipo":"letivo"},{"id":"dia-letivo","nome":"Dia letivo","cor":"#4FA66A","tipo":"letivo"},{"id":"evento","nome":"Evento escolar","cor":"#B8902E","tipo":"informativo"}],"bimestres":[{"id":"1","nome":"1º Bimestre","inicio":"2026-02-05","fim":"2026-04-24"},{"id":"2","nome":"2º Bimestre","inicio":"2026-04-27","fim":"2026-07-09"},{"id":"3","nome":"3º Bimestre","inicio":"2026-07-27","fim":"2026-10-01"},{"id":"4","nome":"4º Bimestre","inicio":"2026-10-02","fim":"2026-12-22"}],"regras":{"diasLetivosPadrao":[1,2,3,4,5],"fimDeSemanaNaoLetivo":true,"prioridadeFolhaPonto":["fim-de-semana","evento-individual","feriado","ferias","recesso","coordenacao-livre","normal"],"coordenaçãoLivre":{"função":"Professor","diasSemana":[1,5],"turnoConformeCadastro":true},"capacidadeTurmas":{"INFANTIL 3":20,"INFANTIL 4":20,"INFANTIL 5":25},"alertaFaltasConsecutivas":{"maisQue":5}},"eventos":[{"id":"ferias-inicio-2026","inicio":"2026-01-02","fim":"2026-02-01","legendaId":"ferias","observacao":"Férias escolares","prioridade":85,"aplicaA":{"alunos":true,"servidores":true,"diarioEscolar":true,"folhaPonto":true}},{"id":"recesso-meio-2026","inicio":"2026-07-10","fim":"2026-07-26","legendaId":"recesso","observacao":"Recesso escolar de meio de ano","prioridade":80,"aplicaA":{"alunos":true,"servidores":true,"diarioEscolar":true,"folhaPonto":true,"excluirCargos":["Secretário Escolar","Agente de educação"]}},{"id":"ferias-fim-2026","inicio":"2026-12-23","fim":"2026-12-31","legendaId":"ferias","observacao":"Férias escolares de fim de ano","prioridade":85,"aplicaA":{"alunos":true,"servidores":true,"diarioEscolar":true,"folhaPonto":true}},{"id":"feriado-0101","inicio":"2026-01-01","fim":"2026-01-01","legendaId":"feriado","observacao":"Confraternização Universal","prioridade":100,"aplicaA":{"alunos":true,"servidores":true,"diarioEscolar":true,"folhaPonto":true}},{"id":"feriado-0217","inicio":"2026-02-17","fim":"2026-02-17","legendaId":"feriado","observacao":"Carnaval","prioridade":100,"aplicaA":{"alunos":true,"servidores":true,"diarioEscolar":true,"folhaPonto":true}},{"id":"feriado-0403","inicio":"2026-04-03","fim":"2026-04-03","legendaId":"feriado","observacao":"Sexta-feira da Paixão","prioridade":100,"aplicaA":{"alunos":true,"servidores":true,"diarioEscolar":true,"folhaPonto":true}},{"id":"feriado-0421","inicio":"2026-04-21","fim":"2026-04-21","legendaId":"feriado","observacao":"Tiradentes","prioridade":100,"aplicaA":{"alunos":true,"servidores":true,"diarioEscolar":true,"folhaPonto":true}},{"id":"feriado-0501","inicio":"2026-05-01","fim":"2026-05-01","legendaId":"feriado","observacao":"Dia do Trabalhador","prioridade":100,"aplicaA":{"alunos":true,"servidores":true,"diarioEscolar":true,"folhaPonto":true}},{"id":"feriado-0604","inicio":"2026-06-04","fim":"2026-06-04","legendaId":"feriado","observacao":"Corpus Christi","prioridade":100,"aplicaA":{"alunos":true,"servidores":true,"diarioEscolar":true,"folhaPonto":true}},{"id":"feriado-0615","inicio":"2026-06-15","fim":"2026-06-15","legendaId":"feriado","observacao":"Aniversário de Valparaíso de Goiás","prioridade":100,"aplicaA":{"alunos":true,"servidores":true,"diarioEscolar":true,"folhaPonto":true}},{"id":"feriado-0907","inicio":"2026-09-07","fim":"2026-09-07","legendaId":"feriado","observacao":"Independência do Brasil","prioridade":100,"aplicaA":{"alunos":true,"servidores":true,"diarioEscolar":true,"folhaPonto":true}},{"id":"feriado-1012","inicio":"2026-10-12","fim":"2026-10-12","legendaId":"feriado","observacao":"Nossa Senhora Aparecida","prioridade":100,"aplicaA":{"alunos":true,"servidores":true,"diarioEscolar":true,"folhaPonto":true}},{"id":"feriado-1015","inicio":"2026-10-15","fim":"2026-10-15","legendaId":"feriado","observacao":"Dia do Professor","prioridade":100,"aplicaA":{"alunos":true,"servidores":true,"diarioEscolar":true,"folhaPonto":true}},{"id":"feriado-1102","inicio":"2026-11-02","fim":"2026-11-02","legendaId":"feriado","observacao":"Finados","prioridade":100,"aplicaA":{"alunos":true,"servidores":true,"diarioEscolar":true,"folhaPonto":true}},{"id":"feriado-1120","inicio":"2026-11-20","fim":"2026-11-20","legendaId":"feriado","observacao":"Consciência Negra","prioridade":100,"aplicaA":{"alunos":true,"servidores":true,"diarioEscolar":true,"folhaPonto":true}},{"id":"feriado-1130","inicio":"2026-11-30","fim":"2026-11-30","legendaId":"feriado","observacao":"Dia do Evangélico","prioridade":100,"aplicaA":{"alunos":true,"servidores":true,"diarioEscolar":true,"folhaPonto":true}},{"id":"feriado-1225","inicio":"2026-12-25","fim":"2026-12-25","legendaId":"feriado","observacao":"Natal","prioridade":100,"aplicaA":{"alunos":true,"servidores":true,"diarioEscolar":true,"folhaPonto":true}},{"id":"sem-aula-2004","inicio":"2026-04-20","fim":"2026-04-20","legendaId":"dia-sem-aula","observacao":"Dia substituído por reposição em 13/06","prioridade":75,"aplicaA":{"alunos":true,"diarioEscolar":true,"folhaPonto":false},"relacionadoA":"2026-06-13"},{"id":"reposicao-1306","inicio":"2026-06-13","fim":"2026-06-13","legendaId":"reposicao","observacao":"Reposição referente a 20/04","prioridade":95,"aplicaA":{"alunos":true,"diarioEscolar":true,"folhaPonto":false},"relacionadoA":"2026-04-20"},{"id":"sem-aula-1310","inicio":"2026-10-13","fim":"2026-10-13","legendaId":"dia-sem-aula","observacao":"Dia Letivo Móvel — sem assinatura na folha de ponto","prioridade":75,"aplicaA":{"alunos":true,"diarioEscolar":true,"folhaPonto":true},"relacionadoA":"2026-08-08"},{"id":"anteposicao-0808","inicio":"2026-08-08","fim":"2026-08-08","legendaId":"anteposicao","observacao":"Anteposição referente a 13/10","prioridade":95,"aplicaA":{"alunos":true,"diarioEscolar":true,"folhaPonto":false},"relacionadoA":"2026-10-13"},{"id":"sem-aula-1410","inicio":"2026-10-14","fim":"2026-10-14","legendaId":"dia-sem-aula","observacao":"Dia Letivo Móvel — sem assinatura na folha de ponto","prioridade":75,"aplicaA":{"alunos":true,"diarioEscolar":true,"folhaPonto":true},"relacionadoA":"2026-09-12"},{"id":"anteposicao-1209","inicio":"2026-09-12","fim":"2026-09-12","legendaId":"anteposicao","observacao":"Anteposição referente a 14/10","prioridade":95,"aplicaA":{"alunos":true,"diarioEscolar":true,"folhaPonto":false},"relacionadoA":"2026-10-14"},{"id":"sem-aula-1610","inicio":"2026-10-16","fim":"2026-10-16","legendaId":"dia-sem-aula","observacao":"Dia Letivo Móvel — sem assinatura na folha de ponto; reposição em 07/11","prioridade":75,"aplicaA":{"alunos":true,"diarioEscolar":true,"folhaPonto":true},"relacionadoA":"2026-11-07"},{"id":"reposicao-0711","inicio":"2026-11-07","fim":"2026-11-07","legendaId":"reposicao","observacao":"Reposição referente a 16/10","prioridade":95,"aplicaA":{"alunos":true,"diarioEscolar":true,"folhaPonto":false},"relacionadoA":"2026-10-16"},{"id":"feriado-1030","inicio":"2026-10-30","fim":"2026-10-30","legendaId":"feriado","observacao":"Dia do Servidor Público","prioridade":100,"aplicaA":{"alunos":true,"servidores":true,"diarioEscolar":true,"folhaPonto":true}}]};
+const CALENDARIO_2027_INTEGRADO={"ano":2027,"versao":1,"descricao":"Calendário Escolar Central 2027 — fonte oficial para Folha de Ponto e Diário Escolar (Resolução CME 010/2026)","legendas":[{"id":"feriado","nome":"Feriado","cor":"#C94C4C","tipo":"nao-letivo"},{"id":"ferias","nome":"Férias","cor":"#7A6FC2","tipo":"nao-letivo"},{"id":"recesso","nome":"Recesso","cor":"#E39A3B","tipo":"nao-letivo"},{"id":"dia-sem-aula","nome":"Dia Letivo Móvel","cor":"#777777","tipo":"nao-letivo"},{"id":"reposicao","nome":"Reposição","cor":"#2E8B57","tipo":"letivo"},{"id":"anteposicao","nome":"Anteposição","cor":"#3182BD","tipo":"letivo"},{"id":"dia-letivo","nome":"Dia letivo","cor":"#4FA66A","tipo":"letivo"},{"id":"evento","nome":"Evento escolar","cor":"#B8902E","tipo":"informativo"}],"bimestres":[{"id":"1","nome":"1º Bimestre","inicio":"2027-02-11","fim":"2027-04-26"},{"id":"2","nome":"2º Bimestre","inicio":"2027-04-27","fim":"2027-07-08"},{"id":"3","nome":"3º Bimestre","inicio":"2027-07-26","fim":"2027-10-01"},{"id":"4","nome":"4º Bimestre","inicio":"2027-10-02","fim":"2027-12-22"}],"regras":{"diasLetivosPadrao":[1,2,3,4,5],"fimDeSemanaNaoLetivo":true,"prioridadeFolhaPonto":["fim-de-semana","evento-individual","feriado","ferias","recesso","coordenacao-livre","normal"],"coordenaçãoLivre":{"função":"Professor","diasSemana":[1,5],"turnoConformeCadastro":true},"capacidadeTurmas":{"INFANTIL 3":20,"INFANTIL 4":20,"INFANTIL 5":25},"alertaFaltasConsecutivas":{"maisQue":5}},"eventos":[{"id":"ferias-adm-2027","inicio":"2027-01-04","fim":"2027-01-10","legendaId":"ferias","observacao":"Férias escolares","prioridade":85,"aplicaA":{"alunos":true,"servidores":true,"diarioEscolar":true,"folhaPonto":true}},{"id":"ferias-inicio-2027","inicio":"2027-01-11","fim":"2027-02-02","legendaId":"ferias","observacao":"Férias escolares (Secretário Escolar e Agente de educação retornam em 11/01)","prioridade":85,"aplicaA":{"alunos":true,"servidores":true,"diarioEscolar":true,"folhaPonto":true,"excluirCargosOuFuncoes":["Secretário Escolar","Secretária Escolar","Agente de educação"]}},{"id":"recesso-carnaval-2027","inicio":"2027-02-08","fim":"2027-02-08","legendaId":"recesso","observacao":"Recesso de Carnaval","prioridade":80,"aplicaA":{"alunos":true,"servidores":true,"diarioEscolar":true,"folhaPonto":true}},{"id":"recesso-ponte-0111","inicio":"2027-11-01","fim":"2027-11-01","legendaId":"recesso","observacao":"Recesso (ponte do Dia de Finados)","prioridade":80,"aplicaA":{"alunos":true,"servidores":true,"diarioEscolar":true,"folhaPonto":true}},{"id":"recesso-meio-2027","inicio":"2027-07-09","fim":"2027-07-25","legendaId":"recesso","observacao":"Recesso escolar de meio de ano","prioridade":80,"aplicaA":{"alunos":true,"servidores":true,"diarioEscolar":true,"folhaPonto":true,"excluirCargosOuFuncoes":["Secretário Escolar","Secretária Escolar","Agente de educação"]}},{"id":"recesso-fim-2027","inicio":"2027-12-23","fim":"2027-12-31","legendaId":"recesso","observacao":"Recesso escolar de fim de ano","prioridade":80,"aplicaA":{"alunos":true,"servidores":true,"diarioEscolar":true,"folhaPonto":true}},{"id":"feriado-0101","inicio":"2027-01-01","fim":"2027-01-01","legendaId":"feriado","observacao":"Confraternização Universal","prioridade":100,"aplicaA":{"alunos":true,"servidores":true,"diarioEscolar":true,"folhaPonto":true}},{"id":"feriado-0209","inicio":"2027-02-09","fim":"2027-02-09","legendaId":"feriado","observacao":"Carnaval","prioridade":100,"aplicaA":{"alunos":true,"servidores":true,"diarioEscolar":true,"folhaPonto":true}},{"id":"feriado-0210","inicio":"2027-02-10","fim":"2027-02-10","legendaId":"feriado","observacao":"Quarta-feira de Cinzas","prioridade":100,"aplicaA":{"alunos":true,"servidores":true,"diarioEscolar":true,"folhaPonto":true}},{"id":"feriado-0325","inicio":"2027-03-25","fim":"2027-03-25","legendaId":"feriado","observacao":"Quinta-feira Santa","prioridade":100,"aplicaA":{"alunos":true,"servidores":true,"diarioEscolar":true,"folhaPonto":true}},{"id":"feriado-0326","inicio":"2027-03-26","fim":"2027-03-26","legendaId":"feriado","observacao":"Sexta-feira da Paixão","prioridade":100,"aplicaA":{"alunos":true,"servidores":true,"diarioEscolar":true,"folhaPonto":true}},{"id":"feriado-0421","inicio":"2027-04-21","fim":"2027-04-21","legendaId":"feriado","observacao":"Tiradentes","prioridade":100,"aplicaA":{"alunos":true,"servidores":true,"diarioEscolar":true,"folhaPonto":true}},{"id":"feriado-0501","inicio":"2027-05-01","fim":"2027-05-01","legendaId":"feriado","observacao":"Dia do Trabalhador","prioridade":100,"aplicaA":{"alunos":true,"servidores":true,"diarioEscolar":true,"folhaPonto":true}},{"id":"feriado-0527","inicio":"2027-05-27","fim":"2027-05-27","legendaId":"feriado","observacao":"Corpus Christi","prioridade":100,"aplicaA":{"alunos":true,"servidores":true,"diarioEscolar":true,"folhaPonto":true}},{"id":"feriado-0615","inicio":"2027-06-15","fim":"2027-06-15","legendaId":"feriado","observacao":"Aniversário de Valparaíso de Goiás","prioridade":100,"aplicaA":{"alunos":true,"servidores":true,"diarioEscolar":true,"folhaPonto":true}},{"id":"feriado-0907","inicio":"2027-09-07","fim":"2027-09-07","legendaId":"feriado","observacao":"Independência do Brasil","prioridade":100,"aplicaA":{"alunos":true,"servidores":true,"diarioEscolar":true,"folhaPonto":true}},{"id":"feriado-1004","inicio":"2027-10-04","fim":"2027-10-04","legendaId":"feriado","observacao":"Dia do Padroeiro de Valparaíso de Goiás","prioridade":100,"aplicaA":{"alunos":true,"servidores":true,"diarioEscolar":true,"folhaPonto":true}},{"id":"feriado-1012","inicio":"2027-10-12","fim":"2027-10-12","legendaId":"feriado","observacao":"Nossa Senhora Aparecida","prioridade":100,"aplicaA":{"alunos":true,"servidores":true,"diarioEscolar":true,"folhaPonto":true}},{"id":"feriado-1015","inicio":"2027-10-15","fim":"2027-10-15","legendaId":"feriado","observacao":"Dia do Professor","prioridade":100,"aplicaA":{"alunos":true,"servidores":true,"diarioEscolar":true,"folhaPonto":true}},{"id":"feriado-1028","inicio":"2027-10-28","fim":"2027-10-28","legendaId":"feriado","observacao":"Dia do Servidor Público","prioridade":100,"aplicaA":{"alunos":true,"servidores":true,"diarioEscolar":true,"folhaPonto":true}},{"id":"feriado-1102","inicio":"2027-11-02","fim":"2027-11-02","legendaId":"feriado","observacao":"Finados","prioridade":100,"aplicaA":{"alunos":true,"servidores":true,"diarioEscolar":true,"folhaPonto":true}},{"id":"feriado-1115","inicio":"2027-11-15","fim":"2027-11-15","legendaId":"feriado","observacao":"Proclamação da República","prioridade":100,"aplicaA":{"alunos":true,"servidores":true,"diarioEscolar":true,"folhaPonto":true}},{"id":"feriado-1120","inicio":"2027-11-20","fim":"2027-11-20","legendaId":"feriado","observacao":"Consciência Negra","prioridade":100,"aplicaA":{"alunos":true,"servidores":true,"diarioEscolar":true,"folhaPonto":true}},{"id":"feriado-1130","inicio":"2027-11-30","fim":"2027-11-30","legendaId":"feriado","observacao":"Dia do Evangélico","prioridade":100,"aplicaA":{"alunos":true,"servidores":true,"diarioEscolar":true,"folhaPonto":true}},{"id":"feriado-1225","inicio":"2027-12-25","fim":"2027-12-25","legendaId":"feriado","observacao":"Natal","prioridade":100,"aplicaA":{"alunos":true,"servidores":true,"diarioEscolar":true,"folhaPonto":true}},{"id":"sem-aula-2805","inicio":"2027-05-28","fim":"2027-05-28","legendaId":"dia-sem-aula","observacao":"Dia Letivo Móvel — sem assinatura na folha de ponto","prioridade":75,"aplicaA":{"alunos":true,"servidores":true,"diarioEscolar":true,"folhaPonto":true},"relacionadoA":"2027-05-08"},{"id":"anteposicao-0805","inicio":"2027-05-08","fim":"2027-05-08","legendaId":"anteposicao","observacao":"Anteposição referente a 28/05","prioridade":95,"aplicaA":{"alunos":true,"diarioEscolar":true,"folhaPonto":false},"relacionadoA":"2027-05-28"},{"id":"sem-aula-1406","inicio":"2027-06-14","fim":"2027-06-14","legendaId":"dia-sem-aula","observacao":"Dia Letivo Móvel — sem assinatura na folha de ponto","prioridade":75,"aplicaA":{"alunos":true,"servidores":true,"diarioEscolar":true,"folhaPonto":true},"relacionadoA":"2027-06-12"},{"id":"anteposicao-1206","inicio":"2027-06-12","fim":"2027-06-12","legendaId":"anteposicao","observacao":"Anteposição referente a 14/06","prioridade":95,"aplicaA":{"alunos":true,"diarioEscolar":true,"folhaPonto":false},"relacionadoA":"2027-06-14"},{"id":"sem-aula-0609","inicio":"2027-09-06","fim":"2027-09-06","legendaId":"dia-sem-aula","observacao":"Dia Letivo Móvel — sem assinatura na folha de ponto","prioridade":75,"aplicaA":{"alunos":true,"servidores":true,"diarioEscolar":true,"folhaPonto":true},"relacionadoA":"2027-08-07"},{"id":"anteposicao-0708","inicio":"2027-08-07","fim":"2027-08-07","legendaId":"anteposicao","observacao":"Anteposição referente a 06/09","prioridade":95,"aplicaA":{"alunos":true,"diarioEscolar":true,"folhaPonto":false},"relacionadoA":"2027-09-06"},{"id":"sem-aula-1110","inicio":"2027-10-11","fim":"2027-10-11","legendaId":"dia-sem-aula","observacao":"Dia Letivo Móvel — sem assinatura na folha de ponto","prioridade":75,"aplicaA":{"alunos":true,"servidores":true,"diarioEscolar":true,"folhaPonto":true},"relacionadoA":"2027-09-11"},{"id":"anteposicao-1109","inicio":"2027-09-11","fim":"2027-09-11","legendaId":"anteposicao","observacao":"Anteposição referente a 11/10","prioridade":95,"aplicaA":{"alunos":true,"diarioEscolar":true,"folhaPonto":false},"relacionadoA":"2027-10-11"},{"id":"sem-aula-1310","inicio":"2027-10-13","fim":"2027-10-13","legendaId":"dia-sem-aula","observacao":"Dia Letivo Móvel — sem assinatura na folha de ponto","prioridade":75,"aplicaA":{"alunos":true,"servidores":true,"diarioEscolar":true,"folhaPonto":true},"relacionadoA":"2027-10-23"},{"id":"reposicao-2310","inicio":"2027-10-23","fim":"2027-10-23","legendaId":"reposicao","observacao":"Reposição referente a 13/10","prioridade":95,"aplicaA":{"alunos":true,"diarioEscolar":true,"folhaPonto":false},"relacionadoA":"2027-10-13"},{"id":"sem-aula-1410","inicio":"2027-10-14","fim":"2027-10-14","legendaId":"dia-sem-aula","observacao":"Dia Letivo Móvel — sem assinatura na folha de ponto","prioridade":75,"aplicaA":{"alunos":true,"servidores":true,"diarioEscolar":true,"folhaPonto":true},"relacionadoA":"2027-11-13"},{"id":"reposicao-1311","inicio":"2027-11-13","fim":"2027-11-13","legendaId":"reposicao","observacao":"Reposição referente a 14/10","prioridade":95,"aplicaA":{"alunos":true,"diarioEscolar":true,"folhaPonto":false},"relacionadoA":"2027-10-14"},{"id":"jornada-pedagogica-2027","inicio":"2027-02-03","fim":"2027-02-05","legendaId":"evento","observacao":"Jornada Pedagógica para os Profissionais da Educação","prioridade":10,"aplicaA":{"alunos":true,"servidores":true,"diarioEscolar":true,"folhaPonto":true}},{"id":"avaliacao-diagnostica-2027","inicio":"2027-02-22","fim":"2027-02-26","legendaId":"evento","observacao":"Avaliação Diagnóstica","prioridade":10,"aplicaA":{"alunos":true,"servidores":true,"diarioEscolar":true,"folhaPonto":true}}]};
 const CAL_MESES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 const CAL_DIAS=['D','S','T','Q','Q','S','S'];
 let calendarioCentral={ano:new Date().getFullYear(),versao:0,legendas:[],eventos:[],bimestres:[],regras:{}};
@@ -6084,6 +6105,7 @@ function calendarioTemConteudo_(cal){
 }
 function calendarioFallbackIntegrado_(ano){
   if(Number(ano)===2026) return JSON.parse(JSON.stringify(CALENDARIO_2026_INTEGRADO));
+  if(Number(ano)===2027) return JSON.parse(JSON.stringify(CALENDARIO_2027_INTEGRADO));
   return {ano:Number(ano),versao:0,legendas:JSON.parse(JSON.stringify(CAL_LEGENDAS_PADRAO)),eventos:[],bimestres:[],regras:{}};
 }
 function garantirCalendario2026Integrado_(cal){
@@ -6179,6 +6201,11 @@ function calendarioEventoAplica(e, contexto={}){
   if(servidor){
     const excluidos=(aplica.excluirCargos||[]).map(normalize);
     if(excluidos.includes(normalize(servidor.cargo||''))) return false;
+    const termosExcl=(aplica.excluirCargosOuFuncoes||[]).map(t=>normalize(t).replace(/\(a\)/g,''));
+    if(termosExcl.length){
+      const alvos=[servidor.cargo,servidor.funcao].map(v=>normalize(v||'').replace(/\(a\)/g,'')).filter(Boolean);
+      if(termosExcl.some(t=>alvos.some(a=>a.includes(t)))) return false;
+    }
     const incluidos=(aplica.incluirCargos||[]).map(normalize);
     if(incluidos.length && !incluidos.includes(normalize(servidor.cargo||''))) return false;
   }
@@ -6668,13 +6695,13 @@ function gerarDeclaracaoComparecimento(){
   const turno=document.getElementById('declTurno').value;
   const data=document.getElementById('declData').value;
   const rodape=document.getElementById('declRodape').value.trim();
-  if(!escola||!pessoa||!cpf||!aluno||!turno||!data||!rodape){alert('Preencha o nome da escola, quem solicita, o CPF, o aluno, o turno, a data e o rodapé.');return;}
+  if(!escola||!pessoa||!aluno||!turno||!data||!rodape){alert('Preencha o nome da escola, quem solicita, o aluno, o turno, a data e o rodapé. O CPF é opcional.');return;}
   const rodapeHtml=escapeHtml(rodape).replace(/\n/g,'<br>');
   const html=`<div class="declaracao-preview">
     <div class="decl-logo"><img src="${LOGO_FOLHA_PADRAO}" alt="Governo de Valparaíso"></div>
     <div class="decl-cab">PREFEITURA MUNICIPAL DE VALPARAÍSO DE GOIÁS<br>Secretaria Municipal de Educação<br>${escapeHtml(escola)}</div>
     <h1>Declaração de Comparecimento</h1>
-    <p class="decl-texto">Declaro para os devidos fins que o(a) Sr(a) <b>${escapeHtml(pessoa.toUpperCase())}</b>, CPF Nº <b>${escapeHtml(cpf)}</b>, compareceu nesta unidade de ensino para tratar de assuntos relacionados ao(à) aluno(a) <b>${escapeHtml(aluno.toUpperCase())}</b>, nesta data, no período <b>${escapeHtml(turno)}</b>.</p>
+    <p class="decl-texto">Declaro para os devidos fins que o(a) Sr(a) <b>${escapeHtml(pessoa.toUpperCase())}</b>${cpf?`, CPF Nº <b>${escapeHtml(cpf)}</b>`:''}, compareceu nesta unidade de ensino para tratar de assuntos relacionados ao(à) aluno(a) <b>${escapeHtml(aluno.toUpperCase())}</b>, nesta data, no período <b>${escapeHtml(turno)}</b>.</p>
     <div class="decl-data">Valparaíso de Goiás/GO, ${escapeHtml(dataPorExtenso(data))}.</div>
     <div class="decl-rodape">${rodapeHtml}</div>
   </div>`;
@@ -7068,6 +7095,15 @@ function limparMontagemAtividade(){montarAtividadeState={src:'',processedSrc:'',
 <script>
 /* ===== Aba: Criação de turma (Turmas 2027) ===== */
 (function(){
+var ANO_D=2027;try{var _ad=parseInt(localStorage.getItem('turmas:anoDestino'),10);if(_ad>=2027&&_ad<=2040)ANO_D=_ad}catch(e){}
+var ANO_O=ANO_D-1;
+Array.prototype.forEach.call(document.querySelectorAll('.tc-ano-d'),function(el){el.textContent=ANO_D});
+Array.prototype.forEach.call(document.querySelectorAll('.tc-ano-o'),function(el){el.textContent=ANO_O});
+(function(){var sel=document.getElementById('tc-ano-sel');if(!sel)return;
+  var h='';for(var y=2027;y<=2032;y++)h+='<option value="'+y+'"'+(y===ANO_D?' selected':'')+'>'+y+'</option>';sel.innerHTML=h;
+  sel.onchange=function(){if(!confirm('Trocar o ano das turmas recarrega a página. Salve o projeto antes se houver algo não salvo. Continuar?')){sel.value=String(ANO_D);return}
+    try{localStorage.setItem('turmas:anoDestino',sel.value)}catch(e){}location.reload()}})();
+
 
 /* ===== Núcleo: leitura das listas e cruzamento (sem nada de tela) ===== */
 function semAcento(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
@@ -7177,7 +7213,7 @@ function dataNasc(v){
   if(/^\d+(\.\d+)?$/.test(s)){var d=XLSX.SSF.parse_date_code(+s);if(d)return new Date(Date.UTC(d.y,d.m-1,d.d))}
   var q=new Date(s);return isNaN(q)?null:new Date(Date.UTC(q.getFullYear(),q.getMonth(),q.getDate()));
 }
-function etapaNascimento(v){var d=dataNasc(v);if(!d)return 0;var idade=2027-d.getUTCFullYear();if(d.getUTCMonth()>2||(d.getUTCMonth()===2&&d.getUTCDate()>31))idade--;return idade>=3&&idade<=5?idade:0}
+function etapaNascimento(v){var d=dataNasc(v);if(!d)return 0;var idade=ANO_D-d.getUTCFullYear();if(d.getUTCMonth()>2||(d.getUTCMonth()===2&&d.getUTCDate()>31))idade--;return idade>=3&&idade<=5?idade:0}
 function lerNovatos(buf){
   var wb=XLSX.read(buf,{type:'array',cellDates:true}),rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:true,defval:''}),
   hi=rows.findIndex(function(r){return r.some(function(c){return /^(NOME|ALUNO|CRIANCA)/.test(chave(c))})});
@@ -7194,9 +7230,9 @@ function lerNovatos(buf){
 function turnoNormal(v){var s=chave(v);return /^(MAT|MANHA)/.test(s)?'MATUTINO':/^(VES|TARDE)/.test(s)?'VESPERTINO':''}
 function lerCsvFinal(texto){
   var first=texto.split(/\r?\n/,1)[0],delim=first.indexOf(';')>=0?';':',',rows=linhasCsv(texto,delim);if(!rows.length)throw new Error('O CSV final está vazio.');
-  var cab=function(v){return semAcento(String(v||'').replace(/^\ufeff/,'').toUpperCase()).replace(/[^A-Z0-9]+/g,' ').trim()},h=rows[0].map(cab),col=function(re){return h.findIndex(function(x){return re.test(x)})},C={record:col(/^TIPO$/),n:col(/^NOME$/),cpf:col(/^CPF$/),b:col(/^NASCIMENTO$/),orig:col(/^TURMA ATUAL$/),e:col(/^ETAPA 2027$/),room:col(/^TURMA 2027$/),oldtn:col(/^TURNO ATUAL$/),tn:col(/^TURNO 2027$/),req:col(/^PEDE TROCA DE TURNO$/),sx:col(/^SEXO$/),sp:col(/^ESPECIAL$/),sep:col(/^SEPARACAO$/),cfg:{}};
+  var cab=function(v){return semAcento(String(v||'').replace(/^\ufeff/,'').toUpperCase()).replace(/[^A-Z0-9]+/g,' ').trim()},h=rows[0].map(cab),col=function(re){return h.findIndex(function(x){return re.test(x)})},C={record:col(/^TIPO$/),n:col(/^NOME$/),cpf:col(/^CPF$/),b:col(/^NASCIMENTO$/),orig:col(/^TURMA ATUAL$/),e:col(new RegExp("^ETAPA "+ANO_D+"$")),room:col(new RegExp("^TURMA "+ANO_D+"$")),oldtn:col(/^TURNO ATUAL$/),tn:col(new RegExp("^TURNO "+ANO_D+"$")),req:col(/^PEDE TROCA DE TURNO$/),sx:col(/^SEXO$/),sp:col(/^ESPECIAL$/),sep:col(/^SEPARACAO$/),cfg:{}};
   [3,4,5].forEach(function(et){C.cfg[et]={m:col(new RegExp('^TURMAS MANHA '+et+'$')),v:col(new RegExp('^TURMAS TARDE '+et+'$')),n:col(new RegExp('^NOVAS PREVISTAS '+et+'$')),c:col(new RegExp('^CAPACIDADE DE REFERENCIA '+et+'$')),x:col(new RegExp('^MAXIMO POR TURMA '+et+'$'))}});C.enable3=col(/^INFANTIL 3 HABILITADO$/);
-  if(C.n<0||C.e<0||C.room<0||C.tn<0)throw new Error('Esse CSV não tem as colunas Nome, Etapa 2027, Turma 2027 e Turno 2027.');
+  if(C.n<0||C.e<0||C.room<0||C.tn<0)throw new Error(('Esse CSV não tem as colunas Nome, Etapa '+ANO_D+', Turma '+ANO_D+' e Turno '+ANO_D+'.'));
   var get=function(r,i){return i>=0?String(r[i]||'').trim():''},yes=function(v){return /^(SIM|S|X|1|YES)$/i.test(v)},al=[],seen={},config={};
   rows.slice(1).forEach(function(r){if(C.record>=0&&/^CONFIG$/i.test(get(r,C.record))){[3,4,5].forEach(function(et){var z=C.cfg[et];['m','v','n','c','x'].forEach(function(k){if(z[k]>=0&&get(r,z[k])!=='')config[k+et]=+get(r,z[k])})});if(C.enable3>=0)config.novArquivo=yes(get(r,C.enable3));return}var nome=get(r,C.n).toUpperCase();if(!nome)return;var etapa=chave(get(r,C.e)),room=chave(get(r,C.room)),mm=etapa.match(/INFANTIL\s*([345])/)||room.match(/INFANTIL\s*([345])/),lm=room.match(/([A-P])\s*$/);if(!mm||!lm)return;
     var e=+mm[1],alvo=turnoNormal(get(r,C.tn));if(!alvo)return;var atual=turnoNormal(get(r,C.oldtn)),orig=get(r,C.orig),novo=/^NOVAT/.test(chave(orig)),troca=yes(get(r,C.req));if(!atual&&troca)atual=alvo==='MATUTINO'?'VESPERTINO':'MATUTINO';if(!atual)atual=alvo;
@@ -7303,7 +7339,7 @@ function mostrar(){
       cols+='<div><h3 class="'+(tn==='MATUTINO'?'tm':'tt')+'">'+nm+'</h3>'+G.map(function(p){return card(p,e,mx,av,m)}).join('')+'</div>'});
     if(livTotal<nov)av.push('Infantil '+e+': faltam '+(nov-livTotal)+' vagas até o máximo para '+nov+' novas previstas. As vagas podem ser usadas em qualquer turno.');
     var margem=nov===0?'':('<p class="m">Novas previstas ainda não importadas: '+nov+' · vagas livres até o máximo, somando os turnos: '+livTotal+'. '+(livTotal>=nov?'Há vagas suficientes.':'Faltam '+(nov-livTotal)+' vagas.')+'</p>');
-    out+='<div class="c"><h2>Infantil '+e+' em 2027 <span class="m">'+(e===3?'(novatos com 3 anos em 31/03/2027)': '(alunos que hoje estão no Infantil '+(e-1)+' e novatos)')+'</span></h2><table class="sum"><tr><th>Turno</th><th>Turmas</th><th>Alunos</th><th>Vagas livres até o máximo</th></tr>'+rows+'</table>'+margem+'<div class="cols">'+cols+'</div></div>'});
+    out+='<div class="c"><h2>Infantil '+e+(' em '+ANO_D+' <span class="m">')+(e===3?('(novatos com 3 anos em 31/03/'+ANO_D+')'): '(alunos que hoje estão no Infantil '+(e-1)+' e novatos)')+'</span></h2><table class="sum"><tr><th>Turno</th><th>Turmas</th><th>Alunos</th><th>Vagas livres até o máximo</th></tr>'+rows+'</table>'+margem+'<div class="cols">'+cols+'</div></div>'});
   $('av').innerHTML=av.length?'<div class="c av"><h2>Avisos ('+av.length+')</h2>'+av.map(function(x){return '<div>⚠ '+x+'</div>'}).join('')+'</div>':'<div class="c k"><b>✔ Sem avisos.</b></div>';
   $('pl').innerHTML=out;
 }
@@ -7318,18 +7354,18 @@ function moverManual(a,l){
   mostrar();desenharAl();
 }
 function csv(){
-  var l=['Nome;CPF;Nascimento;Turma atual;Etapa 2027;Turma 2027;Turno atual;Turno 2027;Pede troca de turno;Sexo;Especial;Separação'];
+  var l=[('Nome;CPF;Nascimento;Turma atual;Etapa '+ANO_D+';Turma '+ANO_D+';Turno atual;Turno '+ANO_D+';Pede troca de turno;Sexo;Especial;Separação')];
   S.plano.forEach(function(p){p.al.forEach(function(a){l.push([a.nome,a.cpf,a.nasc,a.turma,'INFANTIL '+p.e,'INFANTIL '+p.e+' '+p.l,a.novo?'':(a.t||a.turno),p.tn,a.m.tn?'SIM':'',a.m.sx,a.m.esp?'SIM':'',a.m.sep==='imp'?'Urgente':a.m.sep==='pos'?'Possível':'Nada'].join(';'))})});
-  baixar(l.join('\r\n'),'turmas_2027.csv','text/csv;charset=utf-8');
+  baixar(l.join('\r\n'),('turmas_'+ANO_D+'.csv'),'text/csv;charset=utf-8');
 }
 function csvCel(v){var s=String(v==null?'':v);return /[;"\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
 function csvContinuacao(){
-  var h=['Tipo','Nome','CPF','Nascimento','Turma atual','Etapa 2027','Turma 2027','Turno atual','Turno 2027','Pede troca de turno','Sexo','Especial','Separação'];
+  var h=['Tipo','Nome','CPF','Nascimento','Turma atual',('Etapa '+ANO_D+''),('Turma '+ANO_D+''),'Turno atual',('Turno '+ANO_D+''),'Pede troca de turno','Sexo','Especial','Separação'];
   [3,4,5].forEach(function(e){h.push('Turmas manhã '+e,'Turmas tarde '+e,'Novas previstas '+e,'Capacidade de referência '+e,'Máximo por turma '+e)});h.push('Infantil 3 habilitado');
   var cfg=['CONFIG'];while(cfg.length<13)cfg.push('');[3,4,5].forEach(function(e){cfg.push($('m'+e).value,$('v'+e).value,$('n'+e).value,$('c'+e).value,$('x'+e).value)});cfg.push(S.novArquivo?'SIM':'NAO');
   var l=[h,cfg].map(function(r){return r.map(csvCel).join(';')});
   S.plano.forEach(function(p){p.al.forEach(function(a){var row=['ALUNO',a.nome,a.cpf,a.nasc,a.turma,'INFANTIL '+p.e,'INFANTIL '+p.e+' '+p.l,a.novo?'':(a.t||a.turno),p.tn,a.m.tn?'SIM':'',a.m.sx,a.m.esp?'SIM':'',a.m.sep==='imp'?'Urgente':a.m.sep==='pos'?'Possível':'Nada'];while(row.length<13)row.push('');[3,4,5].forEach(function(){row.push('','','','','')});row.push('');l.push(row.map(csvCel).join(';'))})});
-  baixar(l.join('\r\n'),'continuacao_turmas_2027.csv','text/csv;charset=utf-8');
+  baixar(l.join('\r\n'),('continuacao_turmas_'+ANO_D+'.csv'),'text/csv;charset=utf-8');
 }
 function baixar(t,n,ty){var u=URL.createObjectURL(new Blob(['\ufeff'+t],{type:ty})),a=document.createElement('a');a.href=u;a.download=n;a.click();setTimeout(function(){URL.revokeObjectURL(u)},500)}
 ROOT.addEventListener('change',function(e){var t=e.target,i=t.getAttribute('data-i'),mv=t.getAttribute('data-mv');
@@ -7341,7 +7377,7 @@ $('bn').onclick=function(){S.nov=[];S.novArquivo=false;juntar();slots();desenhar
 $('fn').onchange=async function(e){var f=e.target.files[0];if(!f)return;
   try{if(typeof XLSX==='undefined')throw new Error('Não consegui carregar o leitor de Excel (é preciso internet na primeira abertura).');
     var r=lerNovatos(await f.arrayBuffer());S.base=S.base||[];S.nov=r.lista;S.novArquivo=true;juntar();[3,4,5].forEach(function(et){var qn=r.lista.filter(function(a){return a.e===et}).length;if(qn>0||et===3)$('n'+et).value=Math.max(qn,+$('n'+et).value||0)});slots();desenharAl();$('r').classList.remove('h');
-    $('sn').className=r.sem||r.fora?'w':'k';$('sn').textContent=r.lista.length+' novatos classificados pela idade em 31/03/2027 (Infantil 3: '+r.lista.filter(function(a){return a.e===3}).length+', Infantil 4: '+r.lista.filter(function(a){return a.e===4}).length+', Infantil 5: '+r.lista.filter(function(a){return a.e===5}).length+'). Turno informado: '+r.lista.filter(function(a){return a.pref}).length+'; sem preferência: '+r.lista.filter(function(a){return !a.pref}).length+'.'+(r.fora?' · '+r.fora+' fora das idades 3 a 5 ignorados':'')+(r.sem?' · '+r.sem+' sem data reconhecida ignorados':'')+' Gere as turmas.'}
+    $('sn').className=r.sem||r.fora?'w':'k';$('sn').textContent=r.lista.length+(' novatos classificados pela idade em 31/03/'+ANO_D+' (Infantil 3: ')+r.lista.filter(function(a){return a.e===3}).length+', Infantil 4: '+r.lista.filter(function(a){return a.e===4}).length+', Infantil 5: '+r.lista.filter(function(a){return a.e===5}).length+'). Turno informado: '+r.lista.filter(function(a){return a.pref}).length+'; sem preferência: '+r.lista.filter(function(a){return !a.pref}).length+'.'+(r.fora?' · '+r.fora+' fora das idades 3 a 5 ignorados':'')+(r.sem?' · '+r.sem+' sem data reconhecida ignorados':'')+' Gere as turmas.'}
   catch(x){$('sn').className='e';$('sn').textContent=x.message||'Não consegui ler o arquivo.'}};
 $('ff').onchange=async function(e){var f=e.target.files[0];if(!f)return;try{
   var d=lerCsvFinal(decodificarTexto(await f.arrayBuffer())),al=d.al,cfg=d.config;S.base=al.filter(function(a){return !a.novo});S.nov=al.filter(function(a){return a.novo});S.al=al;S.pares=[];S.novArquivo=cfg.novArquivo!=null?cfg.novArquivo:S.nov.some(function(a){return a.e===3});S.plano=[];S.sem=[];$('t26').textContent='— (restaurado do CSV de continuação)';
@@ -7361,7 +7397,7 @@ $('bg').onclick=function(){S.al.forEach(function(a){a.m.fix=''});gerar()};
 $('bo').onclick=function(){S.seed++;gerar()};
 $('be').onclick=function(){if(!S.plano){alert('Gere as turmas primeiro.');return}csv()};
 $('bc').onclick=function(){if(!S.plano){alert('Gere ou carregue uma montagem primeiro.');return}csvContinuacao()};
-$('bs').onclick=function(){var m={};S.al.forEach(function(a){m[a.id]=a.m});baixar(JSON.stringify({m:m,pares:S.pares,p:PID.map(function(i){return $(i).value})}),'marcacoes_turmas_2027.json','application/json')};
+$('bs').onclick=function(){var m={};S.al.forEach(function(a){m[a.id]=a.m});baixar(JSON.stringify({m:m,pares:S.pares,p:PID.map(function(i){return $(i).value})}),('marcacoes_turmas_'+ANO_D+'.json'),'application/json')};
 function destPlanoAluno(a){
   if(!S.plano)return '—';
   var p=S.plano.find(function(x){return x.al.indexOf(a)>=0});
@@ -7384,7 +7420,7 @@ function mostrarRelatorio(tipo){
     }else{
       linhas=turmas.map(function(tm){
         var arr=porTurma[tm];
-        return '<h3 class="tm" style="margin-top:10px">'+esc(tm)+' ('+arr.length+' aluno(s))</h3><table><thead><tr><th>Aluno</th><th>CPF</th><th>Turno hoje</th><th>Nível</th><th>Status troca turno</th><th>Turma 2027</th></tr></thead><tbody>'+
+        return '<h3 class="tm" style="margin-top:10px">'+esc(tm)+' ('+arr.length+(' aluno(s))</h3><table><thead><tr><th>Aluno</th><th>CPF</th><th>Turno hoje</th><th>Nível</th><th>Status troca turno</th><th>Turma '+ANO_D+'</th></tr></thead><tbody>')+
           arr.map(function(a){
             var nv=a.m.sep==='imp'?'<b class="e">Urgente</b>':a.m.sep==='pos'?'<b class="w">Possível</b>':'<span class="tg">Par vinculado</span>';
             return '<tr><td>'+esc(a.nome)+'</td><td class="m">'+esc(a.cpf||'—')+'</td><td>'+esc((a.t||a.turno||'—').toLowerCase())+'</td><td>'+nv+'</td><td>'+(a.m.tn?'<span class="w">Pede troca (ignora sep.)</span>':'Mantém turno')+'</td><td>'+esc(destPlanoAluno(a))+'</td></tr>';
@@ -7397,7 +7433,7 @@ function mostrarRelatorio(tipo){
     if(!arrTn.length){
       linhas='<p class="m">Nenhum pedido de troca de turno marcado.</p>';
     }else{
-      linhas='<table><thead><tr><th>#</th><th>Aluno</th><th>CPF</th><th>Turma hoje</th><th>Turno atual</th><th>Novo turno desejado</th><th>Especial</th><th>Turma 2027</th></tr></thead><tbody>'+
+      linhas=('<table><thead><tr><th>#</th><th>Aluno</th><th>CPF</th><th>Turma hoje</th><th>Turno atual</th><th>Novo turno desejado</th><th>Especial</th><th>Turma '+ANO_D+'</th></tr></thead><tbody>')+
         arrTn.map(function(a,i){
           var orig=a.t||a.turno||'';
           var novoTn=orig==='MATUTINO'?'VESPERTINO':orig==='VESPERTINO'?'MATUTINO':'—';
@@ -7410,7 +7446,7 @@ function mostrarRelatorio(tipo){
     if(!arrEsp.length){
       linhas='<p class="m">Nenhum aluno especial marcado.</p>';
     }else{
-      linhas='<table><thead><tr><th>#</th><th>Aluno</th><th>CPF</th><th>Turma hoje</th><th>Turno hoje</th><th>Etapa 2027</th><th>Pede troca</th><th>Separação</th><th>Turma 2027</th></tr></thead><tbody>'+
+      linhas=('<table><thead><tr><th>#</th><th>Aluno</th><th>CPF</th><th>Turma hoje</th><th>Turno hoje</th><th>Etapa '+ANO_D+'</th><th>Pede troca</th><th>Separação</th><th>Turma '+ANO_D+'</th></tr></thead><tbody>')+
         arrEsp.map(function(a,i){
           var sepTxt=a.m.sep==='imp'?'Urgente':a.m.sep==='pos'?'Possível':'—';
           return '<tr><td class="n">'+(i+1)+'</td><td>'+esc(a.nome)+'</td><td class="m">'+esc(a.cpf||'—')+'</td><td>'+esc(a.turma)+'</td><td>'+esc((a.t||a.turno||'—').toLowerCase())+'</td><td>Infantil '+a.e+'</td><td>'+(a.m.tn?'Sim':'Não')+'</td><td>'+sepTxt+'</td><td>'+esc(destPlanoAluno(a))+'</td></tr>';
@@ -7437,7 +7473,7 @@ $('fa').onchange=async function(e){var f=e.target.files[0];if(!f)return;try{carr
   $('sa').className=naoAchadosTn.length?'w':'k';$('t26').innerHTML=[3,4,5].map(function(e){return 'Infantil '+e+': '+S.t26[e].M+' manhã · '+S.t26[e].V+' tarde'}).join('<br>');[4,5].forEach(function(e){$('m'+e).value=S.t26[e].M;$('v'+e).value=S.t26[e].V});$('fe').value='4';$('r').classList.remove('h');$('av').innerHTML=$('pl').innerHTML=$('rel').innerHTML='';$('bl_fechar').classList.add('h');slots();desenharAl()}
   catch(x){$('sa').textContent='Não encontrei alunos do Infantil 3 ou 4 neste arquivo.';$('sa').className='e'}};
 
-var STORAGE_KEY='turmas_2027_estado_v1';
+var STORAGE_KEY=('turmas_'+ANO_D+'_estado_v1');
 function serializarEstado(){
   var params={};
   PID.forEach(function(id){if($(id))params[id]=$(id).value});
@@ -7503,15 +7539,15 @@ function carregarEstadoLocal(){
 var _csvContinuacaoOrig=csvContinuacao;
 csvContinuacao=function(){
   salvarEstadoLocal();
-  var h=['Tipo','Nome','CPF','Nascimento','Turma atual','Etapa 2027','Turma 2027','Turno atual','Turno 2027','Pede troca de turno','Sexo','Especial','Separação'];
+  var h=['Tipo','Nome','CPF','Nascimento','Turma atual',('Etapa '+ANO_D+''),('Turma '+ANO_D+''),'Turno atual',('Turno '+ANO_D+''),'Pede troca de turno','Sexo','Especial','Separação'];
   [3,4,5].forEach(function(e){h.push('Turmas manhã '+e,'Turmas tarde '+e,'Novas previstas '+e,'Capacidade de referência '+e,'Máximo por turma '+e)});
-  h.push('Infantil 3 habilitado','Grupos separacao JSON','Turmas 2026 JSON');
+  h.push('Infantil 3 habilitado','Grupos separacao JSON',('Turmas '+ANO_O+' JSON'));
   var cfg=['CONFIG'];while(cfg.length<13)cfg.push('');
   [3,4,5].forEach(function(e){cfg.push($('m'+e).value,$('v'+e).value,$('n'+e).value,$('c'+e).value,$('x'+e).value)});
   cfg.push(S.novArquivo?'SIM':'NAO',JSON.stringify(S.pares||[]),JSON.stringify(S.t26||{}));
   var l=[h,cfg].map(function(r){return r.map(csvCel).join(';')});
   (S.plano||[]).forEach(function(p){p.al.forEach(function(a){var row=['ALUNO',a.nome,a.cpf,a.nasc,a.turma,'INFANTIL '+p.e,'INFANTIL '+p.e+' '+p.l,a.novo?'':(a.t||a.turno),p.tn,a.m.tn?'SIM':'',a.m.sx,a.m.esp?'SIM':'',a.m.sep==='imp'?'Urgente':a.m.sep==='pos'?'Possível':'Nada'];while(row.length<13)row.push('');[3,4,5].forEach(function(){row.push('','','','','')});row.push('','','');l.push(row.map(csvCel).join(';'))})});
-  baixar(l.join('\r\n'),'continuacao_turmas_2027.csv','text/csv;charset=utf-8');
+  baixar(l.join('\r\n'),('continuacao_turmas_'+ANO_D+'.csv'),'text/csv;charset=utf-8');
 };
 
 // Estender lerCsvFinal para ler grupos de separação e t26 se presentes no CSV
@@ -7523,7 +7559,7 @@ lerCsvFinal=function(texto){
     var cab=function(v){return semAcento(String(v||'').replace(/^\ufeff/,'').toUpperCase()).replace(/[^A-Z0-9]+/g,' ').trim()};
     var h=rows[0].map(cab);
     var cPares=h.indexOf('GRUPOS SEPARACAO JSON');
-    var cT26=h.indexOf('TURMAS 2026 JSON');
+    var cT26=h.indexOf(('TURMAS '+ANO_O+' JSON'));
     var cTipo=h.indexOf('TIPO');
     rows.slice(1).forEach(function(r){
       if(cTipo>=0&&/^CONFIG$/i.test(String(r[cTipo]||'').trim())){
@@ -7588,7 +7624,7 @@ var _re8=restaurarEstadoObj;restaurarEstadoObj=function(st){var ok=_re8(st);
     if(st.pedidos&&st.pedidos.length){S.pedidos=st.pedidos;PEDIR_TROCA.clear();st.pedidos.forEach(function(n){PEDIR_TROCA.add(chave(n))})}
     S.pilha=[];atualizarBotoes();conferir()}
   return ok};
-$('bpj').onclick=function(){if(!S.al.length){alert('Nada para salvar ainda.');return}salvarEstadoLocal();baixar(JSON.stringify({projeto:'turmas2027',versao:8,estado:serializarEstado()}),'projeto_turmas_2027.json','application/json')};
+$('bpj').onclick=function(){if(!S.al.length){alert('Nada para salvar ainda.');return}salvarEstadoLocal();baixar(JSON.stringify({projeto:('turmas'+ANO_D+''),versao:8,estado:serializarEstado()}),('projeto_turmas_'+ANO_D+'.json'),'application/json')};
 $('fpj').onchange=async function(e){var f=e.target.files[0];if(!f)return;try{var d=JSON.parse(decodificarTexto(await f.arrayBuffer()));if(!d.estado||!restaurarEstadoObj(d.estado))throw 0;alert('Projeto aberto: '+S.al.length+' alunos.')}catch(x){alert('Arquivo de projeto inválido.')}e.target.value=''};
 $('blm').onclick=function(){if(confirm('Apagar os dados salvos automaticamente neste navegador? (Projetos salvos em arquivo não são afetados.)')){try{localStorage.removeItem(STORAGE_KEY)}catch(x){}alert('Dados apagados deste navegador.')}};
 
@@ -7619,7 +7655,7 @@ $('fpt').onchange=async function(e){var f=e.target.files[0];if(!f)return;try{var
 function conferir(){var el=$('cf');if(!el)return;if(!S.al.length){el.innerHTML='';return}
   var c=S.conf||{},ok='<span class="k">✔</span> ',av='<span class="w">⚠</span> ',
   det=function(t,arr,fn,ab){return arr.length?'<details'+(ab?' open':'')+'><summary>'+av+t+' ('+arr.length+')</summary><div class="m" style="margin:4px 0 8px 14px">'+arr.slice(0,60).map(function(x){return fn(x)}).join('<br>')+(arr.length>60?'<br>…e mais '+(arr.length-60):'')+'</div></details>':'<div>'+ok+t+': nenhum</div>'};
-  var h='<h2>Conferência dos dados <button class="s" id="tc-bcf" style="float:right">Atualizar</button></h2><div class="m">Alunos em 2027 — '+[3,4,5].map(function(e){return 'Infantil '+e+': '+S.al.filter(function(a){return a.e===e}).length}).join(' · ')+'</div>';
+  var h=('<h2>Conferência dos dados <button class="s" id="tc-bcf" style="float:right">Atualizar</button></h2><div class="m">Alunos em '+ANO_D+' — ')+[3,4,5].map(function(e){return 'Infantil '+e+': '+S.al.filter(function(a){return a.e===e}).length}).join(' · ')+'</div>';
   h+=det('Descartados por situação diferente de CURSANDO',c.desc||[],function(d){return esc(d[0])+' — '+esc(d[1].replace('INFANTIL ',''))+' — '+esc(d[2])},0);
   h+=det('Repetidos no CSV (mantida só uma linha)',c.dup||[],esc,1);
   var nf=(S.pedidos||[]).filter(function(n){return !S.al.some(function(a){return !a.novo&&chave(a.nome)===chave(n)})});
@@ -7697,7 +7733,7 @@ var _mo8=mostrar;mostrar=function(){_mo8();var ex=[],d=mapaDest()||{},m=mapa();
 /* --- 8. lista de chamada (sem CPF) --- */
 function imprimirChamada(){if(!S.plano||!S.plano.length){alert('Gere as turmas primeiro.');return}var v=$('ct').value,h='',cols='';for(var i=0;i<16;i++)cols+='<td style="width:22px"></td>';
   S.plano.filter(function(p){return !v||(p.e+'|'+p.l)===v}).forEach(function(p){var L=p.al.slice().sort(function(a,b){return a.nome.localeCompare(b.nome,'pt-BR')});
-    h+='<div class="pg"><h2>Infantil '+p.e+' '+p.l+' — '+(p.tn==='MATUTINO'?'Matutino':'Vespertino')+' — 2027</h2><div>Professor(a): ______________________ &nbsp; Mês: ____________ &nbsp; '+L.length+' alunos</div><table class="cht"><thead><tr><th>Nº</th><th>Aluno</th><th colspan="16"></th></tr></thead><tbody>'+L.map(function(a,i){return '<tr><td>'+(i+1)+'</td><td>'+esc(a.nome)+'</td>'+cols+'</tr>'}).join('')+'</tbody></table></div>'});
+    h+='<div class="pg"><h2>Infantil '+p.e+' '+p.l+' — '+(p.tn==='MATUTINO'?'Matutino':'Vespertino')+(' — '+ANO_D+'</h2><div>Professor(a): ______________________ &nbsp; Mês: ____________ &nbsp; ')+L.length+' alunos</div><table class="cht"><thead><tr><th>Nº</th><th>Aluno</th><th colspan="16"></th></tr></thead><tbody>'+L.map(function(a,i){return '<tr><td>'+(i+1)+'</td><td>'+esc(a.nome)+'</td>'+cols+'</tr>'}).join('')+'</tbody></table></div>'});
   var pa=document.getElementById('printarea');pa.innerHTML='<div class="app-turmas">'+h+'</div>';
   document.body.classList.add('print-turmas');
   var limpar=function(){document.body.classList.remove('print-turmas');pa.innerHTML='';window.removeEventListener('afterprint',limpar)};
