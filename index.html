@@ -1242,8 +1242,9 @@
     <!-- ===================== TAB: PONTO / SERVIDORES ===================== -->
     <div class="panel" id="panel-ponto-servidores">
       <div class="pagehead">
-        <h2>Servidores</h2>
+        <h2>Servidores <span id="servidoresAnoLabel" style="font-weight:400;color:#6b6355;"></span></h2>
         <p>Dados importados da planilha. Ajustes aqui valem só para a geração da folha nesta sessão — a fonte oficial continua sendo a planilha.</p>
+        <div class="row" style="align-items:center;gap:12px;margin-top:8px;"><button class="btn" id="travarServidoresBtn" type="button"></button><span id="travaServidoresStatus" style="font-size:13px;"></span></div>
       </div>
       <div class="card-block" style="margin-bottom:14px;">
         <h3 style="margin-bottom:6px;">Banco de servidores da escola</h3>
@@ -2092,7 +2093,7 @@ async function diagnosticarSistema(){
   let total=0,tamanho=0,invalidos=0;
   try{
     const list=await window.storage.list('');
-    for(const chave of (list?.keys||[])){try{const valor=(await window.storage.get(chave)).value;total++;tamanho+=String(valor).length;if(/^(aluno:|servidor:|config:|calendario:|periodoServidor:)/.test(chave))JSON.parse(valor);}catch(e){invalidos++;}}
+    for(const chave of (list?.keys||[])){try{const valor=(await window.storage.get(chave)).value;total++;tamanho+=String(valor).length;if(/^(aluno:|servidor\d*:|config:|calendario:|periodoServidor:)/.test(chave))JSON.parse(valor);}catch(e){invalidos++;}}
     const libs='Excel: '+(typeof XLSX==='undefined'?'indisponível':'OK')+'; PDF: '+(typeof pdfjsLib==='undefined'?'indisponível':'OK');
     alert('Diagnóstico concluído.\n\nRegistros: '+total+'\nTamanho aproximado: '+Math.round(tamanho*2/1024)+' KB\nRegistros inválidos: '+invalidos+'\n'+libs+'\nServidores carregados: '+(window.pontoState?.servidores?.length??pontoState?.servidores?.length??0));
   }catch(erro){reportStorageError('diagnosticar','',erro);}
@@ -2252,6 +2253,7 @@ async function init(){
   document.getElementById('filtroMesPonto').value = String(now.getMonth());
   document.getElementById('mesSelectPonto').value = String(now.getMonth());
   document.getElementById('anoInputPonto').value = now.getFullYear();
+  try{ await window.storage.set('pontoCalendarioAno', String(yr)); }catch(e){}
   await loadPontoData();
   if(pontoState.calendarioAno!==yr){
     pontoState.calendarioAno=yr;
@@ -2286,6 +2288,7 @@ function bindYearSelect(){
     await loadEverythingForActiveYear();
     await carregarCalendarioCentral(state.activeYear);
     pontoState.calendarioAno=state.activeYear;
+    try{ await window.storage.set('pontoCalendarioAno', String(state.activeYear)); }catch(err){}
     await loadPontoData();
     renderPontoAll();
     document.getElementById('anoInputPonto').value=state.activeYear;
@@ -4205,6 +4208,7 @@ function bindPontoTabs(){
   document.getElementById('salvarPeriodoRapidoBtn').addEventListener('click', salvarPeriodoRapidoServidor);
   document.getElementById('fecharPeriodoRapidoBtn').addEventListener('click', ()=>{document.getElementById('periodoRapidoServidorCard').style.display='none';});
   document.getElementById('abrirNovoServidorBtn').addEventListener('click', abrirNovoServidor);
+  document.getElementById('travarServidoresBtn').addEventListener('click', alternarTravaServidores);
   document.getElementById('salvarNovoServidorBtn').addEventListener('click', salvarNovoServidor);
   document.getElementById('cancelarNovoServidorBtn').addEventListener('click', fecharNovoServidor);
   document.getElementById('novoServidorCarga').addEventListener('change', atualizarCamposNovoServidor);
@@ -4263,13 +4267,84 @@ async function savePontoConfig(){
   }
 }
 
+/* ---- Servidores separados por ano ----
+   2026 continua nas chaves antigas ('servidor:'); os demais anos usam 'servidorANO:'. */
+const ANO_BASE_SERVIDORES=2026;
+function anoServidoresAtivo(){ return Number(pontoState.anoServidores)||Number(state.activeYear)||new Date().getFullYear(); }
+function prefixoServidor(ano){ ano=Number(ano)||anoServidoresAtivo(); return ano===ANO_BASE_SERVIDORES?'servidor:':'servidor'+ano+':'; }
+function chaveSheetsServidores(){ const a=anoServidoresAtivo(); return a===ANO_BASE_SERVIDORES?'pontoSheetsServidores':'pontoSheetsServidores:'+a; }
+/* ---- Trava da lista de servidores e proteção das abas do Google Sheets ---- */
+function abaPadraoDoAno(){ const a=anoServidoresAtivo(); return a===ANO_BASE_SERVIDORES?'Servidores':'Servidores '+a; }
+function servidoresTravados(){ return !!pontoState.servidoresTravado; }
+function avisoTravado(){
+  alert('A lista de servidores de '+anoServidoresAtivo()+' está TRAVADA para evitar alterações sem querer.\n\nPara mexer nela, use o botão "Destravar" na aba Servidores. Para trabalhar em outro ano, troque o ano no topo do sistema.');
+}
+function bloqueadoPorTrava(){ if(servidoresTravados()){ avisoTravado(); return true; } return false; }
+function validarAbaDoAno(aba){
+  const ano=anoServidoresAtivo();
+  const n=normalize(aba||abaPadraoDoAno()).replace(/\s+/g,' ');
+  const anos=(n.match(/(?<!\d)20\d{2}(?!\d)/g)||[]).map(Number);
+  let msg='';
+  if(ano!==ANO_BASE_SERVIDORES && n==='servidores') msg='A aba "Servidores" é a de 2026 e está protegida. Para '+ano+' use uma aba própria, por exemplo "Servidores '+ano+'".';
+  else if(anos.length && !anos.includes(ano)) msg='O nome da aba cita '+anos.join(', ')+', mas o ano aberto no sistema é '+ano+'. Troque o ano ou corrija o nome da aba.';
+  if(msg){ alert(msg); return false; }
+  return true;
+}
+function atualizarBotaoTrava(){
+  const b=document.getElementById('travarServidoresBtn'), st=document.getElementById('travaServidoresStatus');
+  if(!b) return;
+  const ano=anoServidoresAtivo();
+  b.textContent=servidoresTravados()?'🔓 Destravar lista de '+ano:'🔒 Travar lista de '+ano;
+  if(st){ st.textContent=servidoresTravados()?'Lista travada: não é possível adicionar, editar, excluir, importar, carregar da planilha nem salvar no Google Sheets.':'Lista liberada para alterações.'; st.style.color=servidoresTravados()?'#a32626':'#6b6355'; }
+}
+async function alternarTravaServidores(){
+  const ano=anoServidoresAtivo(); const travar=!servidoresTravados();
+  if(travar){
+    if(!confirm('Travar a lista de servidores de '+ano+'?\n\nEnquanto estiver travada, ninguém poderá adicionar, editar, excluir, importar, carregar da planilha ou salvar no Google Sheets nesta lista.')) return;
+  }else{
+    const t=prompt('Atenção: destravar permite apagar e alterar a lista de '+ano+'.\n\nPara confirmar, digite o ano ('+ano+'):');
+    if(String(t||'').trim()!==String(ano)) return;
+  }
+  pontoState.servidoresTravado=travar;
+  try{ await window.storage.set('servidoresTravados:'+ano, travar?'1':'0'); }catch(e){}
+  atualizarBotaoTrava(); renderServidoresPontoTable();
+}
+async function limparServidoresDoAnoAtivo(){
+  const old=await window.storage.list(prefixoServidor());
+  if(old&&old.keys) for(const k of old.keys) await window.storage.delete(k);
+}
 async function loadPontoData(){
+  {
+    let anoCal=null;
+    try{ const r=await window.storage.get('pontoCalendarioAno'); anoCal=parseInt(r.value,10)||null; }catch(e){}
+    pontoState.anoServidores = anoCal || Number(state.activeYear) || new Date().getFullYear();
+    const lbl=document.getElementById('servidoresAnoLabel'); if(lbl) lbl.textContent='— '+pontoState.anoServidores;
+    let tr=null;
+    try{ const rt=await window.storage.get('servidoresTravados:'+pontoState.anoServidores); tr=rt.value==='1'; }catch(e){}
+    // Sem escolha salva: anos anteriores ao ano corrente ficam travados automaticamente.
+    pontoState.servidoresTravado = tr===null ? (pontoState.anoServidores < new Date().getFullYear()) : tr;
+    atualizarBotaoTrava();
+  }
   pontoState.servidores = [];
   pontoState.feriados = [];
   pontoState.diasLetivos = [];
   pontoState.periodosServidor = [];
   try{
-    const list = await window.storage.list('servidor:');
+    const anoSrv=anoServidoresAtivo();
+    let list = await window.storage.list(prefixoServidor(anoSrv));
+    if(anoSrv!==ANO_BASE_SERVIDORES && !(list && list.keys && list.keys.length)){
+      // Primeira vez neste ano: parte de uma cópia da lista de 2026. Depois disso cada ano evolui sozinho.
+      let jaSemeado=false;
+      try{ await window.storage.get('servidoresSemeado:'+anoSrv); jaSemeado=true; }catch(e){}
+      if(!jaSemeado){
+        const base=await window.storage.list(prefixoServidor(ANO_BASE_SERVIDORES));
+        if(base && base.keys) for(const kb of base.keys){
+          try{ const rb=await window.storage.get(kb); const sb=JSON.parse(rb.value); await window.storage.set(prefixoServidor(anoSrv)+sb.id, rb.value); }catch(e){}
+        }
+        await window.storage.set('servidoresSemeado:'+anoSrv,'1');
+        list = await window.storage.list(prefixoServidor(anoSrv));
+      }
+    }
     if(list && list.keys) for(const k of list.keys){
       try{
         const r=await window.storage.get(k);
@@ -4293,9 +4368,10 @@ async function loadPontoData(){
     const r = await window.storage.get('pontoCalendarioAno');
     pontoState.calendarioAno = parseInt(r.value, 10) || null;
   }catch(e){}
+  pontoState.sheets = {url:'',aba:abaPadraoDoAno(),conectado:false,modo:'',sync:'idle',ultimaSincronizacao:'',versao:null};
   try{
-    const r = await window.storage.get('pontoSheetsServidores');
-    pontoState.sheets = Object.assign({url:'',aba:'Servidores',conectado:false,modo:'',sync:'idle',ultimaSincronizacao:'',versao:null}, JSON.parse(r.value));
+    const r = await window.storage.get(chaveSheetsServidores());
+    pontoState.sheets = Object.assign({url:'',aba:abaPadraoDoAno(),conectado:false,modo:'',sync:'idle',ultimaSincronizacao:'',versao:null}, JSON.parse(r.value));
     // Estados transitórios não podem permanecer após recarregar a página.
     // Isso evita o indicador ficar preso em “Carregando...” ou “Salvando...”.
     if(['loading','saving'].includes(pontoState.sheets.sync)){
@@ -4368,8 +4444,10 @@ function baixarModeloServidores(){
 }
 
 async function limparDadosCarregadosPonto(){
+  if(bloqueadoPorTrava()) return;
   const totalServidores=pontoState.servidores.length;
-  const totalPeriodos=pontoState.periodosServidor.length;
+  const anoLimpar=anoServidoresAtivo();
+  const totalPeriodos=pontoState.periodosServidor.filter(p=>String(p.data||'').startsWith(anoLimpar+'-')).length;
   const primeira=confirm(
     'Deseja limpar os dados carregados da Folha de Ponto?\n\n'+
     'Serão removidos '+totalServidores+' servidor(es), os períodos individuais relacionados e as pré-visualizações geradas.\n\n'+
@@ -4386,13 +4464,14 @@ async function limparDadosCarregadosPonto(){
   botao.disabled=true;
   botao.textContent='Limpando...';
   try{
-    const chavesServidores=await window.storage.list('servidor:');
+    const chavesServidores=await window.storage.list(prefixoServidor());
     const chavesPeriodos=await window.storage.list('periodoServidor:');
-    for(const chave of [...(chavesServidores?.keys||[]),...(chavesPeriodos?.keys||[])]){
+    const periodosDoAno=(chavesPeriodos?.keys||[]).filter(k=>String(k.split(':').pop()).startsWith(anoLimpar+'-'));
+    for(const chave of [...(chavesServidores?.keys||[]),...periodosDoAno]){
       await window.storage.delete(chave);
     }
     pontoState.servidores=[];
-    pontoState.periodosServidor=[];
+    pontoState.periodosServidor=pontoState.periodosServidor.filter(p=>!String(p.data||'').startsWith(anoLimpar+'-'));
     pontoState.folhasGeradas=null;
     document.getElementById('fileInputServidores').value='';
     document.getElementById('importSummaryServidores').style.display='none';
@@ -4418,6 +4497,7 @@ async function limparDadosCarregadosPonto(){
 }
 
 function handleFileServidores(e){
+  if(servidoresTravados()){ e.target.value=''; avisoTravado(); return; }
   const file = e.target.files[0];
   if(!file) return;
   const status = document.getElementById('importStatusServidores');
@@ -4461,9 +4541,8 @@ function handleFileServidores(e){
         };
       }).filter(s=>s.nome);
 
-      const oldList = await window.storage.list('servidor:');
-      if(oldList && oldList.keys) for(const k of oldList.keys) await window.storage.delete(k);
-      for(const s of novosServidores) await window.storage.set('servidor:'+s.id, JSON.stringify(s));
+      await limparServidoresDoAnoAtivo();
+      for(const s of novosServidores) await window.storage.set(prefixoServidor()+s.id, JSON.stringify(s));
 
       await loadPontoData();
       renderPontoAll();
@@ -4515,6 +4594,7 @@ async function carregarCalendarioPonto(ano){
     await window.storage.set('pontoCalendarioAno', String(ano));
     const anoInput = document.getElementById('anoInputPonto');
     if(anoInput) anoInput.value = ano;
+    await loadPontoData();
     sincronizarDadosCalendarioNosModulos();
     renderPontoAll();
     atualizarStatusCalendario();
@@ -4644,7 +4724,7 @@ async function salvarConfigSheetsServidores(){
   if(['loading','saving'].includes(configPersistida.sync)){
     configPersistida.sync=configPersistida.url?'ready':'idle';
   }
-  await window.storage.set('pontoSheetsServidores', JSON.stringify(configPersistida));
+  await window.storage.set(chaveSheetsServidores(), JSON.stringify(configPersistida));
 }
 async function salvarConfigSheetsServidoresSeguro(){
   try{
@@ -4666,7 +4746,9 @@ function bloquearBotoesSheetsServidores(bloquear){
 async function conectarSheetsServidores(){
   if(operacaoSheetsServidoresEmAndamento) return;
   const url=(document.getElementById('sheetsServidorUrl').value||'').trim();
-  const aba=(document.getElementById('sheetsServidorAba').value||'Servidores').trim();
+  const aba=(document.getElementById('sheetsServidorAba').value||abaPadraoDoAno()).trim();
+  if(bloqueadoPorTrava()) return;
+  if(!validarAbaDoAno(aba)) return;
   if(!url){ alert('Cole o link da planilha ou do Apps Script desta escola. Código: '+CODIGOS_FOLHA_PONTO.CONEXAO_LINK_AUSENTE); return; }
   const modo=ehAppsScriptUrl(url)?'api':(extrairSpreadsheetId(url)?'sheet':'');
   if(!modo){ alert('O link informado não parece ser do Google Sheets nem do Google Apps Script. Código: '+CODIGOS_FOLHA_PONTO.CONEXAO_LINK_INVALIDO); return; }
@@ -4685,11 +4767,11 @@ async function conectarSheetsServidores(){
 }
 async function desconectarSheetsServidores(){
   if(!confirm('Desconectar o banco desta escola neste navegador? Os servidores já carregados permanecerão disponíveis localmente.')) return;
-  pontoState.sheets={url:'',aba:'Servidores',conectado:false,modo:'',sync:'idle',ultimaSincronizacao:'',versao:null};
+  pontoState.sheets={url:'',aba:abaPadraoDoAno(),conectado:false,modo:'',sync:'idle',ultimaSincronizacao:'',versao:null};
   atualizarBadgeSheets();
   document.getElementById('sheetsServidorUrl').value='';
-  document.getElementById('sheetsServidorAba').value='Servidores';
-  try{ await window.storage.delete('pontoSheetsServidores'); }catch(e){}
+  document.getElementById('sheetsServidorAba').value=abaPadraoDoAno();
+  try{ await window.storage.delete(chaveSheetsServidores()); }catch(e){}
   atualizarStatusSheetsServidores();
 }
 function csvParaObjetos(texto){
@@ -4734,13 +4816,14 @@ function normalizarServidorSheets(row){
   };
 }
 async function substituirServidoresLocais(lista){
-  const old=await window.storage.list('servidor:');
-  if(old&&old.keys) for(const k of old.keys) await window.storage.delete(k);
-  for(const s of lista) await window.storage.set('servidor:'+s.id,JSON.stringify(s));
+  await limparServidoresDoAnoAtivo();
+  for(const s of lista) await window.storage.set(prefixoServidor()+s.id,JSON.stringify(s));
   pontoState.servidores=lista.sort((a,b)=>(a.nome||'').localeCompare(b.nome||'','pt-BR'));
   renderPontoAll();
 }
 async function carregarServidoresDoSheets(chamadaInterna=false){
+  if(bloqueadoPorTrava()) return;
+  if(!validarAbaDoAno(pontoState.sheets.aba)) return;
   if(operacaoSheetsServidoresEmAndamento && !chamadaInterna) return;
   if(!chamadaInterna){
     operacaoSheetsServidoresEmAndamento=true;
@@ -4754,7 +4837,7 @@ async function carregarServidoresDoSheets(chamadaInterna=false){
   let rows=[];
   try{
     if(cfg.modo==='api'){
-      const u=new URL(cfg.url); u.searchParams.set('action','list'); u.searchParams.set('aba',cfg.aba||'Servidores');
+      const u=new URL(cfg.url); u.searchParams.set('action','list'); u.searchParams.set('aba',cfg.aba||abaPadraoDoAno());
       const res=await fetch(u.toString(),{method:'GET',cache:'no-store'});
       if(!res.ok) throw new Error('HTTP '+res.status);
       const texto=await res.text();
@@ -4770,7 +4853,7 @@ async function carregarServidoresDoSheets(chamadaInterna=false){
       }
     }else{
       const id=extrairSpreadsheetId(cfg.url);
-      const csvUrl='https://docs.google.com/spreadsheets/d/'+id+'/gviz/tq?tqx=out:csv&sheet='+encodeURIComponent(cfg.aba||'Servidores');
+      const csvUrl='https://docs.google.com/spreadsheets/d/'+id+'/gviz/tq?tqx=out:csv&sheet='+encodeURIComponent(cfg.aba||abaPadraoDoAno());
       const res=await fetch(csvUrl,{cache:'no-store'});
       if(!res.ok) throw new Error('HTTP '+res.status);
       rows=csvParaObjetos(await res.text());
@@ -4825,6 +4908,8 @@ function servidorParaLinhaSheets(s){
 }
 async function salvarServidoresNoSheets(){
   const cfg=pontoState.sheets;
+  if(bloqueadoPorTrava()) return;
+  if(!validarAbaDoAno(cfg.aba)) return;
   if(!cfg.url){ alert('Conecte primeiro o banco desta escola.'); return; }
   if(cfg.modo!=='api'){
     alert('O link comum do Google Sheets permite apenas leitura. Para salvar alterações, cole a URL do Google Apps Script publicado como aplicativo da web.');
@@ -4833,7 +4918,7 @@ async function salvarServidoresNoSheets(){
   pontoState.sheets.sync='saving'; atualizarBadgeSheets();
   atualizarStatusSheetsServidores('Salvando alterações...');
   try{
-    const payload={action:'saveAll',aba:cfg.aba||'Servidores',versaoEsperada:cfg.versao,servidores:pontoState.servidores.map(servidorParaLinhaSheets)};
+    const payload={action:'saveAll',aba:cfg.aba||abaPadraoDoAno(),versaoEsperada:cfg.versao,servidores:pontoState.servidores.map(servidorParaLinhaSheets)};
     const res=await fetch(cfg.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
     const data=await res.json().catch(()=>({ok:res.ok}));
     const conflito=res.status===409 || data.conflict===true || data.code==='VERSION_CONFLICT' || data.codigo==='CONFLITO_VERSAO';
@@ -4863,6 +4948,7 @@ async function salvarServidoresNoSheets(){
 
 /* ---- servidores tab ---- */
 function abrirNovoServidor(){
+  if(bloqueadoPorTrava()) return;
   const card=document.getElementById('novoServidorCard');
   if(!card) return;
   card.style.display='block';
@@ -4910,6 +4996,7 @@ function atualizarCamposPermissaoNovoServidor(){
   if(field) field.style.display=(lei||aprimoramento)?'block':'none';
 }
 async function salvarNovoServidor(){
+  if(bloqueadoPorTrava()) return;
   const status=document.getElementById('novoServidorStatus');
   const nome=String(document.getElementById('novoServidorNome')?.value||'').trim();
   const cargo=String(document.getElementById('novoServidorCargo')?.value||'').trim();
@@ -4955,7 +5042,7 @@ async function salvarNovoServidor(){
     cargaMensal:carga===40?'200H':(carga===30?'150H':String(carga*5)+'H')
   };
   try{
-    await window.storage.set('servidor:'+id,JSON.stringify(servidor));
+    await window.storage.set(prefixoServidor()+id,JSON.stringify(servidor));
     pontoState.servidores.push(servidor);
     marcarSheetsAlterado();
     renderPontoAll();
@@ -4963,7 +5050,7 @@ async function salvarNovoServidor(){
     atualizarStatusSheetsServidores('Servidor adicionado. Use “Salvar alterações” para enviar a mudança ao Google Sheets.');
   }catch(erro){
     console.error(erro);
-    reportStorageError('salvar','servidor:'+id,erro);
+    reportStorageError('salvar',prefixoServidor()+id,erro);
     status.textContent='Não foi possível salvar o servidor neste navegador.';
     status.style.color='#a32626';
   }
@@ -5057,6 +5144,7 @@ function renderServidoresPontoTable(){
 }
 
 async function updateServidorPontoField(id, field, value){
+  if(servidoresTravados()){ avisoTravado(); renderServidoresPontoTable(); return; }
   const s = pontoState.servidores.find(x=>x.id===id);
   if(!s) return;
 
@@ -5091,18 +5179,19 @@ async function updateServidorPontoField(id, field, value){
     s[field] = value;
   }
 
-  await window.storage.set('servidor:'+id, JSON.stringify(s));
+  await window.storage.set(prefixoServidor()+id, JSON.stringify(s));
   marcarSheetsAlterado();
   renderServidoresPontoTable();
   refreshServidorSelectPonto();
 }
 
 async function deleteServidorPonto(id){
+  if(bloqueadoPorTrava()) return;
   const servidor = pontoState.servidores.find(s=>s.id===id);
   const nome = servidor && servidor.nome ? servidor.nome : 'este servidor';
   const mensagem = 'Tem certeza que deseja excluir "' + nome + '" da lista de servidores?\n\nEsta ação não poderá ser desfeita no sistema. Caso esteja conectado ao Google Sheets, use o botão “Salvar alterações” para atualizar a planilha.';
   if(!confirm(mensagem)) return;
-  try{ await window.storage.delete('servidor:'+id); }catch(e){}
+  try{ await window.storage.delete(prefixoServidor()+id); }catch(e){}
   pontoState.servidores = pontoState.servidores.filter(s=>s.id!==id);
   marcarSheetsAlterado();
   renderPontoAll();
